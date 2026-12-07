@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poisson Regression · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Poisson Regression</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-28">April 28, 2025</time>
+      <span class="tag">#stats/glm</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Poisson_regression">Poisson regression</a> is a regression used to model count data (i.e. when the dependent variable is a count of some occurrence). Poisson regression falls in the family of <a class="internal-link" href="/generalized-linear-model/">generalized linear models</a> (GLMs). The canonical link function for Poisson regression is logarithm</p>
+<h2 id="poisson-distribution">Poisson Distribution</h2>
+<p>Poisson regressions assume that the dependent variable is drawn from a Poisson distribution. The probability mass function for the Poisson distribution is:
+$$
+\frac{\lambda^ke^{-\lambda}}{k!}
+$$</p>
+<p>One of the features of the Poisson distribution is that the mean and the variance are both $\lambda$, i.e. they are equal.</p>
+<h2 id="equation">Equation</h2>
+<p>The equation for a Poisson regression is given by:
+$$
+\log(E(Y|X)) = \beta' x
+$$</p>
+<p>where $\beta$ is a vector of coefficients and $x$ is a vector of predictor variables.</p>
+<p>There are a few other ways to write this. The idea is the same as with any other linear model -- we're estimating the expected value of $Y$ conditioned on some $X$. To make the above clear that we're modeling $\lambda$ in a Poisson regression, we could write it as:
+$$
+\log(\lambda(X_1, \dots, X_{p})) = \beta_{0}+ \beta_{1}X_{1}+\dots+\beta_{p}X_{p}
+$$</p>
+<p>Or equivalently
+$$
+\lambda(X_{1},\dots,X_{p})= e^{\beta_{0}+ \beta_{1}X_{1}+\dots+\beta_{p}X_{p}}
+$$</p>
+<p>The parameters can be estimated using <a class="internal-link" href="/maximum-likelihood-estimation/">Maximum Likelihood Estimation</a>, where the likelihood equation is given by:
+$$
+\ell(\beta_{0}, \beta_{1}, \dots,\beta_{p}) = \prod_{i=1}^n\frac{e^{-\lambda(x_{i})}\lambda(x_{i})^{y_{i}}}{y_{i}!}
+$$</p>
+<h2 id="implementation-in-r">Implementation in R</h2>
+<p>Like other GLMs, we can fit a Poisson regression in <a class="internal-link" href="/r/">R</a> via the <code>glm()</code> function, e.g.</p>
+<pre><code class="language-r">mod &lt;- glm(y ~ x1 + x2, data = my_data, family = poisson)
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

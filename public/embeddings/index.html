@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embeddings · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Embeddings</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-01">April 1, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> <span class="tag">#machine_learning/embeddings</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><em>These notes are largely taken from <a href="https://drive.google.com/file/d/12AI7lRBc8DQvqMGmit3mcgL3rsZwkEID/view">this whitepaper</a>, which is from the <a class="internal-link" href="/google-gen-ai-course/">Google Gen AI Course</a></em></p>
+<h2 id="what-are-embeddings">What Are Embeddings?</h2>
+<p>Embeddings are vector representations of things like text, image, or video. For example, the original BERT model embeds text into a 768-length vector of numbers. Theoretically, the distance/similarity between two vectors is a geometrical representation of the semantic similarity between the two objects (e.g. words) represented by the vectors. Vectors act as a form of <em>lossy compression.</em></p>
+<p>Embeddings are critical for multimodal AI applications, since they allow things like text, audio, and image to all be translated into the same vector representations.</p>
+<h3 id="an-example-with-search">An Example with Search</h3>
+<p>We can use embeddings to search for webpages (or anything, really). When we type something into a search bar, our search gets translated into embeddings, and the model then searches a corpus of webpages -- which have already been translated into embeddings -- for those that are closest to one another.</p>
+<h2 id="applications-of-embeddings">Applications of Embeddings</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retrieval</td>
+<td>Given a query and a set of objects (e.g. a set of texts), retrieve the most relevant objects. This task can encompass question answering and recommendations</td>
+</tr>
+<tr>
+<td>Semantic text similarity</td>
+<td>Determine whether two sentences have the same meaning. This can include paraphrasing and duplicate detection. See <a href="https://www.kaggle.com/code/ekholme/day-2-embeddings-and-similarity-scores/edit">this Kaggle notebook for an example</a></td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Classify objects into discrete categories. See <a href="https://www.kaggle.com/code/ekholme/day-2-classifying-embeddings-with-keras/edit">this Kaggle notebook for an example</a></td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td>Cluster similar objects together.</td>
+</tr>
+<tr>
+<td>Reranking</td>
+<td>Rerank a set of objects based on a query.</td>
+</tr>
+<tr>
+<td>Embeddings also allow for <a class="internal-link" href="/retrieval-augmented-generation/">Retrieval Augmented Generation</a> (RAG) with LLMs. Page 54 of <a href="https://drive.google.com/file/d/12AI7lRBc8DQvqMGmit3mcgL3rsZwkEID/view">this whitepaper</a> shows an example of setting up a RAG model using Vertex AI.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="text-embeddings">Text Embeddings</h2>
+<p>The process for generating text embeddings is:</p>
+<p><span class="broken-link">100%</span></p>
+<p>Tokenization refers to breaking apart text into words, wordpieces, characters, numbers, and puncation using a tokenizing technique. After the string is tokenized, each token is assigned an integer value in the range <code>[0, cardinality of vocabulary]</code>. So if we had a 16 word vocabulary (which is unrealistically small), the IDs would range from 0-15. This process is called <em>indexing</em>, and it results in a $k$-dimensional categorical representation of our text. We can one-hot encode this if we wanted, but it's typically more useful to turn this into embeddings.</p>
+<h3 id="word-embeddings">Word Embeddings</h3>
+<p>Word embeddings take these words (or subwords) and create embeddings from them. The earliest versions of these algorithms -- GloVe and Word2Vec -- were lightweight and context-free, meaning that they just looked at individual words or sub-words, not at their surrounding context.</p>
+<p>Pages 19-22 of <a href="https://drive.google.com/file/d/12AI7lRBc8DQvqMGmit3mcgL3rsZwkEID/view">this whitepaper</a> describe some of the technical details of early word embedding algorithms.</p>
+<h3 id="document-embeddings">Document Embeddings</h3>
+<p>Early approaches for creating document embeddings relied on the bag-of-words framework, where a document was assumed to be an unordered collection of words. TF-IDF (term frequency-inverse document frequency) was a foundational approach for early document embeddings.</p>
+<p>An obvious major weakness of this approach is that  it didn't take word ordering or semantic meaning into account. Doc2Vec is an attempt to address this.</p>
+<h3 id="bert">BERT</h3>
+<p>BERT -- bidirectional encoder representations from transformers -- was introduced in 2018 and was a major shift from previous word embedding and document embedding frameworks. Some of the key elements that made BERT work so well were:</p>
+<ul>
+<li>The use of the transformer architecture</li>
+<li>Training on a massive unlabeled corpus</li>
+<li>Training by randomly masking some tokens of the input and using the masked token id as the prediction objective</li>
+</ul>
+<h2 id="image-and-multimodel-embeddings">Image and Multimodel Embeddings</h2>
+<p>Image embeddings can be derive by training a convolutional neural net (CNN) on a classification task, then using the penultimate layer as the image embedding.</p>
+<h2 id="embeddings-for-structured-data">Embeddings for Structured Data</h2>
+<p>I think this is just <a class="internal-link" href="/principal-component-analysis-pca/">Principal Component Analysis (PCA)</a>, with the &quot;embedding&quot; being a row in the dataset?</p>
+<h2 id="training-embeddings">Training Embeddings</h2>
+<p>Current models typically use the dual encoder (two tower) architecture. In the context of question-answering (for example), one tower is used to encode the queries and the other is used to encode the answers. The main benefit of this approach is that it allows pre-computation of &quot;answer&quot; embeddings, which leads to more efficient retrieval. It also allows for different architectures to be used in each tower, or even each tower to handle different modalities (text, image, etc).</p>
+<p>As with <a class="internal-link" href="/foundational-llms-and-text-generation/">other approaches</a>, training an embedding model typically takes 2 steps:</p>
+<ol>
+<li>training a foundational model;</li>
+<li>fine-tuning the foundational model</li>
+</ol>
+<p>BERT and other large embedding models often serve as the foundational models, and these can be fine-tuned on task-specific corpuses as appropriate. See page 35 of <a href="https://drive.google.com/file/d/12AI7lRBc8DQvqMGmit3mcgL3rsZwkEID/view">this whitepaper</a> for an example of fine-tuning a BERT model to feed into a text classifier.</p>
+<h2 id="vector-search">Vector Search</h2>
+<p>Vector search allows us to build applications that leverage the geometric similarities (distances) between vectors to return search results rather than relying on something like keyword matching.</p>
+<p>Some common approaches for calculating the distance between vectors include:</p>
+<ol>
+<li>Euclidean distance;</li>
+<li>Cosine similarity;</li>
+<li>Dot product</li>
+</ol>
+<p>The most straightforward way to do this is by doing a linear search and comparing the query vector with each document/candidate vector, then choosing the one with the highest similarity. But this gets slow if we have lots of candidate documents. A more realistic approach when we have lots of documents is the <a href="https://ignite.apache.org/docs/latest/machine-learning/binary-classification/ann">Approximate Nearest Neighbor (ANN) search algorithm</a>.</p>
+<p>One way this can work is via locality-sensitive hashing (LSH), which creates a hash function that assigns similar observations to the same hash bucket. This can help because instead of having to calculate the distance between point $x$ and all $n$ candidates, we only have to compare $x$ to all $k$ hash buckets. We can think of these hash buckets as being similar to, like, a Census tract or something.</p>
+<p>There are lots of different approaches to ANN. Another is Google's <a href="https://research.google/blog/announcing-scann-efficient-vector-similarity-search/">ScaNN algorithm</a>.</p>
+<h2 id="vector-databases">Vector Databases</h2>
+<p>See the <a class="internal-link" href="/vector-databases/">Vector Databases</a> note.</p>
+<h2 id="evaluating-embeddings">Evaluating Embeddings</h2>
+<p>One common framework for evaluating the quality of embeddings is to assess their ability to retrieve similar items while excluding items that are not similar. These metrics are <em>precision</em> (all documents retrieved should be relevant) and <em>recall</em> (all relevant documents should be retrieved).</p>
+<p>These are useful metrics when relevancy is binary, but that's not always the case in the real world. If we care more about ordering the retrieved documents from most relevant to least relevant, we can use the <a href="https://en.wikipedia.org/wiki/Discounted_cumulative_gain">Normal Discounted Cumulative Gain (nDCG)</a>
+To evaluate embeddings, we need a dataset that contains pairs of questions and relevant documents. An example is the <a href="https://huggingface.co/datasets/BeIR/nfcorpus">NFCorpus dataset</a></p>
+<h2 id="code-examples">Code Examples</h2>
+<ul>
+<li>See p.13-15 of <a href="https://drive.google.com/file/d/12AI7lRBc8DQvqMGmit3mcgL3rsZwkEID/view">this whitepaper</a> for an example of how to calculate embeddings for a corpus of data using a pretrained embeddings model from Vertex AI</li>
+</ul>
+<h3 id="generate-embeddings-using-gemini">Generate Embeddings Using Gemini</h3>
+<p><a class="internal-link" href="/google-gemini/">Google Gemini</a> allows us to generate embeddings using the Python SDK doing something like this:</p>
+<pre><code class="language-python">from google import genai
+from google.genai import types
+
+# replace with our actual API key
+client = genai.Client(api_key=GOOGLE_API_KEY) 
+
+# arbitrary list of texts, but
+texts = [
+    'The quick brown fox jumps over the lazy dog.',
+    'The quick rbown fox jumps over the lazy dog.',
+    'teh fast fox jumps over the slow woofer.',
+    'a quick brown fox jmps over lazy dog.',
+]
+
+response = client.models.embed_content(
+	model='models/text-embedding-004',
+	contents=texts,
+	config=types.EmbedContentConfig(task_type='retrieval_document')
+)
+</code></pre>
+<p>note the <code>task_type</code> in the <code>config</code> above. There are several different task types we can specify for embedding models, which are described <a href="https://ai.google.dev/api/embeddings#v1beta.TaskType">here</a></p>
+<h2 id="misc">Misc</h2>
+<p>Embeddings generated from different models may not be compatible/comparable with one another, even if the vectors are the same length. This is because each dimension doesn't necessarily have a concrete real-world referent.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/retrieval-augmented-generation/">Retrieval Augmented Generation (RAG)</a></li>
+    <li><a href="/tools-ai-agents/">Tools (AI Agents)</a></li>
+    <li><a href="/vector-databases/">Vector Databases</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

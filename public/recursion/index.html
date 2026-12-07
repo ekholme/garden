@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursion · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Recursion</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-03">March 3, 2025</time>
+      <span class="tag">#programming/algorithms</span> <span class="tag">#programming/julia</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Recursion is a technique in programming where a function calls itself in its own definition. This approach is useful for breaking down complex problems into a series of self-similar problems.</p>
+<p>A recursive function typically has two &quot;cases&quot;:</p>
+<ul>
+<li>A base case, which essentially provides the function with a stopping point; and</li>
+<li>A recursive case, which is where the function calls itself with a slightly modified input</li>
+</ul>
+<p>The way it works is that the recursive function will continue to call itself (with slightly modified input) until it hits the base case. During these repeated calls, it generates a <a href="https://en.wikipedia.org/wiki/Call_stack">call stack</a>. Once it hits the base case, the call stack is &quot;unwound&quot; in reverse order.</p>
+<p>Two example use cases for recursion are calculating the factorial of a number and walking file directories.</p>
+<h2 id="factorial">Factorial</h2>
+<p>Here's an example of a recursive function that calculates a factorial (in Julia):</p>
+<pre><code class="language-julia">function factorial(x::Int64)
+    if x &lt; 0
+        error(&quot;x must be non-negative&quot;)
+    elseif x == 0
+        return 1
+    else
+        return x * factorial(x - 1)
+    end
+end
+
+#usage
+factorial(5)
+</code></pre>
+<p>The base case in this instance is <code>x == 0</code>, where it will return 1. Otherwise, it will proceed to the recursive case, where it multiplies the input <code>x</code> by the output of <code>factorial(x - 1)</code>, which will keep recursing until it hits the case where <code>x == 0</code>.</p>
+<h2 id="directory-walking">Directory Walking</h2>
+<p>Another example involves walking a directory (also written in Julia):</p>
+<pre><code class="language-julia">function walk_directory(path::String)
+    for item in readdir(path, join=true)
+        if isdir(item)
+            println(&quot;Directory: &quot;, item)
+            walk_directory(item) # Recursive call for subdirectories
+        else
+            println(&quot;File: &quot;, item)
+        end
+    end
+end
+
+#usage -- start in current directory
+walk_directory(&quot;.&quot;)
+</code></pre>
+<p>This will look at item in the supplied <code>path</code>. If the item is a directory, it will continue walking down that directory. If the item is a file, it will stop.</p>
+<h2 id="other-uses">Other Uses</h2>
+<p>Recursion can be useful for tasks that involve traversing trees, certain &quot;divide and conquer&quot; algorithms (e.g. the <a href="https://www.geeksforgeeks.org/merge-sort/">Merge Sort Algorithm</a>)</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

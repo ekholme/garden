@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reliability · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Reliability</h1>
+    
+    <p class="meta">
+      <time datetime="2026-08-28">August 28, 2026</time>
+      <span class="tag">#psychometrics/reliability</span> <span class="tag">#stats/psychometrics</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Reliability refers to the consistency of test scores. This consistency can refer to consistency over time (e.g. across multiple test administrations), consistency across multiple test forms, inter-rater reliability (consistency across raters), or internal consistency (the extent to which the items on the test are all related to one another).</p>
+<p>Reliability as a concept is central to <a class="internal-link" href="/classical-test-theory/">Classical Test Theory</a> (CTT). Recall that in CTT, a person's observed score ($X$) is comprised of their true score ($T$) and error ($E$):
+$$
+X = T + E
+$$</p>
+<p>In this framework, reliability measures the proportion of observed score variance that is attributable to true-score variance:
+$$
+r_{\text{xx}} = \frac{\sigma_{T}^2}{\sigma_{X}^2}
+$$</p>
+<h2 id="internal-consistency">Internal Consistency</h2>
+<p>When we talk about reliability in terms of internal consistency, we often use metrics such as <a class="internal-link" href="/cronbachs-alpha/">Cronbach's Alpha</a>, <span class="broken-link">McDonald's Omega</span>, or Kuder-Richardson 20 (KR-20). These metrics range from $-\infty$ to 1 (although in practice they're usually between 0 and 1) and provide an indication of the extent to which items on the test are inter-related.</p>
+<p>The table below describes each of these metrics, when they might be appropriate, and some additional notes:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>When to Use</th>
+<th>Additional Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cronbach's $\alpha$</td>
+<td>Items are continuous or polytomous and are tau equivalent</td>
+<td>Assumes items have equal factor loadings &amp; will underestimate reliability if this assumption is violated. Sensitive to test/scale length.</td>
+</tr>
+<tr>
+<td>McDonald's $\omega$</td>
+<td>Items are continuous or polytomous.</td>
+<td>Preferred over Cronbach's alpha because it doesn't assume equal factor loadings. Does require SEM software to estimate, though.</td>
+</tr>
+<tr>
+<td>KR-20</td>
+<td>Items are dichotomous</td>
+<td>KR-20 is a special case of Cronbach's alpha for binary data</td>
+</tr>
+</tbody>
+</table>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/cronbachs-alpha/">Cronbach&#39;s Alpha</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

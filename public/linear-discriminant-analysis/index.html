@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear Discriminant Analysis · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Linear Discriminant Analysis</h1>
+    
+    <p class="meta">
+      <time datetime="2025-02-13">February 13, 2025</time>
+      <span class="tag">#stats/classification</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Linear_discriminant_analysis">Linear Discriminant Analysis</a> (LDA) is a <a class="internal-link" href="/classification/">classification</a> model. The basic idea of LDA is that it assumes, for each class $k$, that $f_k(X)$ is normal (in the case of $p$ = 1) or multivariate normal (if $p &gt; 1$).</p>
+<p>That is,
+$$
+X \sim \mathcal{N}(\mu_{k}, \Sigma)
+$$
+In LDA, the mean vectors $\mu_k$ differ for each class, but we assume the same covariance matrix $\Sigma$ across <em>all classes</em>.</p>
+<p>To estimate $\mu_k$, we simply take the sample means of each predictor in each class $k$.</p>
+<p>To estimate $\Sigma$, we take the weighted average of the sample covariance matrices for each of the $k$ classes.</p>
+<p>Once we have estimate of these parameters, we assign an observation $X=x$ to the most likely class, i.e. the class for which
+$$
+\delta_{k}(x) = x^T\Sigma^{-1}\mu_{k} - \frac{1}{2}\mu^T_{k}\Sigma^{-1}\mu_{k} + \log \pi_{k}
+$$</p>
+<p>is the largest, where $\pi_k$ is the prior probability (base rate) for class $k$.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/classification/">Classification</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

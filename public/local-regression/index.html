@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Regression · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Local Regression</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-20">March 20, 2025</time>
+      <span class="tag">#stats/regression</span> <span class="tag">#programming/r</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><em>Local regression</em> involves fitting a flexible, non-linear function by computing the fit at a target point, $x_0$, using only the nearby training observations. We assign weights $K_{i_{0}}$ to the nearby observations for each value of $x_0$.</p>
+<p>When we fit a local regression, we can make a few choices about the weighting function or whether to fit a linear model, a quadratic model, etc at each step. The most important choice we make is the span, $s$. The span defines the proportion of points used to compute the local regression at $x_0$. Small $s$ leads to more wiggly models, whereas larger $s$ invokes a more global fit.</p>
+<p>Span is a hyperparameter, kinda like $\lambda$ in regularized regressions, and we can tune it via cross-validation to help choose the best value.</p>
+<h2 id="local-regression-algorithm">Local Regression Algorithm</h2>
+<p>The algorithm for fitting a local regression with 1 predictor is:</p>
+<ol>
+<li>Limit the data to the fraction $s$ of points that are closes to $x_0$.</li>
+<li>Assign weights $K_{i0} = K(x_{i}, x_{0})$ to each point in the neighborhood. The weights of the points farthest from $x_0$ should be the smallest, and the weights of the points closest to $x_i$ should be the largest. Any points outside of the neighborhood will have a weight of 0.</li>
+<li>Fit a weighted least squares regression of $y_i$ on $x_i$ using these weights. This regression should minimize the function:</li>
+</ol>
+<p>$$
+\sum_{i=1}^n = K_{i_{0}}(y_{i}-\beta_{0}-\beta_{1}x_{i})^2
+$$</p>
+<ol start="4">
+<li>The fitted value at $x_0$ is given by $\hat{f}(x_{0}) = \hat{\beta_{0}} + \hat{\beta}<em>{1}x</em>{0}$</li>
+</ol>
+<h2 id="generalizations">Generalizations</h2>
+<p>Local regression can be generalized in different ways. One way involves fitting a model that is global in some variables but local in others. We can also fit a local regression with multiple local predictors, but if $p$ is much larger than 3, it can be hard to find observations suitably close to $x_0$ in this high-dimensional space. <a class="internal-link" href="/k-nearest-neighbors/">KNN</a> has a similar problem.</p>
+<h2 id="r">R</h2>
+<p>Local regressions can be fit in <a class="internal-link" href="/r/">R</a> using the <code>loess()</code> function:</p>
+<pre><code class="language-r">fit &lt;- loess(wage ~ age, data = Wage)
+</code></pre>
+<p>The model is specified via a formula, as is common in most of R's statistical modeling functions.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

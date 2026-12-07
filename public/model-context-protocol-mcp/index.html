@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Context Protocol (MCP) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Model Context Protocol (MCP)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-11">November 11, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Model Context Protocol (MCP) is a framework/set of standards meant to serve as a universal interface between AI applications and external tools. This allows us to decouple agents from the tools they use, allowing for the ecosystem to be more modular and scalable.</p>
+<h2 id="architectural-components">Architectural Components</h2>
+<p>MCP implements a client-server protocol, inspired by the Language Serve Protocol (LSP). The core MCP components are:</p>
+<ol>
+<li><strong>MCP Host.</strong> The host is the application responsible for creating individual MCP clients. It manages the overall user experience, orchestrates the &quot;thinking&quot; process, and decides when tools are needed. It also enforces any safety policies.</li>
+<li><strong>MCP Client.</strong> The client is embedded within the host. Its job is to maintain communication with the server. The client issues commands, receives responses, and manages the lifecycle of the communication session with the server.</li>
+<li><strong>MCP Server.</strong> A program that provides a set of capabilities the server developer wants to make available to AI applications, often functioning as an adapter or proxy for an external tool, data source, or API. Some of the server's primary responsibilities include advertising available tools (tool discovery), receiving and executing commands, and formatting and returning results. In enterprise contexts, servers are also responsible for security, scalability, and governance.</li>
+</ol>
+<p>This structure is key because it allows for a separation of concerns between different components of the system.</p>
+<h2 id="communication-layer">Communication Layer</h2>
+<p>Components use <a href="https://en.wikipedia.org/wiki/JSON-RPC#Version_2.0">JSON RPC 2.0</a> to communicate with one another.</p>
+<h2 id="transport-layer">Transport Layer</h2>
+<p>For local processes, we can use standard input/output because it's fast and efficient.</p>
+<p>For networked processes, we use server-sent events (SSE) over HTTP.</p>
+<h2 id="tools-in-mcp">Tools in MCP</h2>
+<p>MCP provides a standardized way to make features available to clients. These features can include <a class="internal-link" href="/tools-ai-agents/">tools</a>, resources (e.g. read-only data sources like API responses), and prompts/other predefined templates and workflows. Feature definitions must conform to a JSON schema with the following fields:</p>
+<ul>
+<li><code>name</code>: Unique identifier for the tool</li>
+<li><code>title:</code> (optional) human-readable name for display purposes</li>
+<li><code>description</code>: human- and LLM-readable description of functionality</li>
+<li><code>inputSchema</code>: JSON schema defining expected tool parameters</li>
+<li><code>outputSchema:</code> (optional) JSON schema defining output structure</li>
+<li><code>annotations:</code> (optional) properties describing tool behavior</li>
+</ul>
+<p>The properties defined in the spec for the <code>annotation</code> field are:</p>
+<ul>
+<li><code>destructiveHint:</code> May perform destructive updates? (default = <code>true</code>)</li>
+<li><code>idempotentHint:</code> Calling repeatedly with the same arguments will have no additional effect? (default = <code>false</code>)</li>
+<li><code>openWorldHint:</code> May interact with an &quot;open world&quot; of external entities? (default = <code>true</code>)</li>
+<li><code>readOnlyHint:</code> Does not modify its environment (default = <code>false</code>)</li>
+</ul>
+<p>When a tool is called, results can come back as structured or unstructured data.</p>
+<h2 id="security">Security</h2>
+<p>One of the biggest drawbacks of MCP is that it doesn't include many security features and controls that are implemented in traditional API endpoints. And the breadth of the MCP protocol (including the variety of tools you can expose in it) can make security more difficult. There are some security features included, such as requiring humans to confirm certain actions (e.g. running shell scripts), scope-restricted access, and local process sandboxing.</p>
+<p>Generally, most of a hosts security is wrapped around the MCP, including in layers for authorization, authentication, and rate-limiting, etc.</p>
+<h2 id="example-using-mcp-with-agents">Example: Using MCP with Agents</h2>
+<p>In the MCP framework, <a class="internal-link" href="/ai-agents/">AI Agents</a> function as clients. Since the MCP protocol is standardized, we can typically plug MCP servers/tools into our agents easily.</p>
+<p>Here's an example of adding a demo MCP server (the <a href="https://github.com/modelcontextprotocol/servers/tree/main/src/everything">Everything MCP Server</a>) into an agent created with <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a>.</p>
+<p>First, we need to create an <code>McpToolset</code>, which integrates our ADK Agent with an MCP Server. We're using the Everything MCP Server, and we're using only the <code>getTinyImage</code> tool provided by this server.</p>
+<pre><code class="language-python"># MCP integration with Everything Server
+mcp_image_server = McpToolset(
+    connection_params=StdioConnectionParams(
+        server_params=StdioServerParameters(
+            command=&quot;npx&quot;,  # Run MCP server via npx
+            args=[
+                &quot;-y&quot;,  # Argument for npx to auto-confirm install
+                &quot;@modelcontextprotocol/server-everything&quot;,
+            ],
+            tool_filter=[&quot;getTinyImage&quot;],
+        ),
+        timeout=30,
+    )
+)
+</code></pre>
+<p>Here's what this does:</p>
+<ol>
+<li><strong>Server Launch</strong>: ADK runs <code>npx -y @modelcontextprotocol/server-everything</code></li>
+<li><strong>Handshake</strong>: Establishes stdio communication channel</li>
+<li><strong>Tool Discovery</strong>: Server tells ADK: &quot;I provide getTinyImage&quot; functionality</li>
+<li><strong>Integration</strong>: Tools appear in agent's tool list automatically</li>
+<li><strong>Execution</strong>: When agent calls <code>getTinyImage()</code>, ADK forwards to MCP server</li>
+<li><strong>Response</strong>: Server result is returned to agent seamlessly</li>
+</ol>
+<p><strong>Why This Matters</strong>: You get instant access to tools without writing integration code!</p>
+<p>Next, we need to add the MCP tool we just created to an agent:</p>
+<pre><code class="language-python"># Create image agent with MCP integration
+image_agent = LlmAgent(
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    name=&quot;image_agent&quot;,
+    instruction=&quot;Use the MCP Tool to generate images for user queries&quot;,
+    tools=[mcp_image_server],
+)
+</code></pre>
+<p>And then we can create a runner and run the agent (in debug mode):</p>
+<pre><code class="language-python">from google.adk.runners import InMemoryRunner
+
+runner = InMemoryRunner(agent=image_agent)
+
+response = await runner.run_debug(&quot;Provide a sample tiny image&quot;, verbose=True)
+</code></pre>
+<h2 id="example-querying-a-postgres-database-with-claude-code">Example: Querying a Postgres Database with Claude Code</h2>
+<p>Imagine we want to query a Postgres database from Claude Code and see the results in the terminal.</p>
+<h3 id="step-1-configuration">Step 1: Configuration</h3>
+<p>First, we register an MCP server with Claude Code:</p>
+<pre><code class="language-bash">claude mcp add postgresql --env DATABASE_URL=&quot;postgresql://user:pass@localhost:5432/mydb&quot; -- npx -y @modelcontextprotocol/server-postgres
+</code></pre>
+<p>This generates an entry in <code>.mcp.json</code> that looks something like this:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;postgresql&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-postgres&quot;],
+      &quot;env&quot;: {
+        &quot;DATABASE_URL&quot;: &quot;postgresql://user:pass@localhost:5432/mydb&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<h3 id="step-2-protocol-exchange">Step 2: Protocol Exchange</h3>
+<p>Once we have the Postgres MCP installed, Claude code will execute the command described above (e.g. <code>npx -y @modelcontextprotocol/server-postgres</code>) as a background process. Claude Code will send a request to list tools to the server, and the serve will respond with something like this:</p>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;result&quot;: {
+    &quot;tools&quot;: [
+      {
+        &quot;name&quot;: &quot;query_db&quot;,
+        &quot;description&quot;: &quot;Executes a SQL query against the connected database.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;type&quot;: &quot;object&quot;,
+          &quot;properties&quot;: {
+            &quot;sql&quot;: { &quot;type&quot;: &quot;string&quot; }
+          },
+          &quot;required&quot;: [&quot;sql&quot;]
+        }
+      }
+    ]
+  }
+}
+</code></pre>
+<h3 id="step-3-user-interaction">Step 3: User Interaction</h3>
+<p>If we prompt Claude Code to check if a user with email <a href="mailto:dev@example.com">dev@example.com</a> exists in our database, Claude will:</p>
+<ol>
+<li>Decide it needs to use the <code>query_db</code> tool from the Postgres server;</li>
+<li>Issue a tool call -- something like:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;query_db&quot;,
+    &quot;arguments&quot;: {
+      &quot;sql&quot;: &quot;SELECT id, email, is_active FROM users WHERE email = 'dev@example.com';&quot;
+    }
+  },
+  &quot;id&quot;: 2
+}
+</code></pre>
+<ol start="3">
+<li>The MCP server runs the query against the Postgres database and returns the result in a structured format, e.g.:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 2,
+  &quot;result&quot;: {
+    &quot;content&quot;: [
+      {
+        &quot;type&quot;: &quot;text&quot;,
+        &quot;text&quot;: &quot;[{\&quot;id\&quot;: 42, \&quot;email\&quot;: \&quot;dev@example.com\&quot;, \&quot;is_active\&quot;: true}]&quot;
+      }
+    ]
+  }
+}
+</code></pre>
+<ol start="4">
+<li>Claude parses the response and returns it in a more readable format.</li>
+</ol>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/tools-ai-agents/">Tools (AI Agents)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

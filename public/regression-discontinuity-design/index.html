@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regression Discontinuity Design · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Regression Discontinuity Design</h1>
+    
+    <p class="meta">
+      <time datetime="2026-05-12">May 12, 2026</time>
+      <span class="tag">#stats/linear_model</span> <span class="tag">#methodology/causal_inference</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Regression_discontinuity_design">Regression Discontinuity designs</a> (RDDs) are quasi-experimental designs that allow us to estimate causal effects in cases where a <a class="internal-link" href="/randomized-controlled-trial-rct/">Randomized Controlled Trial (RCT)</a> is not feasible. They work by leveraging &quot;natural&quot; thresholds or cutoffs that determine an intervention, then comparing the outcomes of subjects who scored just above the threshold to receive the intervention vs. those who scored just below the threshold.</p>
+<p>For example, suppose that a student qualifies for a reading intervention if they fail a reading SOL (earning a score lower than 400). For all intents and purposes, a student who scores a 399 has the same reading proficiency as a student who scores a 401, except the student who scored a 399 failed their SOL and the student who scored 401 passed. We can estimate the effect of this reading intervention by comparing the later outcomes of the students who just barely qualified to receive it (e.g. those who scored 395-399, give or take) against those who just barely didn't qualify (e.g. those who scored a 400-405, give or take).</p>
+<p>This same logic can be applied to lots cases where eligibility for an intervention is dependent on crossing the threshold of some quantitative measure.</p>
+<h2 id="model">Model</h2>
+<p>A simple linear RD model might be formulated like this:
+$$
+Y_{i} = \alpha + \beta D_{i} + \gamma(X_{i}-c) + \epsilon_{i}
+$$</p>
+<p>Where $D_i$ is a dummy variable indicating whether a person received the intervention and $X_i-c$ represents the distance of the score ($X$) from the cutoff ($c$). $\beta$ is the effect of the intervention.</p>
+<h3 id="kernel-weighting">Kernel Weighting</h3>
+<p>We can weight observations closes to the cutoff using a weighting function known as a kernel. There are a few different kernel types, including:</p>
+<ul>
+<li><strong>Triangular Kernels</strong></li>
+<li><strong>Uniform Kernels</strong></li>
+<li><strong>Gaussian Kernels</strong></li>
+</ul>
+<p>The names of these kernels correspond to the shape and how they weight data.</p>
+<p>Kernel estimators rely on a <em>bandwidth</em> parameter, $h$. The bandwidth determines the window around the cutoff that contributes data to the model. The choice of bandwidth is an example of the <a class="internal-link" href="/bias-variance-tradeoff/">Bias Variance Tradeoff</a>, since narrow bandwidth will yield a high variance/low bias model, and vice versa.</p>
+<p>When we actually apply a kernel, $K$, the model will attempt to minimize a weighted sum of squares, similar to how <a class="internal-link" href="/regularized-regression/">Regularized Regression</a> works (n.b. that the models are different, but the idea of weights is similar).</p>
+<p>For each observation, we calculate the weight as:
+$$
+w_{i} = K(\frac{X_{i}-c}{h})
+$$
+where $K$ is the kernel function.</p>
+<p>We then minimize:
+$$
+\sum_{i=1}^n{Y_{i} - \alpha-\beta D_{i} - \gamma(X_{i}-c)}^{2} \cdot w_{i}
+$$</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

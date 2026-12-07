@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordinal Logistic Regression · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Ordinal Logistic Regression</h1>
+    
+    <p class="meta">
+      <time datetime="2026-07-01">July 1, 2026</time>
+      <span class="tag">#stats/classification</span> <span class="tag">#stats/glm</span> <span class="tag">#stats/linear_model</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>An ordinal logistic regression is a statistical model appropriate for modeling an ordered factor response.</p>
+<p>Mechanically, the model assumes there's an underlying latent variable (e.g. math proficiency) that each observation possesses. However, our available measure of this latent variable is ordinal (e.g. we might know if a student failed, passed, or passed-advanced a test). The model assumes the underlying latent variable follows a standard logistic distribution, and then it finds the optimal cut-points in this distribution that would best classify observations into the available ordinal categories. We assume these cut points are <em>fixed.</em></p>
+<p>Then, the predictors serve to shift the entire distribution for each observation relative to the fixed cut-points. So, if a student scored high one some pre-test that we were using to predict an ordinal variable representing math proficiency, this predictor would likely shift that student's entire distribution &quot;to the right&quot; relative to the fixed cut-points previously established, increasing the predicted probability for pass advanced, etc.</p>
+<h2 id="see-also">See also</h2>
+<ul>
+<li>the <a href="https://www.rdocumentation.org/packages/MASS/versions/7.3-65/topics/polr">polr function from the MASS R package</a> provides an implementation for fitting an ordinal logistic regression in <a class="internal-link" href="/r/">R</a></li>
+</ul>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequential Agents (AI) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Sequential Agents (AI)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-17">November 17, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Sequential Agents is a <a class="internal-link" href="/multi-agent-ai-systems/">multi-agent</a> paradigm in which <a class="internal-link" href="/ai-agents/">AI Agents</a> work sequentially to accomplish a given task.</p>
+<p>If we know we need tasks to happen in a <strong>specific order</strong>, we can use a <code>SequentialAgent</code> rather than relying on a prompt and hoping the model follows the instructions in the prompt to run the <code>ResearchAgent</code> before the <code>SummarizerAgent</code>.</p>
+<p>Imagine we wanted to write a blog post. We might create a system that has 3 constituent agents:</p>
+<ol>
+<li>An outline agent</li>
+<li>A writer agent</li>
+<li>An editor agent</li>
+</ol>
+<pre><code class="language-python"># Outline Agent: Creates the initial blog post outline.
+outline_agent = Agent(
+    name=&quot;OutlineAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;Create a blog outline for the given topic with:
+    1. A catchy headline
+    2. An introduction hook
+    3. 3-5 main sections with 2-3 bullet points for each
+    4. A concluding thought&quot;&quot;&quot;,
+    output_key=&quot;blog_outline&quot;, # The result of this agent will be stored in the session state with this key.
+)
+
+# Writer Agent: Writes the full blog post based on the outline from the previous agent.
+writer_agent = Agent(
+    name=&quot;WriterAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    # The `{blog_outline}` placeholder automatically injects the state value from the previous agent's output.
+    instruction=&quot;&quot;&quot;Following this outline strictly: {blog_outline}
+    Write a brief, 200 to 300-word blog post with an engaging and informative tone.&quot;&quot;&quot;,
+    output_key=&quot;blog_draft&quot;, # The result of this agent will be stored with this key.
+)
+
+# Editor Agent: Edits and polishes the draft from the writer agent.
+editor_agent = Agent(
+    name=&quot;EditorAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    # This agent receives the `{blog_draft}` from the writer agent's output.
+    instruction=&quot;&quot;&quot;Edit this draft: {blog_draft}
+    Your task is to polish the text by fixing any grammatical errors, improving the flow and sentence structure, and enhancing overall clarity.&quot;&quot;&quot;,
+    output_key=&quot;final_blog&quot;, # This is the final output of the entire pipeline.
+)
+</code></pre>
+<p>We can then put these together sequentially:</p>
+<pre><code class="language-python">root_agent = SequentialAgent(
+    name=&quot;BlogPipeline&quot;,
+    sub_agents=[outline_agent, writer_agent, editor_agent],
+)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/loop-agents-ai/">Loop Agents (AI)</a></li>
+    <li><a href="/multi-agent-ai-systems/">Multi-Agent AI Systems</a></li>
+    <li><a href="/parallel-agents-ai/">Parallel Agents (AI)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

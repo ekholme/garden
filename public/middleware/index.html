@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middleware · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Middleware</h1>
+    
+    <p class="meta">
+      <time datetime="2025-05-05">May 5, 2025</time>
+      <span class="tag">#web_development/middleware</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>In a web server, a middleware is a function that sits between the incoming request and the final handler function. It takes the incoming request and performs some action on it before passing it along to the final handler function.</p>
+<p>Some typical use cases for middleware include logging, authorization, and authentication, among others.</p>
+<p>Middlewares can be (and often are) chained together. So, a logging middleware could pass a request to an authentication middleware, which could then pass the request to the actual handler function.</p>
+<h2 id="pattern">Pattern</h2>
+<p>In <a class="internal-link" href="/go/">Go</a>, a middleware is just a function that takes an <code>http.Handler</code> as an argument and returns an <code>http.Handler</code> as a result, e.g.</p>
+<pre><code class="language-go">func Middleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		//preprocessing logic here
+
+		//call next handler in chain
+		next.ServeHTTP(w, r)
+
+		//any post-processing logic here
+	})
+}
+</code></pre>
+<h3 id="an-example">An Example</h3>
+<p>Assume we have some custom <code>Server</code> struct that has the following fields:</p>
+<pre><code class="language-go">type Server struct {
+	Router *http.ServeMux
+	Srvr *http.Server 
+	Logger *slog.Logger //structured logger
+}
+</code></pre>
+<p>And if we wanted to write some logging middleware that could use this <code>Logger</code>, we could write a method on a server like this:</p>
+<pre><code class="language-go">func (s *Server) LoggingMiddleware(next http.Handler) http.Handler {
+	  return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	  start := time.Now()
+
+	  next.ServeHTTP(w, r)
+
+	  duration := time.Since(start)
+
+	  s.Logger.Info(&quot;request received&quot;,
+		  slog.Time(&quot;timestamp&quot;, time.Now()),
+		  slog.String(&quot;method&quot;, r.Method),
+		  slog.String(&quot;path&quot;, r.URL.Path),
+		  slog.String(&quot;remote_addr&quot;, r.RemoteAddr),
+		  slog.Duration(&quot;duration&quot;, duration)
+	  )
+  })
+}
+</code></pre>
+<p>And then to use this on a given route, we wrap our <code>HandlerFunc</code> in the middleware:</p>
+<pre><code class="language-go">s.Router.Handle(&quot;GET /&quot;, s.LoggingMiddleware(http.HandlerFunc(s.handleIndex))) //assumes we have some handleIndex method defined
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

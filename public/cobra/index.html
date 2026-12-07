@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobra · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Cobra</h1>
+    
+    <p class="meta">
+      <time datetime="2025-09-22">September 22, 2025</time>
+      <span class="tag">#programming/go</span> <span class="tag">#programming/cli</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://github.com/spf13/cobra">Cobra</a> is a tool for creating CLI tools in <a class="internal-link" href="/go/">Go</a>.</p>
+<h2 id="framework">Framework</h2>
+<p>Cobra creates CLI tools that are based on <strong>commands</strong>, <strong>args</strong>, and <strong>flags</strong>. The pattern for creating tools using Cobra is generally:
+<code>APPNAME COMMAND ARG --FLAG</code></p>
+<p>For example, if we're using Hugo, we might see:</p>
+<pre><code class="language-bash">hugo server --port=1313
+</code></pre>
+<p>Where 'server' is a command and 'port' is a flag. As another example, we might clone a URL with git via:</p>
+<pre><code class="language-bash">git clone URL --bare
+</code></pre>
+<p>In this instance, 'clone' is a command, 'URL' is an arg (we'd supply a real url here), and '--bare' is a flag.</p>
+<h2 id="usage">Usage</h2>
+<p>Cobra provides the <code>cobra-cli</code> program to help bootstrap applications to help develop Cobra applications. To generate the scaffolding for a new app using Cobra, we can run:</p>
+<pre><code class="language-bash">cobra-cli init [app]
+</code></pre>
+<p>And we can provide flags to this as well, e.g.</p>
+<pre><code class="language-bash">cobra-cli init [app] --author &quot;Eric Ekholm eric.ekholm@gmail.com&quot; --license mit
+</code></pre>
+<p>For more info on how to work with the <code>cobra-cli</code> tool, see its <a href="https://github.com/spf13/cobra-cli/blob/main/README.md">README</a></p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

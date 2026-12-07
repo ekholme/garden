@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generalized Linear Model (GLM) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Generalized Linear Model (GLM)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-28">April 28, 2025</time>
+      <span class="tag">#stats/glm</span> <span class="tag">#stats/linear_model</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Generalized_linear_model">Generalized linear models (GLMs)</a> are statistical models that are, as the name suggests, generalizations of the ordinary linear model where
+$$
+Y=\beta_{0}+\beta_{1}x_{1}+\dots+\beta_px_{p}=X\beta
+$$</p>
+<p>One of the assumptions of the linear model is that each $y_i$ is drawn from a normal distribution, so what we're actually predicting in the equation above is:
+$$
+E(Y|X)=X\beta
+$$</p>
+<p>where $E(Y|X)$ is the mean of the normal distribution.</p>
+<p>GLMs allow us to fit models that are linear in their predictors but where the assumptions of an ordinary linear model may not be appropriate, including this assumption of normality but also other assumptions. For instance, linear models assume a linear relationship between predictors and response values across the entire domain of $X$, but this obviously can lead to implausible predicted responses. Or linear models can lead to predicted probabilities above 1 or below 0, if we try to use them to predict probabilities.</p>
+<p>GLMs address this issue by allowing us to assume the dependent variables are drawn from arbitrary distributions (limited to those in the exponential family) rather than only a normal distribution. This works by specifying some link function that transforms the mean of the dependent variable to be a linear function of the predictors.</p>
+<p>If we denote this function as $\eta$, then we can write a GLM as:
+$$
+\eta(Y|X)=X\beta
+$$</p>
+<p>Sometimes, rather than transforming the dependent variable, we want to transform the independent variables, so we can use the inverse link function instead:
+$$
+(Y|X)=\eta^{-1}(X\beta)
+$$</p>
+<h2 id="examples">Examples</h2>
+<p>The link functions for the linear, logistic, and Poisson regression are:</p>
+<h3 id="linear">Linear</h3>
+<p>$$
+\eta(\mu) = \mu
+$$
+i.e. the identity function</p>
+<h3 id="logistic">Logistic</h3>
+<p>$$
+\eta(\mu)=\log\left( \frac{\mu}{1-\mu} \right)
+$$
+i.e. the logit (sigmoid) function</p>
+<h3 id="poisson">Poisson</h3>
+<p>$$
+\eta(\mu)=\log(\mu)
+$$
+i.e. the log link</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/linear-regression/">Linear Regression</a></li>
+    <li><a href="/logistic-regression/">Logistic Regression</a></li>
+    <li><a href="/poisson-regression/">Poisson Regression</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

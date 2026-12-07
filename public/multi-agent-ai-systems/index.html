@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent AI Systems · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Multi-Agent AI Systems</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-10">November 10, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="why-multi-agent-systems">Why Multi-Agent Systems?</h2>
+<p><a class="internal-link" href="/ai-agents/">AI Agents</a> are powerful. But if a task becomes complex, asking a single agent to keep track of all of the instructions can be problematic. It gets hard to debug and maintain, plus it can produce unreliable results.</p>
+<p>Instead of one &quot;do-it-all&quot; agent, we can build a multi-agent system, where the team is comprised of multiple (simpler) specialized agents that work together. In these teams, each agent has a clear job to perform (e.g. Agent A does research, Agent B summarizes the research).</p>
+<p>In a way, opting for a multi-agent system is similar to writing modular code. We tend to prefer modular code because it's easier to test, maintain, and reason about.</p>
+<h2 id="implementation-with-adk">Implementation with ADK</h2>
+<p>See <a href="https://www.kaggle.com/code/ekholme/day-1b-agent-architectures/edit">this Kaggle notebook</a> for an example implementation of a multi-agent system using <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a>. Some selected snippets are below:</p>
+<h3 id="create-individual-agents">Create Individual Agents</h3>
+<pre><code class="language-python"># Research Agent: Its job is to use the google_search tool and present findings.
+research_agent = Agent(
+    name=&quot;ResearchAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;You are a specialized research agent. Your only job is to use the
+    google_search tool to find 2-3 pieces of relevant information on the given topic and present the findings with citations.&quot;&quot;&quot;,
+    tools=[google_search],
+    output_key=&quot;research_findings&quot;, # The result of this agent will be stored in the session state with this key.
+)
+
+# Summarizer Agent: Its job is to summarize the text it receives.
+summarizer_agent = Agent(
+    name=&quot;SummarizerAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    # The instruction is modified to request a bulleted list for a clear output format.
+    instruction=&quot;&quot;&quot;Read the provided research findings: {research_findings}
+Create a concise summary as a bulleted list with 3-5 key points.&quot;&quot;&quot;,
+    output_key=&quot;final_summary&quot;,
+)
+</code></pre>
+<h3 id="create-a-coordinator-agent">Create a Coordinator Agent</h3>
+<p>A naive implementation might look like this:</p>
+<pre><code class="language-python">root_agent = Agent(
+    name=&quot;ResearchCoordinator&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    # This instruction tells the root agent HOW to use its tools (which are the other agents).
+    instruction=&quot;&quot;&quot;You are a research coordinator. Your goal is to answer the user's query by orchestrating a workflow.
+1. First, you MUST call the `ResearchAgent` tool to find relevant information on the topic provided by the user.
+2. Next, after receiving the research findings, you MUST call the `SummarizerAgent` tool to create a concise summary.
+3. Finally, present the final summary clearly to the user as your response.&quot;&quot;&quot;,
+    # We wrap the sub-agents in `AgentTool` to make them callable tools for the root agent.
+    tools=[
+        AgentTool(research_agent),
+        AgentTool(summarizer_agent)
+    ],
+)
+</code></pre>
+<h2 id="types-of-multi-agent-systems">Types of Multi-Agent Systems</h2>
+<p>The 3 main types/architectures of multi-agent systems supported by <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a> are:</p>
+<ul>
+<li><a class="internal-link" href="/sequential-agents-ai/">Sequential Agents (AI)</a></li>
+<li><a class="internal-link" href="/parallel-agents-ai/">Parallel Agents (AI)</a></li>
+<li><a class="internal-link" href="/loop-agents-ai/">Loop Agents (AI)</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/ai-agents/">AI Agents</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/parallel-agents-ai/">Parallel Agents (AI)</a></li>
+    <li><a href="/sequential-agents-ai/">Sequential Agents (AI)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

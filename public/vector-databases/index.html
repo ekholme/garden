@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector Databases · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Vector Databases</h1>
+    
+    <p class="meta">
+      <time datetime="2025-10-16">October 16, 2025</time>
+      <span class="tag">#machine_learning/embeddings</span> <span class="tag">#database/vector_db</span> <span class="tag">#ai</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Vector databases are tools that combine the semantic meaning of <a class="internal-link" href="/embeddings/">vector embeddings</a> with the efficient querying of vector search algorithms. Generally, these work as follows:</p>
+<ol>
+<li><strong>Encoding (Embedding):</strong> An embedding model (e.g. BERT, Word2Vec, Gemini, etc) is used to embed data as high-dimensional vectors. The resulting vectors will have fixed dimensions (768 for BERT, but modern models will produce larger vectors);</li>
+<li><strong>Indexing &amp; Augmentation:</strong> The vectors are stored, augmented with appropriate metadata and tags, and indexed. Indexing allows for fast search</li>
+<li><strong>Querying:</strong> An incoming query is embedded using the <em>same model</em> as in Step 1, then the database conducts a <a class="internal-link" href="/embeddings/#vector-search">vector search</a> to find the most similar entries. Tags and metadata can help pre-filter some of the results (e.g. &quot;search only documents written after 2023&quot;).</li>
+</ol>
+<p>There are lots of vector database options, including:</p>
+<ul>
+<li><a href="https://www.trychroma.com/">ChromaDB</a></li>
+<li><a href="https://github.com/pgvector/pgvector">pgvector</a> -- a vector extension for <a class="internal-link" href="/postgres/">Postgres</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/docs/vector-search/">Vector Search</a>, Google's proprietary vector db</li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/context-engineering/">Context Engineering</a></li>
+    <li><a href="/embeddings/">Embeddings</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

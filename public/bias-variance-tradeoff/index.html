@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bias Variance Tradeoff · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Bias Variance Tradeoff</h1>
+    
+    <p class="meta">
+      <time datetime="2025-01-16">January 16, 2025</time>
+      <span class="tag">#stats</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>The expected test MSE for a given value, $x_i$, can always be decomposed into the sum of 3 quantities:</p>
+<ul>
+<li>the variance of $\hat{f}(x_{i})$,</li>
+<li>the squared bias of $\hat{f}(x_{i})$,</li>
+<li>the variance of the error $\epsilon$</li>
+</ul>
+<p>Or:
+$$
+E(y_{i} - \hat{f}(x_{i}))^2 = Var(\hat{f}(x_{i})) + [Bias(\hat{f}(x_{i}))]^2 + Var(\epsilon)
+$$</p>
+<p>To minimize test MSE (the left of the equation), we want a technique that has both low bias and low variance.</p>
+<p>In this parlance, <em>variance</em> refers to the amount by which $\hat{f}$ would change if estimated with different data. More flexible methods have higher variance</p>
+<p><em>Bias</em> refers to the error associated with using a model that is too simple. More flexible methods have lower bias.</p>
+<p>As a general rule, when we use flexible methods, variance will increase and bias will decrease. And when we use restrictive methods, bias will increase and variance will decrease. The goal of modeling is to find a method/model (for your problem/data set) that has low bias and low variance.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/linear-regression/">Linear Regression</a></li>
+    <li><a href="/regression-discontinuity-design/">Regression Discontinuity Design</a></li>
+    <li><a href="/regularized-regression/">Regularized Regression</a></li>
+    <li><a href="/splines/">Splines</a></li>
+    <li><a href="/variance-inflation-factor-vif/">Variance Inflation Factor (VIF)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

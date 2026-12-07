@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gini Index · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Gini Index</h1>
+    
+    <p class="meta">
+      <time datetime="2025-05-28">May 28, 2025</time>
+      <span class="tag">#stats</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>When building classifier decision trees, the Gini index is a metric used to determine the best way to split data at a given node. It is given by:
+$$
+G = \sum_{k=1}^K\hat{p}<em>{mk}(1-\hat{p}</em>{mk})
+$$
+where $\hat{p}_{mk}$ is the probability of observations in the $m$th region that are class $K$.</p>
+<p>The Gini index will be small if all $\hat{p}_{mk}$ are close to 1 or 0. The Gini index is also sometimes referred to as a measure of <em>node purity</em>, since a small value indicates that the node mostly contains observations from a single class.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/decision-trees/">Decision Trees</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

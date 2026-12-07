@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boosted Trees · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Boosted Trees</h1>
+    
+    <p class="meta">
+      <time datetime="2025-06-04">June 4, 2025</time>
+      <span class="tag">#machine_learning</span> <span class="tag">#stats/tree_based_models</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Gradient_boosting">Boosting</a> is another ensemble method where we use multiple trees to predict some outcome. Unlike random forests or bagging, though, boosting requires trees to be grown sequentially.</p>
+<p>In the boosting algorithm, we fit a tree to predict some outcome, $y$. We then take the residuals and fit another tree to predict those residuals. We repeat this process -- continuing to predict residuals -- until we fit $B$ trees, where $B$ is a user-specified hyperparameter.</p>
+<p>Boosting models have 3 tuning parameters:</p>
+<ol>
+<li>$B$, the number of trees to be fit. Note that unlike random forests, boosted tree models can overfit if $B$ is too large.</li>
+<li>$\lambda$, the learning rate (or penalty). This scales down the contribution of each tree to the overall prediction. Typical values are 0.01 or 0.001. Smaller values of $\lambda$ generally mean we'll need  more trees to get good predictions.</li>
+<li>$d$, the number of splits each tree is allowed. Because boosted trees work sequentially, we can use a small $d$ and still get good predictions, since each tree effectively contains the information in previous trees. A model comprised entirely of stumps ($d$ = 1) can be very strong if $B$ is large enough.</li>
+</ol>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

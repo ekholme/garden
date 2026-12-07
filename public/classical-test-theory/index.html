@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classical Test Theory · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Classical Test Theory</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-21">November 21, 2024</time>
+      <span class="tag">#stats/psychometrics</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-classical-test-theory">What is Classical Test Theory?</h2>
+<p>Classical test theory (CTT) is an approach to estimating a latent trait (e.g. math aptitude, attitude toward writing) that uses a measure (test) to estimate a person's amount of that trait. It's often contrasted with <a class="internal-link" href="/item-response-theory/">Item Response Theory</a>.</p>
+<p>The idea of CTT is expressed in the very basic equation:</p>
+<p>$$
+X = T + \epsilon
+$$</p>
+<p>Or, a person's score, $X$ on a test is their true score, $T$, plus some error, $\epsilon$. The error is assumed to be normally distributed with a mean of 0.</p>
+<h2 id="core-concepts">Core Concepts</h2>
+<h3 id="item-difficulty">Item Difficulty</h3>
+<p>In the CTT paradigm, item difficulty is the proportion of examinees who get the item correct. It's actually a measure of item easiness (since high values indicate that most people get the item correct).</p>
+<p>Although there might be reasons to include some very hard or very easy items in a test, it's generally beneficial for items to be around $p = 0.5$. Items with difficulty $p &lt; 0.2$ or $p &gt; 0.8$ probably should be reviewed.</p>
+<h3 id="item-discrimination">Item Discrimination</h3>
+<p>Item discrimination measures how well an item differentiates between high- and low-performing examinees. We typically use the point-biserial correlation as a measure of item discrimination. This is the Pearson correlation between examinees' scores on a single item and their overall score on the test. It can be calculated as:
+$$
+r_{pb}=\frac{\bar{X}<em>{1}-\bar{X}</em>{0}}{S_{X}}\sqrt{p_{j}(1-p_{j})}
+$$</p>
+<p>where:</p>
+<ul>
+<li>$\bar{X}_1$ is the average score for people who got the item correct;</li>
+<li>$\bar{X}_0$ is the average score for people who got the item incorrect;</li>
+<li>$S_X$ is the standard deviation of the total test scores</li>
+<li>$p_j$ is the item difficulty</li>
+</ul>
+<p><em>note that when we calculate the average test scores, we should exclude the item for which we are calculating discrimination in these scores. Leaving that item in will bias the estimates.</em></p>
+<p>Rules of thumb for interpreting item discrimination estimates:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Discrimination ($r_{pb}$)</strong></th>
+<th><strong>Quality Evaluation</strong></th>
+<th><strong>Action</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>$\ge 0.40$</strong></td>
+<td>Excellent</td>
+<td>Keep item</td>
+</tr>
+<tr>
+<td><strong>$0.30 - 0.39$</strong></td>
+<td>Good</td>
+<td>Little to no revision needed</td>
+</tr>
+<tr>
+<td><strong>$0.20 - 0.29$</strong></td>
+<td>Marginal</td>
+<td>Needs improvement/review</td>
+</tr>
+<tr>
+<td><strong>$&lt; 0.20$</strong></td>
+<td>Poor</td>
+<td>Eliminate or rewrite</td>
+</tr>
+<tr>
+<td><strong>Negative ($&lt; 0.00$)</strong></td>
+<td>Defective</td>
+<td><strong>Major red flag:</strong> High scorers are missing it, low scorers are guessing correctly (often miskeyed).</td>
+</tr>
+</tbody>
+</table>
+<p>In CTT, item discrimination tends to peak when item difficulty is around $p = 0.5$, since this provides the maximum variability. If items are extremely hard or extremely easy, the variance ($p(1-p)$) is near zero, which will make the discrimination low.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/item-information/">Item Information</a></li>
+    <li><a href="/item-response-theory/">Item Response Theory</a></li>
+    <li><a href="/reliability/">Reliability</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

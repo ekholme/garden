@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cronbach&#39;s Alpha · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Cronbach&#39;s Alpha</h1>
+    
+    <p class="meta">
+      <time datetime="2026-08-04">August 4, 2026</time>
+      <span class="tag">#stats/psychometrics</span> <span class="tag">#psychometrics/reliability</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Cronbach%27s_alpha">Cronbach's alpha</a> is a <a class="internal-link" href="/reliability/">reliability</a> coefficient and a measure of internal consistency of a test/scale. The formula for alpha is:
+$$
+\alpha = \frac{k}{k-1}\left( 1-\frac{\sum_{i=1}^k\sigma^2_{y_{i}}}{\sigma^2_{X}} \right)
+$$
+where</p>
+<ul>
+<li>$k$ is the number of items in the test/scale;</li>
+<li>$\sigma^2_{y_{i}}$ is the variance of each item; and</li>
+<li>$\sigma^2_{X}$ is the variance of the total (observed) scores</li>
+</ul>
+<h2 id="assumptions">Assumptions</h2>
+<ol>
+<li><strong>Tau Equivalence.</strong> Alpha assumes that items in a test are tau equivalent, i.e. that they all measure the underlying trait equally well. Applying factor-analytic terms, this would assume that items have equal factor loadings. If this assumption is violated (which is almost always true in the real world), then alpha will underestimate reliability.</li>
+<li><strong>Uncorrelated Errors.</strong> Alpha assumes that errors between items are uncorrelated. The only correlation between items on the scale should be attributable to the underlying construct being measured. Residual correlations will inflate alpha.</li>
+</ol>
+<p>Because these assumptions are rarely met in the real world, particularly the assumption of tau-equivalence, we should prefer alternative measures of reliability, such as <span class="broken-link">McDonald's Omega</span></p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/reliability/">Reliability</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

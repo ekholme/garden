@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Linux</h1>
+    
+    <p class="meta">
+      <time datetime="2025-12-17">December 17, 2025</time>
+      <span class="tag">#linux</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> is a family of free and open-source operating systems that serve as a contrast to proprietary operating systems such as Windows and MacOS.</p>
+<p>It serves as a middleman between the computer's hardware and the software you run.</p>
+<p>Technically, &quot;linux&quot; refers only to the kernel, although it's colloquially used to refer to the entire operating system.</p>
+<h2 id="architecture">Architecture</h2>
+<p>The architecture of linux is like an onion, or a set of concentric circles. At the innermost layer is the <strong>hardware</strong>. The next layer is the <strong>linux kernel</strong>, which determines which applications can interact with the hardware, how they interact with the hardware, how to allocate resources, etc. The <strong>kernel</strong> is the only component that interacts directly with the hardware.</p>
+<p>The next layer is the <strong>shell</strong>. This is a (text) interface that allows users to interact with the kernel via commands</p>
+<p>The outermost layer consists of <strong>applications</strong> and other pieces of software.</p>
+<h2 id="distributions">Distributions</h2>
+<p>Since Linux is open-source, different groups have created their own spins on Linux. These distributions (<em>distros</em>) prioritize different features and make various tradeoffs.</p>
+<p>Some popular distros include:</p>
+<h3 id="ubuntu">Ubuntu</h3>
+<p>Ubuntu is one of the most popular Linux distros. It's designed for accessibility and user-friendliness. It's a good choice for beginners to Linux.</p>
+<p>One drawback of Ubuntu is the Snap package format, which some criticize as being too centralized.</p>
+<h3 id="debian">Debian</h3>
+<p>Debian is one of the oldest Linux distros, and it serves as the foundation for many other distros, including Ubuntu. Debian prioritizes extreme stability.</p>
+<p>One of the tradeoffs for this stability is that it takes a long time to get the newest versions of apps/packages onto Debian -- sometimes months or even years.</p>
+<h3 id="arch">Arch</h3>
+<p><em>see also <a class="internal-link" href="/arch-linux/">Arch Linux</a></em></p>
+<p>Arch is a &quot;DIY&quot; operating system. It provides a bare minimum system by default and asks users to install additional packages as they need them.</p>
+<p>In contrast to Debian, Arch prioritizes bleeding-edge software, and makes it easy to install the latest versions of everything. Arch itself uses a &quot;rolling release&quot; model, where you install it once and it continues to update forever.</p>
+<p>Some downsides of Arch are the extensive (manual) configuration required and the relative ease with which you can break things on your system by updating packages.</p>
+<h3 id="fedora">Fedora</h3>
+<p>Fedora offers something of a middle ground between Ubuntu and Arch. It's more up-to-date than Ubuntu (which tends to lean more toward prioritizing stability) and more stable than Arch.</p>
+<p>One of the tradeoffs, though, is that Fedora has a short lifecycle, releasing a new major version every 6-12 months.</p>
+<h3 id="mint">Mint</h3>
+<p>Mint is based on Ubuntu and is designed to feel familiar to people coming from Windows. It typically includes everything you need (e.g. drivers) out of the box.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/arch-linux/">Arch Linux</a></li>
+    <li><a href="/">Brain</a></li>
+    <li><a href="/dotfiles/">dotfiles</a></li>
+    <li><a href="/sudo/">sudo</a></li>
+    <li><a href="/systemd/">systemd</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

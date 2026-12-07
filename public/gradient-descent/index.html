@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient Descent · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Gradient Descent</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-15">November 15, 2024</time>
+      <span class="tag">#stats/algorithms</span> <span class="tag">#programming/julia</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-gradient-descent">What is Gradient Descent?</h2>
+<p><a href="https://en.wikipedia.org/wiki/Gradient_descent">Gradient Descent</a>, or Stochastic Gradient Descent, is a machine learning algorithm that optimizes parameter estimates for a model by (slowly) adjusting the estimates according to gradients (partial derivatives) and some loss function. The 7 &quot;steps&quot; of gradient descent, according to Jeremy Howard's <a href="https://course.fast.ai/">fastai course</a> on <a class="internal-link" href="/deep-learning-overview/">deep learning</a>, are:</p>
+<ol>
+<li>Initialize the parameters;</li>
+<li>Use parameters and input data to predict an outcome;</li>
+<li>Calculate the model's loss;</li>
+<li>Calculate the gradient (partial derivative for each model parameter);</li>
+<li>Update the parameter estimates using the gradient multiplied by some learning rate;</li>
+<li>Repeat steps 2-5;</li>
+<li>Stop according to some criteria (number of iterations, hitting a threshold re: model improvement).</li>
+</ol>
+<p>The gradient descent algorithm is flexible enough to optimize the parameter estimates of arbitrary (but differentiable) functions, which makes it useful for machine learning, and deep learning in particular.</p>
+<h2 id="gradient-descent-implementation">Gradient Descent Implementation</h2>
+<p>Below is the basic gradient descent algorithm for a regression problem using mean-square error as the loss function implemented in <a class="internal-link" href="/julia/">Julia</a>. You can see a full worked example <a href="https://leakybrain.ericekholm.com/stats/gradient_descent">here</a></p>
+<pre><code class="language-julia">#first we define a loss function
+function mse_loss(X, y, b)
+	ŷ = X * b
+    l = mean((y .- ŷ) .^ 2)
+    return l
+end
+
+function grad_descent(X, y; lr=0.01, tol=0.01, max_iter=1_000, noisy=false)
+    #randomly initialize betas
+    β = rand(size(X)[2])
+    
+    #init error to something large
+    err = 1e10
+
+    #initialize iterations at 0
+    iter = 0
+
+    #define a function to get the gradient of the loss function at a given set of betas
+    d(b) = ForwardDiff.gradient(params -&gt; mse_loss(X, y, params), b)
+
+    while err &gt; tol &amp;&amp; iter &lt; max_iter
+        β -= lr * d(β)
+        err = mse_loss(X, y, β)
+        if (noisy == true)
+            println(&quot;Iteration $(iter): current error is $(err)&quot;)
+        end
+        iter += 1
+    end
+    return β
+end
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/">Brain</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structs (Julia) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Structs (Julia)</h1>
+    
+    <p class="meta">
+      <time datetime="2026-04-01">April 1, 2026</time>
+      <span class="tag">#programming/julia</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Structs in <a class="internal-link" href="/julia/">Julia</a> provide users with ways to define their own data types. Users can then define functions that accept these user-defined types as appropriate.</p>
+<p>Julia provides two different types of structs: a <code>struct</code> and a <code>mutable struct</code>. They can be defined as follows:</p>
+<pre><code class="language-julia">struct Dog
+	name::String
+	age::Integer
+end
+
+mutable struct DogTwo
+	name::String
+	age::Integer
+end
+</code></pre>
+<p>When a struct is defined, Julia also automatically provides a constructor function where each field of the struct is an argument to the constructor, e.g.:</p>
+<pre><code class="language-julia">dog1 = Dog(&quot;Nala&quot;, 9)
+dog2 = DogTwo(&quot;Darcy&quot;, 3)
+</code></pre>
+<p>But we can also create our own constructor functions as well, e.g.:</p>
+<pre><code class="language-julia">function Dog(name::String, age::AbstractFloat)
+	age_f = Int(floor(age))
+	return Dog(name, age_f)
+end
+</code></pre>
+<p>The difference between a <code>struct</code> and a <code>mutable struct</code> is that fields in a struct <em>cannot</em> be modified after they're defined, whereas fields in a <code>mutable struct</code> can.</p>
+<pre><code class="language-julia">dog1 = Dog(&quot;Nala&quot;, 9)
+dog2 = DogTwo(&quot;Darcy&quot;, 3)
+
+# this will error
+dog1.age = 10
+
+# this will work
+dog2.age = 4
+</code></pre>
+<p>I tend to pretty much always use mutable structs because they tend to make more sense for my workflows, and I'd prefer the ability to change field values if necessary. But I assume there's a performance benefit to using a regular <code>struct</code></p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://docs.julialang.org/en/v1/manual/types/">Julia Manual Section on Types</a></li>
+</ul>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

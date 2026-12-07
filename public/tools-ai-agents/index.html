@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools (AI Agents) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Tools (AI Agents)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-11">November 11, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><em>Tools</em> are the tools that an <a class="internal-link" href="/ai-agents/">AI agent</a> has available to it to interact with the outside world. We might think of tools as aligning with common API methods (e.g. GET, POST, PATCH, DELETE). Tools allow agents to access real-time information. Tools tend to fall into 2 different buckets:</p>
+<ol>
+<li>Letting the model learn something new (by fetching real-time data, e.g. a weather forecast); or</li>
+<li>Letting the model do something (e.g. writing to a database)</li>
+</ol>
+<p>Tools are often made available through the <a class="internal-link" href="/model-context-protocol-mcp/">Model Context Protocol (MCP)</a>, which (among other things), provides a set of standards for exposing and defining tools.</p>
+<h2 id="tool-types">Tool Types</h2>
+<p>There are 3 broad tool types that models are able to interact with:</p>
+<ul>
+<li>Extensions</li>
+<li>Functions</li>
+<li>Data Stores</li>
+</ul>
+<h3 id="extensions">Extensions</h3>
+<p>Extensions are essentially components that bridge the gap between an agent and an API in a standardized way. In the previous example, we might have an extension between our agent and the Google Flights API.</p>
+<p>The extension would need to teach the agent (via examples) how to use the API endpoint. It would also need to teach the agent what parameters are required to successfully call the API endpoint.</p>
+<p>Extensions can be modular -- they can be crafted independent of the agent, then provided as part of the agent's configuration.</p>
+<p>An illustration of extensions in the agent architecture is shown below:</p>
+<p><span class="broken-link">ai_agent_extensions.png</span>
+Google provides several &quot;out of the box&quot; extensions in Vertex AI. See p. 16 of <a href="https://drive.google.com/file/d/1W8EnoPXRLTQesfjvb-b3Zj-dnBf1f--n/view">this whitepaper</a> for an example using the <code>code_interpreter</code> extension.</p>
+<h3 id="functions">Functions</h3>
+<p>A model can take a set of known functions and decide when to use each function as well as what arguments the function takes. Functions differ from extensions in that:</p>
+<ol>
+<li>A model will output a function and its arguments, but it doesn't make an API call.</li>
+<li>Functions are executed on the client side, whereas extensions are executed on the agent (server) side.</li>
+</ol>
+<p>So, using the flights example, the model might output something like:
+<code>get_flights(from='richmond, to='san diego')</code> (or, more realistically, something like this formatted in JSON). Although this seems less efficient, there are many reasons why we might not want the agent to directly make the API call:</p>
+<ol>
+<li>API calls need to be made by a different component of the application (e.g. they need to go through some middleware first);</li>
+<li>We want to batch several API calls together;</li>
+<li>Additional transformations need to be applied to the API response that the agent cannot perform</li>
+<li>We might want the LLM to <em>suggest</em> a function to use, but we don't want to pass our credentials (e.g. an API key) to the LLM or extension to actually  call the function;</li>
+</ol>
+<p>The image below illustrates the different between extensions and functions:</p>
+<p><img src="/img/ai_agent_functions_vs_extensions.png" alt="">
+<span class="broken-link">ai_agent_functions_vs_extensions.png</span>
+In general, functions offer the developer much more control over how data flows through their application than extensions do.</p>
+<p>Page 26 of <a href="https://drive.google.com/file/d/1W8EnoPXRLTQesfjvb-b3Zj-dnBf1f--n/view">this whitepaper</a> contains an example of how to write code to generate a function.</p>
+<h3 id="data-stores">Data Stores</h3>
+<p>Data stores allow developers to provide additional data in its original format to an agent, eliminating the need for time-consuming data transformations, model retraining, or fine-tuning. The data store <a class="internal-link" href="/embeddings/">converts the incoming document into embeddings</a> that the agent can use.</p>
+<p>Data stores are typically implemented as <a class="internal-link" href="/embeddings/#vector-databases">vector databases</a>.</p>
+<p>In a way, then, <a class="internal-link" href="/retrieval-augmented-generation/">RAG</a> models are a subset of AI agents, in that the data stores that enable RAGs are just one possible tool that agents can access.</p>
+<h2 id="best-practices-for-tool-use">Best Practices for Tool Use</h2>
+<h3 id="write-good-documentation">Write good documentation</h3>
+<p>Essentially, we want to just write good documentation for AI tools, just like we would for any other piece of software.</p>
+<ul>
+<li><strong>Use clear names.</strong> <code>create_critical_bug_in_jira_with_priority</code> is better than <code>update_jira</code>.</li>
+<li><strong>Describe all input and output parameters.</strong> This should also include type declarations.</li>
+<li><strong>Simplify parameter lists.</strong> If the parameter list gets too long, we probably need a class/object we can pass as a parameter.</li>
+<li><strong>Clarify tool descriptions.</strong></li>
+<li><strong>Add targeted examples.</strong></li>
+<li><strong>Provide default values.</strong></li>
+</ul>
+<h3 id="describe-actions-not-implementations">Describe actions, not implementations</h3>
+<p>Tell what the tool does, not how it does it.</p>
+<h3 id="publish-tasks-not-api-calls">Publish tasks, not API calls</h3>
+<p>Avoid creating tools that are just thin wrappers over API calls. Tools should clearly capture the actions the agent might take on behalf of the user, and document the action(s) and the parameters needed. For example, we want a task called <code>book_meeting_room()</code>, not <code>call_reservation_api()</code></p>
+<h3 id="make-tools-as-granular-as-possible">Make tools as granular as possible.</h3>
+<p>This is basically the same as writing granular functions. Define clear responsibilities for the tool, and avoid creating tools that take many steps or perform multiple actions (except in some exceptional cases).</p>
+<h3 id="design-for-concise-output">Design for concise output</h3>
+<p>Avoid returning large responses, which can eat up the output context of an LLM. Where possible, instead of returning a large query result or file to an LLM directly, instead write it to a temporary database table and allow the model (or a subsequent tool) to access this table. Artifact Service in <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a> provides persistent external storage as part of the ADK.</p>
+<h3 id="validate-io">Validate IO</h3>
+<p>We should always be validating tool inputs and outputs.</p>
+<h3 id="provide-descriptive-error-messages">Provide descriptive error messages</h3>
+<p>This can help us understand how our tools/agents are failing and how we can improve them moving forward.</p>
+<h2 id="additional-links">Additional Links</h2>
+<h3 id="kaggle-notebooks">Kaggle Notebooks</h3>
+<ul>
+<li><a href="https://www.kaggle.com/code/ekholme/day-2a-agent-tools/edit">Agent Tools</a>. This notebook shows how to create an agent with access to <a class="internal-link" href="/custom-ai-agent-tools/">custom tools</a>.</li>
+<li>[Agent Tools 2]. This notebook shows how to <a class="internal-link" href="/model-context-protocol-mcp/#example-using-mcp-with-agents">create agents with MCP tools</a> and how to create agents that pause operations for human input.</li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/agent-memory-with-adk/">Agent Memory with ADK</a></li>
+    <li><a href="/ai-agents/">AI Agents</a></li>
+    <li><a href="/custom-ai-agent-tools/">Custom AI Agent Tools</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/model-context-protocol-mcp/">Model Context Protocol (MCP)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

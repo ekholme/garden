@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vim Keybindings · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Vim Keybindings</h1>
+    
+    <p class="meta">
+      <time datetime="2025-10-14">October 14, 2025</time>
+      <span class="tag">#vim</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>This is  a non-comprehensive list of Vim keybindings.</p>
+<h2 id="open-a-file-from-normal-mode">Open a File (from normal mode)</h2>
+<p><code>:e file_name</code>, e.g. <code>:e funcs.py</code></p>
+<h2 id="close-a-file-from-normal-mode">Close a File (from normal mode)</h2>
+<p><code>:q</code></p>
+<h2 id="save-a-file">Save a file</h2>
+<p>To save a file, use <code>:w</code> in normal mode.</p>
+<p>To save and quit, use <code>:wq</code></p>
+<p>To save and quit all, use <code>:wqa</code></p>
+<p>To save the current file as &quot;my_new_file.txt&quot;: <code>:w my_new_file.txt</code></p>
+<h2 id="search-and-jump-between-matches">Search and Jump Between Matches</h2>
+<p>Start a search while in Normal Mode by using <code>/pattern</code>, then pressing <code>Enter</code>.</p>
+<p>Jump between matches with <code>n</code> (next) or <code>N</code> (previous)</p>
+<h2 id="jump-to-a-line-number">Jump to a Line Number</h2>
+<p>Type <code>:LINE_NUMBER</code> and hit enter, e.g. <code>:70</code> to go to line 70</p>
+<h2 id="find-and-replace">Find and Replace</h2>
+<p>To find a replace all instances of a pattern in a file:</p>
+<p><code>:%s/pattern/replacement/g</code></p>
+<h2 id="indent">Indent</h2>
+<p>To indent multiple lines at once, highlight all of the desired lines, then use <code>&gt;</code></p>
+<h2 id="moving-between-panes">Moving Between Panes</h2>
+<p>To move between panes, we can use <code>Ctrl + w + h</code> to move left or <code>Ctrl + w + l</code> to move right</p>
+<h2 id="deleting">Deleting</h2>
+<p><code>dd</code> will delete a line. <code>u</code> will undo the last action (similar to <code>Ctrl+Z</code>)</p>
+<p>We can delete the current line and the 2 below it (3 total) with <code>d3j</code> (delete 3 down).</p>
+<p>We can delete a single word with <code>dw</code>.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

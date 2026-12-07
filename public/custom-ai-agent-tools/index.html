@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom AI Agent Tools · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Custom AI Agent Tools</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-11">November 11, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> <span class="tag">#programming/gcp</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>The <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a> (ADK) provides some built-in <a class="internal-link" href="/tools-ai-agents/">tools</a> that can be used in <a class="internal-link" href="/ai-agents/">AI Agents</a>, but we might also want to build custom tools. For instance, we might want tools that have access to private data or that can perform actions not specified in existing tools.</p>
+<p>Using Google's ADK, we can turn any <a class="internal-link" href="/python/">Python</a> function into a tool by following these guidelines:</p>
+<ol>
+<li>Write a python function;</li>
+<li>Follow the <a class="internal-link" href="/tools-ai-agents/#best-practices-for-tool-use">best practices for AI agent tools</a>;</li>
+<li>Add the function to the agent's <code>tools=[]</code> list</li>
+</ol>
+<h2 id="example-currency-converter">Example: Currency Converter</h2>
+<p>We're going to build the following agent that will convert currency for us, taking into account:</p>
+<ol>
+<li>the fee associated with different payment methods, and</li>
+<li>the current exchange rate</li>
+</ol>
+<p>We'll also include an agent tool (<code>Calculation Agent</code>) that can execute python code and perform the calculation directly, rather than asking the LLM to perform the calculation.</p>
+<p>Here's a diagram of what this looks like:</p>
+<p><img src="https://storage.googleapis.com/github-repo/kaggle-5days-ai/day2/enhanced-currency-agent.png" alt=""></p>
+<h3 id="define-python-functions">Define Python Functions</h3>
+<pre><code class="language-python"># Pay attention to the docstring, type hints, and return value.
+def get_fee_for_payment_method(method: str) -&gt; dict:
+    &quot;&quot;&quot;Looks up the transaction fee percentage for a given payment method.
+
+    This tool simulates looking up a company's internal fee structure based on
+    the name of the payment method provided by the user.
+
+    Args:
+        method: The name of the payment method. It should be descriptive,
+                e.g., &quot;platinum credit card&quot; or &quot;bank transfer&quot;.
+
+    Returns:
+        Dictionary with status and fee information.
+        Success: {&quot;status&quot;: &quot;success&quot;, &quot;fee_percentage&quot;: 0.02}
+        Error: {&quot;status&quot;: &quot;error&quot;, &quot;error_message&quot;: &quot;Payment method not found&quot;}
+    &quot;&quot;&quot;
+    # This simulates looking up a company's internal fee structure.
+    fee_database = {
+        &quot;platinum credit card&quot;: 0.02,  # 2%
+        &quot;gold debit card&quot;: 0.035,  # 3.5%
+        &quot;bank transfer&quot;: 0.01,  # 1%
+    }
+
+    fee = fee_database.get(method.lower())
+    if fee is not None:
+        return {&quot;status&quot;: &quot;success&quot;, &quot;fee_percentage&quot;: fee}
+    else:
+        return {
+            &quot;status&quot;: &quot;error&quot;,
+            &quot;error_message&quot;: f&quot;Payment method '{method}' not found&quot;,
+        }
+        
+
+def get_exchange_rate(base_currency: str, target_currency: str) -&gt; dict:
+    &quot;&quot;&quot;Looks up and returns the exchange rate between two currencies.
+
+    Args:
+        base_currency: The ISO 4217 currency code of the currency you
+                       are converting from (e.g., &quot;USD&quot;).
+        target_currency: The ISO 4217 currency code of the currency you
+                         are converting to (e.g., &quot;EUR&quot;).
+
+    Returns:
+        Dictionary with status and rate information.
+        Success: {&quot;status&quot;: &quot;success&quot;, &quot;rate&quot;: 0.93}
+        Error: {&quot;status&quot;: &quot;error&quot;, &quot;error_message&quot;: &quot;Unsupported currency pair&quot;}
+    &quot;&quot;&quot;
+
+    # Static data simulating a live exchange rate API
+    # In production, this would call something like: requests.get(&quot;api.exchangerates.com&quot;)
+    rate_database = {
+        &quot;usd&quot;: {
+            &quot;eur&quot;: 0.93,  # Euro
+            &quot;jpy&quot;: 157.50,  # Japanese Yen
+            &quot;inr&quot;: 83.58,  # Indian Rupee
+        }
+    }
+
+    # Input validation and processing
+    base = base_currency.lower()
+    target = target_currency.lower()
+
+    # Return structured result with status
+    rate = rate_database.get(base, {}).get(target)
+    if rate is not None:
+        return {&quot;status&quot;: &quot;success&quot;, &quot;rate&quot;: rate}
+    else:
+        return {
+            &quot;status&quot;: &quot;error&quot;,
+            &quot;error_message&quot;: f&quot;Unsupported currency pair: {base_currency}/{target_currency}&quot;,
+        }
+</code></pre>
+<h3 id="define-a-calculation-agent">Define a Calculation Agent</h3>
+<p>The calculation agent is being used as a tool here by the currency agent (which we'll define next). Its purpose is to execute python code to perform a calculation rather than asking the LLM to perform the calculation. This is useful because sometimes LLMs fail when asked to calculate things, so we're offloading the calculation to python.</p>
+<pre><code class="language-python">calculation_agent = LlmAgent(
+    name=&quot;CalculationAgent&quot;,
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    instruction=&quot;&quot;&quot;You are a specialized calculator that ONLY responds with Python code. You are forbidden from providing any text, explanations, or conversational responses.
+ 
+     Your task is to take a request for a calculation and translate it into a single block of Python code that calculates the answer.
+     
+     **RULES:**
+    1.  Your output MUST be ONLY a Python code block.
+    2.  Do NOT write any text before or after the code block.
+    3.  The Python code MUST calculate the result.
+    4.  The Python code MUST print the final result to stdout.
+    5.  You are PROHIBITED from performing the calculation yourself. Your only job is to generate the code that will perform the calculation.
+   
+    Failure to follow these rules will result in an error.
+       &quot;&quot;&quot;,
+    code_executor=BuiltInCodeExecutor(),  # Use the built-in Code Executor Tool. This gives the agent code execution capabilities
+)
+</code></pre>
+<h3 id="define-our-currency-agent">Define our Currency Agent</h3>
+<p>Next, we want to define our currency agent and give it access to all of the tools we just defined.</p>
+<pre><code class="language-python">enhanced_currency_agent = LlmAgent(
+    name=&quot;enhanced_currency_agent&quot;,
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    # Updated instruction
+    instruction=&quot;&quot;&quot;You are a smart currency conversion assistant. You must strictly follow these steps and use the available tools.
+
+  For any currency conversion request:
+
+   1. Get Transaction Fee: Use the get_fee_for_payment_method() tool to determine the transaction fee.
+   2. Get Exchange Rate: Use the get_exchange_rate() tool to get the currency conversion rate.
+   3. Error Check: After each tool call, you must check the &quot;status&quot; field in the response. If the status is &quot;error&quot;, you must stop and clearly explain the issue to the user.
+   4. Calculate Final Amount (CRITICAL): You are strictly prohibited from performing any arithmetic calculations yourself. You must use the calculation_agent tool to generate Python code that calculates the final converted amount. This 
+      code will use the fee information from step 1 and the exchange rate from step 2.
+   5. Provide Detailed Breakdown: In your summary, you must:
+       * State the final converted amount.
+       * Explain how the result was calculated, including:
+           * The fee percentage and the fee amount in the original currency.
+           * The amount remaining after deducting the fee.
+           * The exchange rate applied.
+    &quot;&quot;&quot;,
+    tools=[
+        get_fee_for_payment_method,
+        get_exchange_rate,
+        AgentTool(agent=calculation_agent),  # Using another agent as a tool!
+    ],
+)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/tools-ai-agents/">Tools (AI Agents)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

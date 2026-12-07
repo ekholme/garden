@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Session Management with ADK · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Agent Session Management with ADK</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-12">November 12, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>This note contains an example of how to manage <a class="internal-link" href="/context-engineering/#sessions">sessions</a> with <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a> (ADK) in <a class="internal-link" href="/python/">Python</a>. It pulls heavily from <a href="https://www.kaggle.com/code/ekholme/day-3a-agent-sessions/edit">this Kaggle notebook</a></p>
+<h2 id="setup">Setup</h2>
+<p>First, we import libraries.</p>
+<pre><code class="language-python">from typing import Any, Dict
+
+from google.adk.agents import Agent, LlmAgent
+from google.adk.apps.app import App, EventsCompactionConfig
+from google.adk.models.google_llm import Gemini
+from google.adk.sessions import DatabaseSessionService
+from google.adk.sessions import InMemorySessionService
+from google.adk.runners import Runner
+from google.adk.tools.tool_context import ToolContext
+from google.genai import types
+</code></pre>
+<p>Then we define a helper function to run a session:</p>
+<pre><code class="language-python"># Define helper functions that will be reused throughout the notebook
+async def run_session(
+    runner_instance: Runner,
+    user_queries: list[str] | str = None,
+    session_name: str = &quot;default&quot;,
+):
+    print(f&quot;\n ### Session: {session_name}&quot;)
+
+    # Get app name from the Runner
+    app_name = runner_instance.app_name
+
+    # Attempt to create a new session or retrieve an existing one
+    try:
+        session = await session_service.create_session(
+            app_name=app_name, user_id=USER_ID, session_id=session_name
+        )
+    except:
+        session = await session_service.get_session(
+            app_name=app_name, user_id=USER_ID, session_id=session_name
+        )
+
+    # Process queries if provided
+    if user_queries:
+        # Convert single query to list for uniform processing
+        if type(user_queries) == str:
+            user_queries = [user_queries]
+
+        # Process each query in the list sequentially
+        for query in user_queries:
+            print(f&quot;\nUser &gt; {query}&quot;)
+
+            # Convert the query string to the ADK Content format
+            query = types.Content(role=&quot;user&quot;, parts=[types.Part(text=query)])
+
+            # Stream the agent's response asynchronously
+            async for event in runner_instance.run_async(
+                user_id=USER_ID, session_id=session.id, new_message=query
+            ):
+                # Check if the event contains valid content
+                if event.content and event.content.parts:
+                    # Filter out empty or &quot;None&quot; responses before printing
+                    if (
+                        event.content.parts[0].text != &quot;None&quot;
+                        and event.content.parts[0].text
+                    ):
+                        print(f&quot;{MODEL_NAME} &gt; &quot;, event.content.parts[0].text)
+    else:
+        print(&quot;No queries!&quot;)
+</code></pre>
+<p>And we configure retry options, since we're hitting an external tool:</p>
+<pre><code class="language-python">retry_config = types.HttpRetryOptions(
+    attempts=5,  # Maximum retry attempts
+    exp_base=7,  # Delay multiplier
+    initial_delay=1,
+    http_status_codes=[429, 500, 503, 504],  # Retry on these HTTP errors
+)
+</code></pre>
+<h2 id="creating-a-stateful-agent">Creating a Stateful Agent</h2>
+<p>Next we'll create a stateful agent using ADK. We'll just manage the session in memory for now, but there are other options:</p>
+<pre><code class="language-python">APP_NAME = &quot;default&quot;  # Application
+USER_ID = &quot;default&quot;  # User
+SESSION = &quot;default&quot;  # Session
+
+MODEL_NAME = &quot;gemini-2.5-flash-lite&quot;
+
+
+# Step 1: Create the LLM Agent
+root_agent = Agent(
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    name=&quot;text_chat_bot&quot;,
+    description=&quot;A text chatbot&quot;,  # Description of the agent's purpose
+)
+
+# Step 2: Set up Session Management
+# InMemorySessionService stores conversations in RAM (temporary)
+session_service = InMemorySessionService()
+
+# Step 3: Create the Runner
+runner = Runner(agent=root_agent, app_name=APP_NAME, session_service=session_service)
+</code></pre>
+<p>We can then prompt it with a few things:</p>
+<pre><code class="language-python"># Run a conversation with two queries in the same session
+# Notice: Both queries are part of the SAME session, so context is maintained
+await run_session(
+    runner,
+    [
+        &quot;Hi, I am Sam! What is the capital of United States?&quot;,
+        &quot;Hello! What is my name?&quot;,  # This time, the agent should remember!
+    ],
+    &quot;stateful-agentic-session&quot;,
+)
+</code></pre>
+<p>And if we want to see if it can remember what we asked earlier, we can:</p>
+<pre><code class="language-python"># Run this cell after restarting the kernel. All this history will be gone...
+await run_session(
+    runner,
+    [&quot;What did I ask you about earlier?&quot;, &quot;And remind me, what's my name?&quot;],
+    &quot;stateful-agentic-session&quot;,
+)  # Note, we are using same session name
+</code></pre>
+<h2 id="creating-persistent-sessions">Creating Persistent Sessions</h2>
+<p>Using in-memory sessions is fine for prototyping, but it's typically not the best approach for production applications. ADK offers a handful of different <code>SessionService</code> implementations depending on a user's needs:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Use Case</th>
+<th>Persistence</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>InMemorySessionService</strong></td>
+<td>Development &amp; Testing</td>
+<td>❌ Lost on restart</td>
+<td>Quick prototypes</td>
+</tr>
+<tr>
+<td><strong>DatabaseSessionService</strong></td>
+<td>Self-managed apps</td>
+<td>✅ Survives restarts</td>
+<td>Small to medium apps</td>
+</tr>
+<tr>
+<td><strong>Agent Engine Sessions</strong></td>
+<td>Production on GCP</td>
+<td>✅ Fully managed</td>
+<td>Enterprise scale</td>
+</tr>
+<tr>
+<td>If we want to create a <code>DatabaseSessionService</code> using <a class="internal-link" href="/sqlite/">SQLite</a>, we can set this up as follows:</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># Step 1: Create the same agent (notice we use LlmAgent this time)
+chatbot_agent = LlmAgent(
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    name=&quot;text_chat_bot&quot;,
+    description=&quot;A text chatbot with persistent memory&quot;,
+)
+
+# Step 2: Switch to DatabaseSessionService
+# SQLite database will be created automatically
+db_url = &quot;sqlite:///my_agent_data.db&quot;  # Local SQLite file
+session_service = DatabaseSessionService(db_url=db_url)
+
+# Step 3: Create a new runner with persistent storage
+runner = Runner(agent=chatbot_agent, app_name=APP_NAME, session_service=session_service)
+</code></pre>
+<p>And we can interact with the model again:</p>
+<pre><code class="language-python">await run_session(
+    runner,
+    [&quot;Hi, I am Sam! What is the capital of the United States?&quot;, &quot;Hello! What is my name?&quot;],
+    &quot;test-db-session-01&quot;,
+)
+</code></pre>
+<p>If we want to see how the data is stored in the database, we can do that via:</p>
+<pre><code class="language-python">import sqlite3
+
+def check_data_in_db():
+    with sqlite3.connect(&quot;my_agent_data.db&quot;) as connection:
+        cursor = connection.cursor()
+        result = cursor.execute(
+            &quot;select app_name, session_id, author, content from events&quot;
+        )
+        print([_[0] for _ in result.description])
+        for each in result.fetchall():
+            print(each)
+
+
+check_data_in_db()
+</code></pre>
+<h2 id="context-compaction">Context Compaction</h2>
+<p>ADK also supports compacting context/events stored in the session. This summarizes past events, making the context easier for the agent to work with. Here's how we would implement this:</p>
+<pre><code class="language-python"># Re-define our app with Events Compaction enabled
+research_app_compacting = App(
+    name=&quot;research_app_compacting&quot;,
+    root_agent=chatbot_agent,
+    # This is the new part!
+    events_compaction_config=EventsCompactionConfig(
+        compaction_interval=3,  # Trigger compaction every 3 invocations
+        overlap_size=1,  # Keep 1 previous turn for context
+    ),
+)
+
+db_url = &quot;sqlite:///my_agent_data.db&quot;  # Local SQLite file
+session_service = DatabaseSessionService(db_url=db_url)
+
+# Create a new runner for our upgraded app
+research_runner_compacting = Runner(
+    app=research_app_compacting, session_service=session_service
+)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/agent-memory-with-adk/">Agent Memory with ADK</a></li>
+    <li><a href="/context-engineering/">Context Engineering</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

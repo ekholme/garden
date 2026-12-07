@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLite · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>SQLite</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-11">November 11, 2024</time>
+      <span class="tag">#database/relational_db</span> <span class="tag">#programming/cli</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-sqlite">What is SQLite?</h2>
+<p><a href="https://www.sqlite.org/index.html">SQLite</a> is basically a small, self-contained database that can be embedded in other applications. It's useful for applications or devices that don't need or want to connect to an external database like <a class="internal-link" href="/postgres/">Postgres</a> or some cloud offering.</p>
+<p>SQLite is nice for lots of reasons -- it's easy to install (see below), it's typically just something you link into your application via a library, it's minimalistic but also feature-rich (e.g. it has CTEs, full-text search, JSON compatibility). It reminds me of <span class="broken-link">DuckDB</span> is a lot of ways, but DuckDB is more intended for analytic, column-oriented workflows whereas SQLite is more intended for row-oriented operations.</p>
+<p>That said, one of SQLite's strengths (that it's bundled with the server) is also one of its weaknesses. That is, if the application server explodes, so does the database. Pre-iCloud phones are a useful analogy. Before there were cloud backups for your phone, if you fell into a pool, all of your data on the phone was probably lost. So I guess don't throw your SQLite-powered application server into a pool...</p>
+<h2 id="installing-sqlite">Installing SQLite</h2>
+<p>The easiest way to install sqlite -- and the way you'll do it on the vast vast majority of systems -- is via <code>apt</code>:</p>
+<pre><code class="language-bash">#sudo apt update &amp;&amp; sudo apt upgrade
+sudo apt install sqlite
+</code></pre>
+<p>Then verify the installation via:</p>
+<pre><code class="language-bash">sqlite3 --version
+</code></pre>
+<h2 id="creating-a-database">Creating a Database</h2>
+<p>There are a few ways to create a database. The most straightforward is as follows:</p>
+<pre><code class="language-bash">sqlite3 demo.db
+</code></pre>
+<p>This will open <code>demo.db</code> if it exists or create it if it doesn't.</p>
+<p>But you can also open the <code>sqlite</code> application from the shell, then create a database from there:</p>
+<pre><code class="language-bash">sqlite3
+.open demo.db
+</code></pre>
+<p><em>Note that just running the <code>sqlite3</code> command without any arguments will connect to an in-memory database. So we're first opening an in-memory database, then saying &quot;actually I want to connect to demo.db instead&quot;</em></p>
+<p>Another way is to use a language with an SQLite3 library to do that, e.g. Python:</p>
+<pre><code class="language-python">import sqlite3
+
+con = sqlite3.connect('demo.db')
+</code></pre>
+<h2 id="create-and-manage-tables">Create and Manage Tables</h2>
+<p>You create tables just like you would with any other SQL database (e.g. Postgres). That is, it uses the same SQL statements. So to create a table, we could run</p>
+<pre><code class="language-bash">sqlite3
+</code></pre>
+<p>then run the following code in the terminal:</p>
+<pre><code class="language-sql">CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT
+    username TEXT UNIQUE,
+    email TEXT UNIQUE
+);
+</code></pre>
+<p>A better approach, though, is to save the above to a <code>.sql</code> file, then run this file from the shell, so you don't have to type a long SQL statement into the terminal. If that statement is saved in <code>my_file.sql</code>, then we could run:</p>
+<pre><code class="language-bash">sqlite3 demo.db &lt; path/to/my_file.sql
+</code></pre>
+<h3 id="check-existing-tables">Check Existing Tables</h3>
+<p>To see what tables exist in an sqlite database, run:</p>
+<pre><code class="language-bash">sqlite3 demo.db
+.tables
+</code></pre>
+<h3 id="check-the-schema-of-a-table">Check the Schema of a Table</h3>
+<p>To see the schema of a table:</p>
+<pre><code class="language-bash">sqlite3 demo.db
+.schema tablename
+</code></pre>
+<h2 id="other-readings">Other Readings</h2>
+<ul>
+<li><a href="https://fly.io/blog/all-in-on-sqlite-litestream/">Ben Johnson's &quot;Im All-In on Server-Side SQLite&quot;</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/agent-session-management-with-adk/">Agent Session Management with ADK</a></li>
+    <li><a href="/writing-to-a-database-with-go-and-sqlite/">Writing to a Database with Go and SQLite</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

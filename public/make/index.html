@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make and Makefiles · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Make and Makefiles</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-25">November 25, 2024</time>
+      <span class="tag">#programming/make</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-make">What is Make</h2>
+<p><code>make</code> is a tool that helps automate the build of software. It allows you to provide aliases to execute various steps in a build workflow, and it also lets you specify dependencies between steps.</p>
+<h2 id="makefiles">Makefiles</h2>
+<p><code>Makefiles</code> contains sets of instructions that define targets, dependencies, and commands executed by <code>make</code>.</p>
+<p>For example, a Go Makefile might look like this (taken from my <a class="internal-link" href="/flexcreek-running-notes/">FlexCreek app</a>):</p>
+<pre><code class="language-Makefile">.PHONY: build-app run clean
+
+build-app:
+    go build -o bin/flexcreek ./cmd/flexcreek.go 
+
+run: build-app
+    @./bin/flexcreek
+
+clean:
+    @rm -rf bin
+</code></pre>
+<p>In the first line, <code>.PHONY</code> declares targets that aren't files.</p>
+<p>The lines after that define targets, dependencies, and commands. So, for instance, the <code>run</code> line defines <code>run</code> as a target/step, <code>build-app</code> as a dependency for <code>run</code> (i.e. the app needs to be built before it can run), and <code>@./bin/flexcreek</code> is the command to run (i.e. run the <code>flexcreek</code> executable in <code>/bin</code>).</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/creating-an-r-package/">Creating an R Package</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

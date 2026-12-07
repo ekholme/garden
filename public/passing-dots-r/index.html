@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Passing Dots (R) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Passing Dots (R)</h1>
+    
+    <p class="meta">
+      <time datetime="2026-04-30">April 30, 2026</time>
+      <span class="tag">#programming/r</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>In <a class="internal-link" href="/r/">R</a>, variadic functions accept an ellipsis (<code>...</code>) as a way to collect arguments that aren't matched by the parameters of the top-level function. Typically, these then get &quot;passed&quot; to nested functions. For example:</p>
+<pre><code class="language-R">my_mean &lt;- function(x, ...) {
+	mean(x, ...)
+}
+</code></pre>
+<p>Which we could then execute as:</p>
+<pre><code class="language-R">x &lt;- 1:10
+my_mean(x, trim = .2)
+</code></pre>
+<h2 id="unquote-splice">Unquote Splice</h2>
+<p>This pattern can get tricky if we're trying to pass dots down multiple levels of nesting. One common case where we want to do this is when we use something like <code>purrr::map()</code> to iterate over a function, <code>f()</code>, and we want to pass dots to <code>f()</code>, e.g.:</p>
+<pre><code class="language-R"># note that the following code won't work
+x &lt;- 1:10
+y &lt;- c(1:19, NA_real_)
+z &lt;- list(x, y)
+
+iter_mean &lt;- function(l, ...) {
+	purrr::map(l, ~mean(.x, ...))
+}
+
+iter_mean(z, trim = .2)
+</code></pre>
+<p>The issue here is that using <code>...</code> inside an anonymous function defined with <code>~</code> doesn't work (I'm not exactly sure why -- I suspect it has something to do with calling environments). But we can work around this by putting the dots in a list, then constructing and executing a function call using some <code>rlang</code> utilities such as <code>exec()</code> and <code>!!!</code> (the &quot;unquote-splice&quot; operator), e.g.:</p>
+<pre><code class="language-R"># this does work
+library(rlang)
+x &lt;- 1:10
+y &lt;- c(1:19, NA_real_)
+z &lt;- list(x, y)
+
+iter_mean &lt;- function(l, ...) {
+	dots &lt;- list(...)
+	
+	purrr::map(
+		l,
+		~ rlang::exec(mean, .x, !!!dots)	
+	)
+}
+</code></pre>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a class="internal-link" href="/variadic-functions-in-go/">Variadic Functions in Go</a></li>
+</ul>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

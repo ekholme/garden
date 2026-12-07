@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creating an R Package · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Creating an R Package</h1>
+    
+    <p class="meta">
+      <time datetime="2024-12-12">December 12, 2024</time>
+      <span class="tag">#programming/r</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><em>These notes just describe how to create a package -- they won't describe the whole development workflow of writing code, testing, building, etc.</em></p>
+<p>The <a href="https://usethis.r-lib.org/">usethis</a> package heavily scaffolds creating and modifying components of an <a class="internal-link" href="/r/">R</a> package.</p>
+<h2 id="create-the-package">Create the Package</h2>
+<p>Navigate to the directory we want the package to live in, then run the following R code:</p>
+<pre><code class="language-R">usethis::create_package(&quot;pkg_name&quot;)
+</code></pre>
+<p>This will create a pretty bare-bones package, including <code>DESCRIPTION</code> and <code>NAMESPACE</code> files.</p>
+<h2 id="adding-other-components">Adding Other Components</h2>
+<p><code>{usethis}</code> contains helper functions to add other components we might want to use in our package. These functions are all prefixed with <code>use_**</code>, e.g. <code>use_make()</code> will create a <a class="internal-link" href="/make/">makefile</a>, <code>use_mit_license()</code> will add an MIT license to the package, etc.</p>
+<p>Here's <a href="https://usethis.r-lib.org/reference/index.html#package-setup">a reference for these functions</a>, but here are the ones I find most useful:</p>
+<ul>
+<li><code>use_r(&quot;file_name&quot;)</code> -- creates an R file</li>
+<li><code>use_test(&quot;file_name&quot;)</code> -- creates a test file for &quot;file_name&quot;</li>
+<li><code>use_readme_qmd()</code> -- creates a <code>README.rmd</code> file. This is my default, but I'll sometimes use <code>use_readme_md()</code> if I don't need to execute R code when I generate my readme.</li>
+<li><code>use_testthat()</code> -- sets up testing via <a href="https://testthat.r-lib.org/">testthat</a></li>
+<li><code>use_mit_license()</code> -- adds the MIT license to the project</li>
+<li><code>use_pkgdown</code> or <code>use_pkgdown_github_pages()</code> -- creates a <a href="https://pkgdown.r-lib.org/">pkgdown</a> docs site.</li>
+<li><code>use_github_actions(&quot;check-standard&quot;)</code> -- add <code>R CMD CHECK</code> Github Action.</li>
+<li><code>use_package(&quot;pkg_name&quot;)</code> -- depend on another package</li>
+<li><code>use_dev_package(&quot;pkg_name&quot;, remote)</code> -- depend on a development package</li>
+<li><code>use_git()</code> -- initializes a git repository for the package</li>
+</ul>
+<h2 id="other-readings">Other Readings</h2>
+<ul>
+<li><a href="https://r-pkgs.org/">R Packages</a></li>
+</ul>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

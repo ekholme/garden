@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principal Component Analysis · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Principal Component Analysis</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-25">March 25, 2025</time>
+      <span class="tag">#stats/dimension_reduction</span> <span class="tag">#stats/unsupervised_learning</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Principal_component_analysis">Principal Component Analysis (PCA)</a> is a technique for reducing the dimensions of a matrix, $X$. The first principal component ($Z_1$) is the linear combination that captures the most variance in the data; the second principal component ($Z_2$) is the linear combination that captures the next most variance in the data, subject to the constraint that $Z_2$ is orthogonal to (uncorrelated with) $Z_1$, etc.</p>
+<p>The plot below shows an example of 2-dimensional data, with the lines demonstrating the directions of the principal components.</p>
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/GaussianScatterPCA.svg/800px-GaussianScatterPCA.svg.png" alt="Image from Wikipedia"></p>
+<p>You can have as many principal components as there are predictors in a dataset, but one of the goals of PCA is to reduce the dimensions of the data, so we typically want fewer components than there are predictors.</p>
+<p>Imagine we have 2-dimensional data. $Z_1$ would be the linear combination that, if we projected the 2-dimensional data onto a line, would maximize the variance of $Z_1$. We can describe this projection via weights (or loadings). For instance, to get $Z_1$, we could do:
+$$
+Z_{1} = \phi_{11}(x_{1i}-\bar{x_{1}}) + \phi_{21}(x_{2i}-\bar{x}_{2})
+$$</p>
+<p>where the $\phi$ values are the loadings.</p>
+<p>We tend to use PCA when we have many highly-correlated predictors $p$, and so reducing the number of predictors in the model to $M$ where $M \ll p$  can reduce the variance of the model.</p>
+<p>One thing to keep in mind is that PCA is a <em>dimension reduction technique</em>, it is not a <em>feature selection technique</em>. This is because, when we construct the principal components, every feature in our dataset, $X$, contributes to these components.</p>
+<p>When estimating principal components, it's helpful for all predictors in $X$ to be standardized.</p>
+<h2 id="principal-components-regression">Principal Components Regression</h2>
+<p>We could stop at just reducing the dimensions of $X$ and use PCA as an exploratory technique, but we often proceed to plug these PCs into some sort of model, such as a linear regression model. For instance, after we estimate the $Z$ values (i.e. the PC values) as shown above, we can plug them into a linear regression, e.g.:</p>
+<p>$$
+y_{i} = \beta_{1}Z_{1} + \beta_{2}Z_{2} + \dots + \epsilon
+$$</p>
+<p>The logic behind principal components regression is that, often, only a few principal components can explain most of the variability in the data, and so we can get better results by fitting a model with fewer predictors.</p>
+<p>Not surprisingly, PCR performs best when the first few principal components account for most of the variance in the predictors. If we need lots of PCs to get to a sufficient amount of the variance in $X$, then shrinkage methods like ridge regression or LASSO will work better.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/embeddings/">Embeddings</a></li>
+    <li><a href="/principal-components-regression/">Principal Components Regression</a></li>
+    <li><a href="/variance-inflation-factor-vif/">Variance Inflation Factor (VIF)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

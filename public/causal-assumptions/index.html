@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Causal Assumptions · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Causal Assumptions</h1>
+    
+    <p class="meta">
+      <time datetime="2026-04-13">April 13, 2026</time>
+      <span class="tag">#methodology/causal_inference</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>When <a class="internal-link" href="/causal-inference/">causal inference</a> is the goal of an analysis, we have to make some assumptions as part of our &quot;unconfoundedness methods.&quot; These are sometimes also referred to as <em>identifiability conditions</em>, since we need them to hold to identify causal estimates.</p>
+<p>Three of these assumptions are <em>exchangeability</em>, <em>positivity</em>, and <em>consistency</em>.</p>
+<h2 id="exchangeability">Exchangeability</h2>
+<p>Exchangeability assumes that each exposure group has the same potential outcomes on average. Put differently, assuming equal values for all controls/covariates, exposed and unexposed subjects have an equal likelihood of experiencing a given outcome <em>prior to the exposure</em>.</p>
+<p>When $n \rightarrow \infty$, exchangeability is guaranteed if the exposure is randomly assigned.</p>
+<p>If this condition is violated, we will end up with a biased estimate of the effect of the exposure. One way to adjust for this is to see if we can achieve exchangeability within levels of another variable. This is called <em>conditional exchangeability.</em></p>
+<h2 id="positivity">Positivity</h2>
+<p>This states that within each level of combination of study variables used to achieve exchangeability, there are exposed and unexposed subjects. Put differently, each subject has some chance of experiencing every exposure level. This is violated when, for whatever reason, it would be impossible for some group to receive an exposure.</p>
+<h2 id="consistency">Consistency</h2>
+<p>This is an assumption about the consistency of the exposure. We assume that, for each value of the exposure, there is no difference between subjects in the delivery of that exposure. We also assume that the outcome for any subject doesn't depend on another subject's exposure.</p>
+<p>This is also sometimes referred to as the <em>stable unit treatment value assumption</em> or SUTVA.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/causal-inference/">Causal Inference</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

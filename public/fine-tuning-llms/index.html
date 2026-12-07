@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fine Tuning LLMs · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Fine Tuning LLMs</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-03">April 3, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Fine-tuning an LLM involves taking an existing, pre-trained model and doing some light retraining/tuning of the parameters so that the model performs better at a given, specific task.</p>
+<p>Fine-tuning is just one strategy for altering the behavior of LLMs. Other strategies include <a class="internal-link" href="/retrieval-augmented-generation/">Retrieval Augmented Generation</a> and creating <a class="internal-link" href="/ai-agents/">AI Agents</a>.</p>
+<p>Fine-tuning might be the best option for augmenting LLMs in the following cases:</p>
+<ul>
+<li>We need the LLM to adopt a very specific style when generating text output</li>
+<li>The output needs to have a very specific format/structure</li>
+<li>Reduced latency or offline use. Unlike RAG or AI Agents, fine-tuned models don't need to call any databases or external services.</li>
+<li>Learning complex rules. If we need the model to understand intricate physical or chemical processes, for instance.</li>
+</ul>
+<h2 id="example">Example</h2>
+<p>See <a href="https://www.kaggle.com/code/ekholme/day-4-fine-tuning-a-custom-model/edit">this Kaggle notebook</a> for an example of fine-tuning the <a class="internal-link" href="/google-gemini/">Gemini</a> flash 1.5 model to better classify text data.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

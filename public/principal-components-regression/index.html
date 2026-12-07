@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principal Components Regression · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Principal Components Regression</h1>
+    
+    <p class="meta">
+      <time datetime="2026-01-30">January 30, 2026</time>
+      <span class="tag">#stats/glm</span> <span class="tag">#stats/unsupervised_learning</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Principal components regression is an extension of <a class="internal-link" href="/principal-component-analysis-pca/">Principal Component Analysis (PCA)</a>. It takes the components created in PCA and plugs them into a linear regression model (or some other form of regression model).
+For instance, after we estimate the $Z$ values (i.e. the PC values), we can plug them into a linear regression, e.g.:</p>
+<p>$$
+y_{i} = \beta_{1}Z_{1} + \beta_{2}Z_{2} + \dots + \epsilon
+$$</p>
+<p>The logic behind principal components regression is that, often, only a few principal components can explain most of the variability in the data, and so we can get better results by fitting a model with fewer predictors.</p>
+<p>Not surprisingly, PCR performs best when the first few principal components account for most of the variance in the predictors. If we need lots of PCs to get to a sufficient amount of the variance in $X$, then shrinkage methods like <a class="internal-link" href="/regularized-regression/#ridge-regression">ridge regression</a> or <a class="internal-link" href="/regularized-regression/#lasso">Lasso</a> will work better.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MLOps · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>MLOps</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-04">April 4, 2025</time>
+      <span class="tag">#machine_learning/mlops</span> <span class="tag">#programming/devops</span> <span class="tag">#ai/5dgai</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="5-phases-of-mlops">5 Phases of MLOps</h2>
+<ul>
+<li>Discover</li>
+<li>Develop and Experiment</li>
+<li>Evaluate</li>
+<li>Deploy</li>
+<li>Govern</li>
+</ul>
+<h3 id="discover">Discover</h3>
+<p>There are lots of models available, and there's not a one-size-fits-all model that will always be the best. <a class="internal-link" href="/vertex-ai/">Vertex AI</a> provides a <a href="https://cloud.google.com/model-garden?hl=en">model garden</a>, which is a curated list of models.</p>
+<h3 id="develop-and-experiment">Develop and Experiment</h3>
+<p>In some ways, <a class="internal-link" href="/prompt-engineering/">Prompt Engineering</a> takes the place of feature engineering when we're working with Gen AI models.</p>
+<p>When we build AI tools, we often use strategies/approaches such as <a class="internal-link" href="/retrieval-augmented-generation/">Retrieval Augmented Generation</a> and/or <a class="internal-link" href="/ai-agents/">AI Agents</a>. This can lead to complex AI &quot;chains&quot; that call many components. When developing our tools, then, we need to think of not just each component, but also the whole chain and how data/information is passed along it.</p>
+<p>With Gen AI, we can build prototypes with surprisingly little data.</p>
+<h3 id="evaluation">Evaluation</h3>
+<p>Evaluation should be end-to-end. We shouldn't just evaluate the performance of a given component (although this can help too).</p>
+<p>Evaluation can become tricky with GenAI -- how do we evaluate the quality of an image? There are some benchmarks available, but the whole process isn't as objective as, say, evaluating a classification model.</p>
+<p>Typically, we use manual evaluation in the early phases of a project, then move toward more automated evaluation in the latter phases.</p>
+<h3 id="deploying">Deploying</h3>
+<p>The best practices for software engineering still apply here. Version control, testing, CI/CD, etc.</p>
+<p>CI/CD can be a bit more difficult, since the output of Gen AI models will be non-deterministic. But it's still doable.</p>
+<h3 id="govern">Govern</h3>
+<p>End-to-end logging and monitoring are useful for the same reason that end-to-end evaluation is important.</p>
+<p>Drift detection is about looking for changes in the input data over time. We're trying to understand how user behavior might be evolving.</p>
+<h2 id="further-reading">Further Reading</h2>
+<p><a href="https://drive.google.com/file/d/1di0wyazJkwLA4VbXoBDqxveaJOwFmdJF/view">This white paper</a> is a deep dive into MLOps using <a class="internal-link" href="/vertex-ai/">Vertex AI</a>.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/vertex-ai/">Vertex AI</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

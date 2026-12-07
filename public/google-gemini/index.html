@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Gemini · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Google Gemini</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-31">March 31, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/llms</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://deepmind.google/technologies/gemini/">Google Gemini</a> is a foundational, general-purpose LLM. It is essentially the model that powers many of the AI services in <a class="internal-link" href="/vertex-ai/">Vertex AI</a> and other Google products.</p>
+<h2 id="python-api">Python API</h2>
+<p>Google provides the <a href="https://pypi.org/project/google-genai/">Google Gen AI Python SDK</a> for interacting with the Gemini developer API (as well as for interacting with Vertex AI)</p>
+<p>You can install it via</p>
+<pre><code class="language-bash">pip install google-genai
+</code></pre>
+<p>and you can use it in a <a class="internal-link" href="/python/">Python</a> script via</p>
+<pre><code class="language-python">from google import genai
+from google.genai import types
+</code></pre>
+<p>To create a client using the Gemini API, you need a Gemini API key, which you then pass to a constructor function:</p>
+<pre><code class="language-python"># replace the string with the actual key
+client = genai.Client(api_key=&quot;GEMINI_API_KEY&quot;)
+</code></pre>
+<h3 id="view-available-models">View available models</h3>
+<p>To see which models are available:</p>
+<pre><code class="language-python">for model in client.models.list():
+	print(model.name)
+</code></pre>
+<h3 id="uploading-documents">Uploading Documents</h3>
+<p>We might want to upload a document to a client. To do this, we can do the following:</p>
+<pre><code class="language-python">document_file = client.files.upload(file='my_pdf.pdf')
+</code></pre>
+<p>And then if we wanted to, for example, summarize this document, we could do so via:</p>
+<pre><code class="language-python">prompt = 'Summarize the following document'
+
+cnfg = types.GenerateContentConfig(temperature=0.0) # setting a low temperature to preclude any creativity
+
+response = client.models.generate_content(
+	model = 'gemini-2.0-flash',
+	config=cnfg,
+	contents = [prompt, document_file]
+)
+
+print(response.text)
+</code></pre>
+<h3 id="further-reading">Further Reading</h3>
+<ul>
+<li><a class="internal-link" href="/prompt-engineering/#python-examples">Prompting Examples</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/embeddings/">Embeddings</a></li>
+    <li><a href="/fine-tuning-llms/">Fine Tuning LLMs</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/prompt-engineering/">Prompt Engineering</a></li>
+    <li><a href="/retrieval-augmented-generation/">Retrieval Augmented Generation (RAG)</a></li>
+    <li><a href="/vertex-ai/">Vertex AI</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

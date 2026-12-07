@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ggsql · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>ggsql</h1>
+    
+    <p class="meta">
+      <time datetime="2026-04-20">April 20, 2026</time>
+      <span class="tag">#data_science/data_viz</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://ggsql.org/">ggsql</a> is a data visualization tool that brings the <span class="broken-link">Grammar of Graphics</span> to <span class="broken-link">SQL</span>. It's a stand-alone tool that interfaces with SQL databases and allows users to create visualizations directly in a SQL query, without needing to pass the data into <a class="internal-link" href="/r/">R</a>, <a class="internal-link" href="/python/">Python</a>, or some other programming language.</p>
+<p>Here's an example of the syntax:</p>
+<pre><code class="language-sql">-- Regular query
+SELECT * FROM ggsql:penguins
+WHERE island = 'Biscoe'
+-- Followed by visualization declaration
+VISUALISE bill_len AS x, bill_dep AS y, body_mass AS fill
+DRAW point
+PLACE rule
+  SETTING slope =&gt; 0.4, y =&gt; -1
+SCALE BINNED fill
+LABEL
+  title =&gt; 'Relationship between bill dimensions in 3 species of penguins',
+  x =&gt; 'Bill length (mm)',
+  y =&gt; 'Bill depth (mm)'
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

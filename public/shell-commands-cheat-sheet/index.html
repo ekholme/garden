@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shell Commands Cheat Sheet · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Shell Commands Cheat Sheet</h1>
+    
+    <p class="meta">
+      <time datetime="2025-05-05">May 5, 2025</time>
+      <span class="tag">#programming/shell</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="list-files">List Files</h2>
+<p>List the files in a directory with <code>ls</code></p>
+<pre><code class="language-bash">ls
+</code></pre>
+<p>Or</p>
+<pre><code class="language-bash">ls path/to/dir
+</code></pre>
+<h2 id="change-directory">Change Directory</h2>
+<p>Change the directory you're in with <code>cd</code></p>
+<pre><code class="language-bash">cd other_directory
+</code></pre>
+<pre><code class="language-bash">cd path/to/directory
+</code></pre>
+<p>Or go back up one level with <code>..</code></p>
+<pre><code class="language-bash">cd ..
+</code></pre>
+<h2 id="remove-files">Remove Files</h2>
+<p>Basic use of <code>rm</code>:</p>
+<pre><code class="language-bash">rm file.txt
+</code></pre>
+<p>To force delete of something that is write-protected:</p>
+<pre><code class="language-bash">rm -f file.txt
+</code></pre>
+<p>To recursively delete all files/subdirectories, use the <code>-r</code> option</p>
+<pre><code class="language-bash"># assume my_directory has multiple files in it
+rm -r my_directory
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

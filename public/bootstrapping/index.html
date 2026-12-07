@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrapping · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Bootstrapping</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-15">November 15, 2024</time>
+      <span class="tag">#stats/resampling</span> <span class="tag">#stats/algorithms</span> <span class="tag">#programming/julia</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-bootstrapping">What is Bootstrapping</h2>
+<p><a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)">Bootstrapping</a> is a method for estimating the properties of some quantity -- like its expected value, its variance, etc -- using resampling with replacement.</p>
+<p>Basically the idea is that, when we have a sample, we can estimate quantities (e.g. the mean) from that sample. But we know that the sample isn't going to be a perfect representation of the population, and that if we obtained data from multiple samples, our estimate of the mean (or whatever other quantity) would differ. Bootstrapping gives us a tool to estimate this variability in our quantity of interest without having to collect multiple samples.</p>
+<p>It can be a nice approach for obtaining (more) stable estimates with small data sets, with datasets that are non-normal, or with data where outliers might bias the estimates. A benefit of bootstrapping is that it makes no assumptions about the distribution of your data, hence its robustness to outliers, small data, non-normality, etc.</p>
+<h2 id="how-it-works">How It Works</h2>
+<p>Bootstrapping works by resampling <em>with replacement</em> from a sample, estimating the quantity of interest, and then repeating this process lots of times -- often 1,000 or more. After all of these repetitions, we then have a distribution of the quantity of interest, so we can get a sense of its expected value as well as its standard error. This approach lends itself well to constructing confidence intervals, too.</p>
+<p>The general process is:</p>
+<ol>
+<li>If you have a dataset <em>x</em> (vector, matrix, whatever) with <em>i</em> observations, resample <em>i</em> observations with replacement from <em>x</em>. Note that you don't have to retain <em>i</em> samples in your new sample, but it's kind of the default approach.</li>
+<li>Estimate your quantity of interest (e.g. mean, quantile, regression coefficient, whatever) on your resampled dataset.</li>
+<li>Repeat the process <em>n</em> times, where <em>n</em> is a fairly large number (usually at least 1,000).</li>
+<li>Use your <em>n</em> estimates as the distribution of your quantity. You can use this to calculate the mean, standard error, confidence intervals, etc.</li>
+</ol>
+<h2 id="implementation">Implementation</h2>
+<p>Below is a basic demonstration (in <a class="internal-link" href="/julia/">Julia</a>) of bootstrapping to estimate various percentiles of a distribution.</p>
+<pre><code class="language-julia">using Distributions
+using Random
+
+Random.seed!(0408)
+
+#generate some data
+u = Uniform(0, 1)
+n = 1_000
+v = rand(u, n)
+
+#define the percentiles I'm interested in
+qs = [0.1, 0.25, 0.5, 0.75, 0.9]
+
+# write a function to bootstrap these quantiles
+function boot_quants(x::Vector{Float64}, quants::Vector{Float64}, nboot::Int)
+    qlen = length(quants)
+    x_size = length(x)
+    outvec = [Vector{Float64}(undef, qlen) for _ in 1:nboot]
+
+    for i ∈ eachindex(outvec)
+        s = sample(x, x_size, replace=true)
+        outvec[i] = quantile(s, quants)
+    end
+
+    m = hcat(outvec...)'
+
+    return m
+end
+
+# run the function
+res = boot_quants(v, qs, n)
+
+#estimate the expected value of each quantile
+#but note that we could construct confidence intervals or estimate other quantities as well if we wanted
+ev_quantiles = mean.(eachcol(res))
+
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/resampling/">Resampling</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

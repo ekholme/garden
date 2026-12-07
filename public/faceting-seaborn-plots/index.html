@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faceting Seaborn Plots · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Faceting Seaborn Plots</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-17">March 17, 2025</time>
+      <span class="tag">#programming/python</span> <span class="tag">#data_science/data_viz</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Faceting plots in <a href="https://seaborn.pydata.org/">Seaborn</a> works slightly different than it does in ggplot. First, you have to instantiate a grid, then you map plots to this grid. In this way, it works kinda like <a href="https://docs.makie.org/v0.22/">Makie.jl</a> does.</p>
+<p>For example, here's how to make a faceted histogram showing the height of different species of palm trees, by their <code>palm_tribe</code> type. The data comes from <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2025/2025-03-18/readme.md">TidyTuesday</a></p>
+<h2 id="setup">Setup</h2>
+<pre><code class="language-python">import polars as pl
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# read in data
+palmtrees = pl.read_csv(
+&quot;https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv&quot;,
+encoding=&quot;latin1&quot;,
+null_values=&quot;NA&quot;,
+)
+
+# get the 5 palm_tribes with the most species
+n_by_tribe = palmtrees.group_by(&quot;palm_tribe&quot;).len(name=&quot;n&quot;).sort(&quot;n&quot;, descending=True)
+
+top_5_tribes = n_by_tribe.head(5)[&quot;palm_tribe&quot;]
+
+top5_df = palmtrees.filter(pl.col(&quot;palm_tribe&quot;).is_in(top_5_tribes)).drop_nulls(&quot;max_stem_height_m&quot;)
+</code></pre>
+<h2 id="create-plot">Create Plot</h2>
+<pre><code class="language-python"># create the grid
+g = sns.FacetGrid(
+top5_df.to_pandas(), col=&quot;palm_tribe&quot;, col_wrap=2, sharex=True, sharey=False
+)
+
+# map plots to grid
+g.map(sns.histplot, &quot;max_stem_height_m&quot;, bins=20)
+
+# show the plot
+plt.show()
+</code></pre>
+<p><img src="seaborn_faceted_histogram.png" alt="" class="broken-link"></p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Engineering · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Prompt Engineering</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-31">March 31, 2025</time>
+      <span class="tag">#ai/llms</span> <span class="tag">#ai/5dgai</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>These are notes from Unit 1 - Prompt Engineering of Google's 5 Day Gen AI Course</p>
+<h2 id="links">Links</h2>
+<p><a href="https://www.youtube.com/watch?v=CFtX0ZyLSAY&amp;list=PLqFaTIg4myu_yKJpvF8WE2JfaG5kGuvoE&amp;index=3">Link to Podcast</a>
+<a href="https://www.kaggle.com/whitepaper-prompt-engineering">Link to Whitepaper</a></p>
+<h2 id="prompting-best-practices">Prompting Best Practices</h2>
+<ol>
+<li>Provide examples</li>
+<li>Design with simplicity. Keep prompts clear, concise, and easy to understand.</li>
+<li>Use strong action verbs</li>
+<li>Be specific about the desired output</li>
+<li>Use instructions instead of constraints. E.g. instead of saying &quot;don't use this library&quot;, say instead &quot;use only these libraries.&quot;</li>
+<li>Document various prompt attempts</li>
+</ol>
+<h2 id="sample-controls">Sample Controls</h2>
+<p>There are a few ways we can control how the model chooses the next word to populate in a text response. <em>Temperature</em> is a parameter that controls how much randomness is introduced. A low temperature pushes the model to choose the most likely next word(s), aka it suppresses randomness. A high temperature allows for more randomness in what's generated. A temperature of 0 forces the model to choose the single most probable word.</p>
+<p><em>Top k</em> sampling limits the possible next words to only the $k$ most plausible. <em>Top p</em> sampling is similar, but it limits the possible next words to the smallest set of words with total probability $p$. Lower $p$ is more restrictive.</p>
+<p>If we use all of these sample controls (temperature, top k, and top p), the model will first choose words that meet <em>both</em> the top k and top p criteria, then use the temperature parameter to sample from this restricted pool of possibilities.</p>
+<h3 id="guidelines">Guidelines</h3>
+<p>For generally coherent results with a touch of creativity, consider:</p>
+<ol>
+<li>temperature = .2</li>
+<li>top p = .95</li>
+<li>top k = 30</li>
+</ol>
+<p>For creativity-biased output, crank these up to something like:</p>
+<ol>
+<li>temperature = .4</li>
+<li>top p = .99</li>
+<li>top k = 40</li>
+</ol>
+<p>For accuracy-biased output, dial things down:</p>
+<ol>
+<li>temperature = .1</li>
+<li>top p = .9</li>
+<li>top k = 20</li>
+</ol>
+<p>And for a single correct answer, use a temperature of 0 (top k and top p aren't needed).</p>
+<p>Of course, these are all guidelines.</p>
+<h2 id="general-prompting-approaches">General Prompting Approaches</h2>
+<p><em>Zero-shot prompting</em> -- you just describe the task and assume the model should be able to handle it.</p>
+<p><em>One-shot or few-shot prompting</em> is useful for creating structured output -- you provide examples in your prompt that describes, for example, the structure of the output you want.</p>
+<p><em>System prompting</em> sets the overall context and purpose for the tasks. We could use a system prompt to tell a model, for instance, &quot;you're a helpful ai designed to help me complete X data science task.&quot; You could also tell the model to produce only JSON output (for example).</p>
+<p><em>Role prompting</em> entails telling the model to adopt a specific role or persona. For instance, &quot;you are a senior software engineer whose job is to document this code.&quot;</p>
+<p><em>Step-back prompting</em> entails asking the LLM to answer a broader, related question before providing it with the more specific details of your task. It's kind of akin to, like, activating prior knowledge in teaching. For example, if I want the LLM to help me generate a new feature for a statistical model, I could start by asking it to describe some best-practices or general principles of feature engineering.</p>
+<p><em>Chain of thought (CoT) prompting</em> asks the model to walk through its thought process -- to explicitly generate intermediate results on the way to its final output. This can often yield better results, but the tradeoff is that the output will be longer (which can be slower and more expensive).</p>
+<p><em>Tree of thoughts (ToT) prompting</em> is a generalization of CoT. The model is asked to branch out, explore several chains of thought, and backtrack as needed before supplying a final answer.</p>
+<p><em>ReAct (reason and act) prompting</em> combines the reasoning step (which all of the other prompting strategies elicit) with an action step, and the results of the action step will then inform the next step. For example, the LLM might reason about what code to write, then act by executing this code. The results of this code execution can then inform the next ReAct cycle.</p>
+<p>And finally we arrive at <em>automatic prompt engineering (APE)</em>, where LLMs automatically generate prompts to pass into themselves or other LLMs.</p>
+<h2 id="code-prompting">Code Prompting</h2>
+<p><em>Always review and test code generated by an LLM before running it.</em></p>
+<p>Another way to use LLMs when writing code is by asking them to explain a chunk of code to you.</p>
+<p>You could also use LLMs to translate code between languages.</p>
+<h2 id="prompting-meta-strategies">Prompting Meta-Strategies</h2>
+<p>If you're serious about developing optimal prompting strategies, you should document your prompts and their associated responses so you can see what works best</p>
+<h2 id="python-examples">Python Examples</h2>
+<p>See <a class="internal-link" href="/google-gemini/#python">Google Gemini</a> for notes on how to install the Python SDK.</p>
+<p><a href="https://www.kaggle.com/code/ekholme/day-1-prompting/">This Kaggle notebook</a> also contains examples for interacting the the Gemini API as well as prompting strategies.</p>
+<h3 id="generate-content">Generate Content</h3>
+<p>A general workflow for generating content via the python sdk is</p>
+<pre><code class="language-python"># define a config
+my_config = types.GenerateContentConfig(max_output_tokens = 200) # obviously we can use values other than 200
+
+prmpt = &quot;Explain the benefits of kettlebell training.&quot;
+
+response = client.models.generate_content(
+	model = 'gemini-2.0-flash', # or whatever model we want
+	config = my_config,
+	contents = prmpt
+)
+
+# print the response
+print(response.text)
+</code></pre>
+<h4 id="config-options">Config Options</h4>
+<p>We can pass various options to the config that affect how we interact with the models. These include <code>max_output_tokens</code>, <code>temperature</code>, and <code>top_p</code>. Top k is <em>not</em> an option in the Gemini API</p>
+<p>So we could construct a config like so:</p>
+<pre><code class="language-python">my_config = types.GenerateContentConfig(
+	temperature = 2.0,
+	top_p = .99
+)
+</code></pre>
+<p>Note that the default values are:</p>
+<ul>
+<li><code>temperature = 1.0</code></li>
+<li><code>top_p = .95</code></li>
+</ul>
+<p>Although we may often want to use the defaults, we do want to think carefully about how the config values influence the output. For instance, imagine we pass the following prompt:</p>
+<pre><code class="language-python">zero_shot_prompt = &quot;&quot;&quot;Classify movie reviews as POSITIVE, NEUTRAL or NEGATIVE.
+Review: &quot;Her&quot; is a disturbing study revealing the direction
+humanity is headed if AI is allowed to keep evolving,
+unchecked. I wish there were more movies like this masterpiece.
+Sentiment: &quot;&quot;&quot;
+</code></pre>
+<p>We really just want a 1-word response, so we might use the following config:</p>
+<pre><code class="language-python">model_config = types.GenerateContentConfig(
+    temperature=0.1,
+    top_p=1,
+    max_output_tokens=5,
+)
+</code></pre>
+<h4 id="enums">Enums</h4>
+<p><em>Enums</em> can give us an even better way to control output by allowing us to constrain the output to a fixed set of values:</p>
+<pre><code class="language-python">import enum
+
+class Sentiment(enum.Enum):
+    POSITIVE = &quot;positive&quot;
+    NEUTRAL = &quot;neutral&quot;
+    NEGATIVE = &quot;negative&quot;
+
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    config=types.GenerateContentConfig(
+        response_mime_type=&quot;text/x.enum&quot;,
+        response_schema=Sentiment
+    ),
+    contents=zero_shot_prompt)
+
+print(response.text)
+
+enum_response = response.parsed
+print(enum_response)
+print(type(enum_response))
+</code></pre>
+<h4 id="json-responses">JSON Responses</h4>
+<p>Just like we can use enums to constrain our response options/format, we can also require that our response come back as JSON. We can do this via one-shot or few-shot learning:</p>
+<pre><code class="language-python">few_shot_prompt = &quot;&quot;&quot;Parse a customer's pizza order into valid JSON:
+
+EXAMPLE:
+I want a small pizza with cheese, tomato sauce, and pepperoni.
+JSON Response:
+```
+{
+&quot;size&quot;: &quot;small&quot;,
+&quot;type&quot;: &quot;normal&quot;,
+&quot;ingredients&quot;: [&quot;cheese&quot;, &quot;tomato sauce&quot;, &quot;pepperoni&quot;]
+}
+```
+
+EXAMPLE:
+Can I get a large pizza with tomato sauce, basil and mozzarella
+JSON Response:
+```
+{
+&quot;size&quot;: &quot;large&quot;,
+&quot;type&quot;: &quot;normal&quot;,
+&quot;ingredients&quot;: [&quot;tomato sauce&quot;, &quot;basil&quot;, &quot;mozzarella&quot;]
+}
+```
+
+ORDER:
+&quot;&quot;&quot;
+
+customer_order = &quot;Give me a large with cheese &amp; pineapple&quot;
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    config=types.GenerateContentConfig(
+        temperature=0.1,
+        top_p=1,
+        max_output_tokens=250,
+    ),
+    contents=[few_shot_prompt, customer_order])
+
+print(response.text)
+</code></pre>
+<p>Or we can construct types that describe the response format as JSON, which is probably the better choice.</p>
+<pre><code class="language-python">import typing_extensions as typing
+
+class PizzaOrder(typing.TypedDict):
+    size: str
+    ingredients: list[str]
+    type: str
+
+
+response = client.models.generate_content(
+    model='gemini-2.0-flash',
+    config=types.GenerateContentConfig(
+        temperature=0.1,
+        response_mime_type=&quot;application/json&quot;,
+        response_schema=PizzaOrder,
+    ),
+    contents=&quot;Can I have a large dessert pizza with apple and chocolate&quot;)
+
+print(response.text)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/ai-agents/">AI Agents</a></li>
+    <li><a href="/foundational-llms-and-text-generation/">Foundational LLMs and Text Generation</a></li>
+    <li><a href="/google-gemini/">Google Gemini</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/llm-evaluation/">LLM Evaluation</a></li>
+    <li><a href="/mlops/">MLOps</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

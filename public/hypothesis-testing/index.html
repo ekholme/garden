@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypothesis Testing · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Hypothesis Testing</h1>
+    
+    <p class="meta">
+      <time datetime="2026-10-23">October 23, 2026</time>
+      
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Hypothesis testing -- or null hypothesis significance testing (NHST) -- is a statistical approach for asserting a claim is true by testing whether we can, with some degree of certainty, reject what is essentially the complement of the claim we want to make.</p>
+<p>One of the most common forms of this is revolves around claiming some intervention has an effect. To do this, we pose a null hypothesis that the actual effect is 0, i.e. $\beta_1 = 0$. We then conduct some statistical analysis to test this hypothesis. Commonly, these tests are conducted using a frequentist approach. We might fit a linear regression model and get <em>p-values</em> for each of our betas. These <em>p-values</em> represent the probability of observing a parameter estimate at least this extreme, assuming the null hypothesis is true. Lower <em>p-values</em> provide stronger evidence to reject the null hypothesis. If there's only a 0.001% probability of observing our effect assuming the null is true, then we can reasonably claim that the intervention is effective.</p>
+<p>This framework can be generalized to tons of statistical models and parameter estimates and is not limited to linear regressions.</p>
+<p>In the NHST realm, we technically never accept the alternative hypothesis (that our intervention works); rather, we reject the null hypothesis. This may be true statistically, but in practice, papers will write up results as if they prove the alternative hypothesis.</p>
+<p>There are plenty of problems with and criticisms of this approach. One relates to the &quot;Big World/Small World&quot; problem (per Richard McElreath). The estimates correspond to the &quot;small world&quot; of the model you've defined. We want to apply them to the &quot;big world&quot; (i.e. the real world). There's no guarantee that we can generalize from the small world to the big world -- there's no guarantee that our model appropriately represents the real world.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

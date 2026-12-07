@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pushing to Multiple Git Remotes · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Pushing to Multiple Git Remotes</h1>
+    
+    <p class="meta">
+      <time datetime="2024-12-11">December 11, 2024</time>
+      <span class="tag">#programming/git</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>There are cases where we might have one local git repository that we want to connect to multiple remote repositories. For instance, I might have a remote repository on Google Cloud Source Repositories and one on Github. If I want to update both with a single push (to keep them in sync), I can do the following.</p>
+<pre><code class="language-bash">git remote set-url --add --push [remote_name] [url1]
+git remote set-url --add --push [remote_name] [url2]
+</code></pre>
+<p>I probably want <code>[remote_name]</code> in the above command to be <code>origin</code>, but possibly there are cases where it can be something else.</p>
+<p>Then I can push with the usual</p>
+<pre><code class="language-bash">git push [remote_name] [branch_name]
+</code></pre>
+<p>And if I ever need to delete one of the remotes, I can do the following:</p>
+<pre><code class="language-bash">git remote set-url --delete --push [remote_name] [url]
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

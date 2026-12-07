@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quarto Templates in R Packages · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Quarto Templates in R Packages</h1>
+    
+    <p class="meta">
+      <time datetime="2025-02-24">February 24, 2025</time>
+      <span class="tag">#software/quarto</span> <span class="tag">#programming/r</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>When developing an <a class="internal-link" href="/r/">R</a> package, we sometimes might want to include a <a class="internal-link" href="/quarto/">Quarto</a> template as part of the package. There might be better ways to approach this, but my approach has been inspired by <a href="https://meghan.rbind.io/blog/2024-08-14-quarto-templates/">Meghan Hall's approach</a></p>
+<p>Basically, the process entails:</p>
+<ol>
+<li>Creating the template (and any accompanying files)</li>
+<li>Creating a function to copy over the template</li>
+</ol>
+<h2 id="creating-the-template">Creating the Template</h2>
+<p>In the R package, the Quarto template should go somewhere within the <code>inst</code> directory. Beyond that, I'm not sure it actually matters. My approach has been to include it in <code>inst/extdata/_extensions</code>, but this might be a relic of the approach for using Rmarkdown.</p>
+<p>Regardless, if (for example), I'm making a template for a school report, I might structure the folder like:</p>
+<p><code>inst/extdata/_extensions/SchReport/template.qmd</code></p>
+<p>And then I can define the template however I want. I would also want to include any <code>.css</code> or <code>.scss</code> files in the <code>SchReport</code> directory.</p>
+<p><em>Note! Despite the naming, these templates are not the same as extensions. A <a href="https://quarto.org/docs/extensions/">Quarto Extension</a> should probably have its own package, since it should be content-agnostic</em></p>
+<h2 id="creating-a-utility-function">Creating a Utility Function</h2>
+<p>Once the template is created, we then want a function to copy that template (and any supplemental files) over to wherever we want to work with it.</p>
+<p>My version of the function that does this is similar to <a href="https://meghan.rbind.io/blog/2024-08-14-quarto-templates/#how-do-i-share-this">Meghan Hall's version</a>.</p>
+<p>I might have something like:</p>
+<pre><code class="language-r">use_report_template &lt;- function(file_name, ext_name = &quot;SchReport&quot;, edit = FALSE) {
+	#some checks for input arguments
+	ext_path &lt;- paste0(&quot;_extensions&quot;, ext_name)	
+
+	#copy from pkg to current dir
+	file.copy(
+	from = system.file(paste0(&quot;extdata/_extensions/&quot;, ext_name), package = &quot;MyPkg&quot;), #note that this should be the pkg name
+    to = paste0(&quot;_extensions/&quot;),
+    overwrite = TRUE,
+    recursive = TRUE,
+    copy.mode = TRUE
+	)
+
+	pth &lt;- paste0(ext_path, &quot;/template.qmd&quot;)
+	file.copy(pth, paste0(file_name, &quot;.qmd&quot;, collapse = &quot;&quot;))
+
+	if (edit) {
+		file.edit(paste0(file_name, &quot;.qmd&quot;, collapse = &quot;&quot;))	
+	}
+}
+</code></pre>
+<p>This copies over the relevant template folder (<code>SchReport</code> in this case) from <code>MyPkg</code> into the current directory and creates a new <code>.qmd</code> file named whatever we supply to the <code>file_name</code> argument.</p>
+<p>We can then render this template using the typical <code>quarto render</code> CLI workflow.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/quarto/">Quarto</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

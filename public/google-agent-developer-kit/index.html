@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Agent Developer Kit (ADK) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Google Agent Developer Kit (ADK)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-10">November 10, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> <span class="tag">#programming/go</span> <span class="tag">#programming/python</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Google's <a href="https://google.github.io/adk-docs/#">Agent Developer Kit</a> is a flexible and modular framework for developing and deploying agents using <a class="internal-link" href="/python/">Python</a>, <a class="internal-link" href="/go/">Go</a>, and Java.</p>
+<h2 id="installation">Installation</h2>
+<p><code>pip install google-adk</code></p>
+<h2 id="creating-an-agent">Creating an Agent</h2>
+<p><em>All  code snippets in this note are in python unless stated otherwise</em></p>
+<p>An agent can be created using the <code>Agent</code> constructor and defining the necessary components:</p>
+<pre><code class="language-python">from google.adk.agents import Agent
+from google.adk.runners import InMemoryRunner
+from google.adk.tools import google_search
+from google.genai import types
+
+root_agent = Agent(
+	name=&quot;helpful_assistant&quot;,
+	model=&quot;gemini-2.5-flash-lite&quot;,
+	description=&quot;a simple agent that can answer general questions.&quot;
+	instruction=&quot;You are a helpful assistant. Use Google Search for current info or if unsure.&quot;
+	tools=[google_search],
+)
+
+</code></pre>
+<h2 id="running-an-agent">Running an Agent</h2>
+<p>We need a way to run our agent. For a demo, we can just do it all in memory, so we create an in-memory runner:</p>
+<pre><code class="language-python">runner = InMemoryRunner(agent=root_agent)
+</code></pre>
+<p>We can then run a prototype of this agent using the <code>.run_debug()</code> method. This creates a session suitable for prototyping but not for production.</p>
+<pre><code class="language-python">response = await runner.run_debug(&quot;What is Agent Development Kit from Google? What languages is the SDK available in?&quot;)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/agent-memory-with-adk/">Agent Memory with ADK</a></li>
+    <li><a href="/agent-session-management-with-adk/">Agent Session Management with ADK</a></li>
+    <li><a href="/ai-agents/">AI Agents</a></li>
+    <li><a href="/context-engineering/">Context Engineering</a></li>
+    <li><a href="/custom-ai-agent-tools/">Custom AI Agent Tools</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/model-context-protocol-mcp/">Model Context Protocol (MCP)</a></li>
+    <li><a href="/multi-agent-ai-systems/">Multi-Agent AI Systems</a></li>
+    <li><a href="/tools-ai-agents/">Tools (AI Agents)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

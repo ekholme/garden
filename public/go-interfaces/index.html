@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Interfaces · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Go Interfaces</h1>
+    
+    <p class="meta">
+      <time datetime="2025-08-26">August 26, 2025</time>
+      <span class="tag">#programming/go</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>In <a class="internal-link" href="/go/">Go</a>, interfaces define a set of method signatures. Interfaces are types themselves, but they are used to define what other types (such as structs) can do.</p>
+<p>A concrete type that implements all of the methods of an interface &quot;satisfies&quot; that interface.</p>
+<p>Interfaces are useful because they let us write functions that can accept a general interface type rather than a specific concrete type, which makes code more flexible. The cost of this is that it can also make the code more abstract.</p>
+<h2 id="example">Example</h2>
+<p>Here's an example demonstrating the concept. We can define a <code>Shape</code> interface that has a single method: <code>Area()</code>, which requires no arguments and returns a <code>float64</code>. We can then define concrete types (structs) for <code>Circle</code> and <code>Rectangle</code>. Since both have an <code>Area()</code> method that accept no arguments and return a <code>float64</code>, they satisfy the <code>Shape</code> interface, which means we can pass either a <code>Circle</code> or <code>Rectangle</code> to the <code>printArea()</code> function (which takes a <code>Shape</code> as its one argument).</p>
+<pre><code class="language-go">package main
+
+import &quot;fmt&quot;
+
+// Define the Shape interface
+type Shape interface {
+    Area() float64
+}
+
+// Define a struct for a Circle
+type Circle struct {
+    Radius float64
+}
+
+// Implement the Area method for Circle
+func (c Circle) Area() float64 {
+    return 3.14159 * c.Radius * c.Radius
+}
+
+// Define a struct for a Rectangle
+type Rectangle struct {
+    Width  float64
+    Height float64
+}
+
+// Implement the Area method for Rectangle
+func (r Rectangle) Area() float64 {
+    return r.Width * r.Height
+}
+
+// A function that works with any type that satisfies the Shape interface
+func printArea(s Shape) {
+    fmt.Printf(&quot;The area is: %f\n&quot;, s.Area())
+}
+
+func main() {
+    circle := Circle{Radius: 5}
+    rectangle := Rectangle{Width: 10, Height: 5}
+
+    // Both Circle and Rectangle satisfy the Shape interface, so they can be passed to printArea
+    printArea(circle)
+    printArea(rectangle)
+}
+</code></pre>
+<h2 id="a-less-contrived-example">A Less Contrived Example</h2>
+<p>Here's a slightly less contrived example that also illustrates the concept of dependency injection. Imagine a case where we need to interact a database, and we have concrete services that handle database interactions for various data models, <code>Foo</code> and <code>Bar</code>:</p>
+<pre><code class="language-go">//defining some data models
+type Foo struct {
+	x string
+}
+
+type Bar struct {
+	y    string
+	foos []*Foo
+}
+
+//defining some services to interact with the database w/r/t these data models
+type FooService struct {
+	db *sql.DB
+}
+
+type BarService struct {
+	db *sql.DB
+}
+
+//write methods
+func (fs FooService) CreateFoo(f *Foo) {
+	//implementation details
+}
+
+func (bs BarService) CreateBar(b *Bar) {
+	//implementation details
+}
+
+</code></pre>
+<p>One thing we need to consider here is that our <code>Bar</code> data model includes a slice of <code>Foo</code>s. So when write a <code>Bar</code> to our database using the <code>CreateBar</code> method, we'll probably end up calling the <code>CreateFoo</code> method to write each of <code>Bar</code>'s constituent <code>Foo</code>s to the database. Or at least that's one approach. It could look something like this:</p>
+<pre><code class="language-go">func (bs BarService) CreateBar(b *Bar) {
+	//code to write `Bar` to the db
+	//etc.
+	
+	//code to loop through and write Foo's to db
+	fs := FooService{db: bs.db}
+	
+	for _, foo := range b.foos {
+		fs.CreateFoo(foo)	
+	}
+}
+</code></pre>
+<p>Our issue then ends up being how do we ensure atomicity of the entire <code>CreateBar</code> operation if we choose to loop through multiple iterations of <code>CreateFoo</code> within the method call?</p>
+<p>We want to use a <a href="https://go.dev/doc/database/execute-transactions">database transaction</a> (i.e. <code>*sql.Tx</code>) to solve this issue, which groups multiple operations together and only succeeds if all of the constituent operations succeed. But our code doesn't currently allow this.</p>
+<p>Interfaces to the rescue, though! We can implement a <code>querier</code> interface, then refactor our <code>FooService</code> struct to take a <code>querier</code> rather than a <code>*sql.DB</code>:</p>
+<pre><code class="language-go">type querier interface {
+	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
+	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
+	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
+}
+
+type FooService struct {
+	db querier
+}
+</code></pre>
+<p>This works because both <code>*sql.Tx</code> and <code>*sql.DB</code> implement the methods defined by our <code>querier</code> interface. So we can resolve our atomicity issue by beginning a database transaction in the <code>CreateBar()</code> method, then passing this transaction to <code>FooService</code>, e.g.:</p>
+<pre><code class="language-go">func (bs BarService) CreateBar(b *Bar) {
+	ctx := context.Background()
+	
+	tx, err := bs.db.BeginTx(ctx, nil)
+	//handle error
+	
+	defer() tx.Rollback()
+	
+	//code to write Bar to the db
+	//etc
+	
+	//create a FooService using the transaction	
+	txFS := FooService{db: tx}
+	
+	for _, foo := range b.foos {
+		txFS.CreateFoo(foo)	
+	}
+
+	//etc
+}
+</code></pre>
+<h2 id="interface-composition">Interface Composition</h2>
+<p>Another cool feature is the ability to compose interfaces. This lets us make a new, complex interface by embedding multiple smaller interfaces within it. The prototypical example of this in Go is the <a href="https://pkg.go.dev/io#ReadWriter">ReadWriter</a> interface from the <code>io</code> package, which is composed of the <code>Reader</code> interface and the <code>Writer</code> interface.</p>
+<h3 id="example-1">Example</h3>
+<p>Imagine we have a program that defines data models for <code>Users</code> and <code>Items</code>. We might want to develop interfaces to store users and items in a database. We might then define <code>UserStorer</code> and <code>ItemStorer</code> interfaces, e.g.:</p>
+<pre><code class="language-go">
+type User struct {
+	Name string
+}
+type Item struct{
+	Name string
+}
+
+type UserStorer interface {
+	AddUser(db *sql.DB, u *User)
+}
+
+type ItemStorer interface {
+	AddItem(db *sql.DB, item *Item)
+}
+</code></pre>
+<p>We could take these two interfaces and make a more generic <code>Storer</code> interface:</p>
+<pre><code class="language-go">type Storer interface {
+	UserStorer
+	ItemStorer
+}
+</code></pre>
+<p>One of the benefits of this is that it is modular and flexible -- we can easily add another component within the <code>Storer</code> interface if we need to (e.g. a <code>LogStorer</code>) while still maintaining a small surface area of methods on each individual component.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a class="internal-link" href="/dependency-injection/">Dependency Injection</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/dependency-injection/">Dependency Injection</a></li>
+    <li><a href="/go/">Go</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

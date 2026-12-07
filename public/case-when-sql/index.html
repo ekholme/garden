@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case When (SQL) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Case When (SQL)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-23">April 23, 2025</time>
+      <span class="tag">#programming/sql</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Case When expressions in SQL allow users to iterate through conditions and return results depending on which condition evaluates to <code>TRUE</code>. When a condition evaluates to <code>TRUE</code>, the logic breaks for the current observation and a result is returned (i.e. if the first condition evaluates to <code>TRUE</code> for row 1, the second condition will not be evaluated for row 1). This is essentially just like a chain of <code>IF ELSE</code> statements.</p>
+<h2 id="syntax">Syntax</h2>
+<p>The syntax for <code>CASE WHEN</code> statements looks like this:</p>
+<pre><code class="language-sql">CASE
+  WHEN col1 = 'foo' THEN 'bar'
+  WHEN col2 = 'baz' THEN 'buzz'
+  ELSE 'fizz'
+END AS new_col 
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

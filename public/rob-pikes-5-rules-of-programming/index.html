@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rob Pike&#39;s 5 Rule of Programming · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Rob Pike&#39;s 5 Rule of Programming</h1>
+    
+    <p class="meta">
+      <time datetime="2026-03-18">March 18, 2026</time>
+      <span class="tag">#programming</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <ol>
+<li><strong>Rule 1:</strong> You can't tell where a program is going to spend its time. Bottlenecks occur in surprising places, so don't try to second guess and put in a speed hack until you've proven that's where the bottleneck is.</li>
+<li><strong>Rule 2:</strong> Measure. Don't tune for speed until you've measured, and even then don't unless one part of the code overwhelms the rest.</li>
+<li><strong>Rule 3:</strong> Fancy algorithms are slow when <em>n</em> is small, and <em>n</em> is usually small. Fancy algorithms have big constants. Until you know that <em>n</em> is frequently going to be big, don't get fancy.</li>
+<li><strong>Rule 4:</strong> Fancy algorithms are buggier than simple ones, and they're much harder to implement. Use simple algorithms as well as simple data structures.</li>
+<li><strong>Rule 5:</strong> Data dominates. If you've chosen the right data structures and organized things well, the algorithms will almost always be self-evident. Data structures, not algorithms, are central to programming.</li>
+</ol>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

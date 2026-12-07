@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maximum Likelihood Estimation · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Maximum Likelihood Estimation</h1>
+    
+    <p class="meta">
+      <time datetime="2024-12-12">December 12, 2024</time>
+      <span class="tag">#stats/probability</span> <span class="tag">#stats/algorithms</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-maximum-likelihood-estimation">What is Maximum Likelihood Estimation?</h2>
+<p><a href="https://en.wikipedia.org/wiki/Maximum_likelihood_estimation">Maximum Likelihood Estimation</a> is a way to estimate some parameter(s) of a probability distribution, given a set of data. The gist of MLE is, like the name suggests, that the best estimate of a given set of parameters is the one that maximizes a <a class="internal-link" href="/likelihood/">likelihood</a> function.</p>
+<p>We often use it to estimate parameters of statistical models.</p>
+<h2 id="how-it-works----linear-regression">How it Works -- Linear Regression</h2>
+<p>For any given model, we can construct a <a class="internal-link" href="/likelihood/">likelihood</a> function that basically tells us, given the observed data, how good is the model. I.e. how well do the parameters of this model fit. In the case of a (multiple) linear regression, these would be our $\beta$ coefficients.</p>
+<p>The process works like this:</p>
+<ol>
+<li>
+<p>Estimate some starting $\beta$ parameters. These starting values don't have to be perfect, because the point of the process is to optimize them.</p>
+</li>
+<li>
+<p>Estimate $\hat{y}$ for our starting betas, e.g.
+$$
+\hat{y} = X*\beta
+$$</p>
+</li>
+<li>
+<p>For each observation, calculate the residual:
+$$
+\varepsilon_{i} = \hat{y}<em>{i}-y</em>{i}
+$$</p>
+</li>
+<li>
+<p>Assume a distribution for the residuals. In a linear regression, we assume that the residuals will be normally distributed with $\mu = 0$ and some $\sigma$. The value of $\sigma$ will depend on the scale of your data, but if the data is standardized, then 1 is reasonable.</p>
+</li>
+<li>
+<p>For each residual, calculate the probability density function under the assumed distribution. We usually just get the computer to do this for us, since any stats software will have these PDFs already. But, FWIW, the normal PDF is:
+$$
+f(\varepsilon_{i}) = (1 / \sqrt{ 2\pi \sigma^2 } )* \exp(-\varepsilon_{i}^2 / 2\sigma^2)
+$$</p>
+</li>
+<li>
+<p>Calculate the loglikelihood by summing the probabilities of the likelihoods. We use the loglikelihood rather than the regular likelihood because calculating the likelihood requires taking the product of all of the residuals, whereas the loglikelihood only requires summing, since $log(a*b) = \log(a) + \log(b)$. Doing this much multiplication, especially with small probabilities, can be computationally unstable.
+$$
+\log(L) = \sum \log(f(\varepsilon_{i}))
+$$</p>
+</li>
+<li>
+<p>Next, in practice, we often want to take the negative loglikelihood, since many optimizers seek to <em>minimize</em> a loss function, and taking the minimum negative loglikelihood is equivalent to taking the maximum likelihood.</p>
+</li>
+</ol>
+<p>This is how we calculate the loglikelihood given a model (a set of parameters) and a dataset. We can then use some optimizer/optimizing algorithm to find the minimum negative loglikelihood and return the parameters ($\beta$s, in this case) that yield this value.</p>
+<h2 id="worked-example">Worked Example</h2>
+<p>Here's <a href="https://leakybrain.ericekholm.com/stats/mle_lm">a link to a worked example, in Julia</a>.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/">Brain</a></li>
+    <li><a href="/likelihood/">Likelihood</a></li>
+    <li><a href="/logistic-regression/">Logistic Regression</a></li>
+    <li><a href="/poisson-regression/">Poisson Regression</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross Validation · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Cross Validation</h1>
+    
+    <p class="meta">
+      <time datetime="2025-02-25">February 25, 2025</time>
+      <span class="tag">#stats/resampling</span> <span class="tag">#stats/model_assessment</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><em>Note: much of this is notes from my reading of <a href="https://www.statlearning.com/">ISLR</a></em></p>
+<p><a href="https://en.wikipedia.org/wiki/Cross-validation_(statistics)">Cross validation</a> is an improvement over the simple training-set/validation-set approach to assessing model performance. In the basic train/validation set approach, we split our sample once, fit a model on the training set, and assess its performance on the validation set. The two biggest drawbacks of this approach are:</p>
+<ol>
+<li>The estimate of the test error rate can vary depending on what observations are included in the training vs validation sets.</li>
+<li>When we split the data, we're reducing our number of training observations, and in doing so potentially fitting a worse model. This can, in turn, overestimate the error in the validation set.</li>
+</ol>
+<h2 id="leave-one-out-cross-validation">Leave One Out Cross Validation</h2>
+<p><em>Leave one out cross validation</em> (LOOCV) is basically the opposite approach. A model is fit on all of the sample observations except $i$, then the test error is assessed on observation $i$. The model is then re-fit on all observations except $i+1$, etc. In a sample of $n$ observations, this results in $n$ models being fit and $n$ assessments of error. The test error estimate ends up just being the average of the $n$ error estimates.</p>
+<p>This approach has less bias than the train/validation approach, but it can be computationally expensive with large $n$.</p>
+<h2 id="k-fold-cross-validation">K-Fold Cross Validation</h2>
+<p><em>k-Fold Cross-Validation</em> is usually a more tractable approach that involves splitting the data into $k$ &quot;folds&quot; (subsets) of approximately equal size. A model is fit on all $k-1$ folds, then the test error is estimated on the held-out fold. This process is then repeated $k$ times. And the final test error estimate is, once again, just the average of the $k$ error estimates.</p>
+<p>In practice, $k$ is typically set to 5 or 10.</p>
+<p>Another benefit of k-fold cross validation is that, although LOOCV produces very unbiased estimates of test error, the test error estimate has higher variance than does the test error resulting from k-fold. So, the k-fold approach will produce slightly more biased test error estimates, but there will be considerably less variance in these estimates.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/resampling/">Resampling</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

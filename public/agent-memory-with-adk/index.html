@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Memory with ADK · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Agent Memory with ADK</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-12">November 12, 2025</time>
+      <span class="tag">#ai/agents</span> <span class="tag">#ai/5dgai</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>This note contains an example of how to use memory with <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a> (ADK) in <a class="internal-link" href="/python/">Python</a>. It pulls heavily from <a href="https://www.kaggle.com/code/ekholme/day-3b-agent-memory/edit?fromFork=1">this Kaggle notebook</a></p>
+<p>In this example, we'll use the <code>InMemoryMemoryService</code> implementation from ADK, but for production applications using <a class="internal-link" href="/vertex-ai/">Vertex AI</a>, we can use <strong>Vertex AI Memory Bank</strong>.</p>
+<h2 id="setup">Setup</h2>
+<p>Load packages, create helper functions, etc.</p>
+<pre><code class="language-python">from google.adk.agents import LlmAgent
+from google.adk.models.google_llm import Gemini
+from google.adk.runners import Runner
+from google.adk.sessions import InMemorySessionService
+from google.adk.memory import InMemoryMemoryService
+from google.adk.tools import load_memory, preload_memory
+from google.genai import types
+</code></pre>
+<pre><code class="language-python">async def run_session(
+    runner_instance: Runner, user_queries: list[str] | str, session_id: str = &quot;default&quot;
+):
+    &quot;&quot;&quot;Helper function to run queries in a session and display responses.&quot;&quot;&quot;
+    print(f&quot;\n### Session: {session_id}&quot;)
+
+    # Create or retrieve session
+    try:
+        session = await session_service.create_session(
+            app_name=APP_NAME, user_id=USER_ID, session_id=session_id
+        )
+    except:
+        session = await session_service.get_session(
+            app_name=APP_NAME, user_id=USER_ID, session_id=session_id
+        )
+
+    # Convert single query to list
+    if isinstance(user_queries, str):
+        user_queries = [user_queries]
+
+    # Process each query
+    for query in user_queries:
+        print(f&quot;\nUser &gt; {query}&quot;)
+        query_content = types.Content(role=&quot;user&quot;, parts=[types.Part(text=query)])
+
+        # Stream agent response
+        async for event in runner_instance.run_async(
+            user_id=USER_ID, session_id=session.id, new_message=query_content
+        ):
+            if event.is_final_response() and event.content and event.content.parts:
+                text = event.content.parts[0].text
+                if text and text != &quot;None&quot;:
+                    print(f&quot;Model: &gt; {text}&quot;)
+
+
+</code></pre>
+<pre><code class="language-python">retry_config = types.HttpRetryOptions(
+    attempts=5,  # Maximum retry attempts
+    exp_base=7,  # Delay multiplier
+    initial_delay=1,
+    http_status_codes=[429, 500, 503, 504],  # Retry on these HTTP errors
+)
+</code></pre>
+<h2 id="memory-workflow">Memory Workflow</h2>
+<p>There are 3 high-level steps to integrate Memory into agents:</p>
+<ol>
+<li><strong>Initialize</strong> a <code>MemoryService</code> and provide it to the <code>Runner</code>.</li>
+<li><strong>Ingest</strong> -- transfer session data to memory using <code>add_session_to_memory()</code></li>
+<li><strong>Retrieve</strong> memories using <code>search_memory()</code></li>
+</ol>
+<h2 id="initializing-a-memoryservice">Initializing a MemoryService</h2>
+<p>We want to initialize a memory service, add the memory to an agent, then create a <code>Runner</code> that has access to a session (see <a class="internal-link" href="/agent-session-management-with-adk/">Agent Session Management with ADK</a>) and Memory.</p>
+<pre><code class="language-python">memory_service = (
+    InMemoryMemoryService()
+)  # ADK's built-in Memory Service for development and testing
+</code></pre>
+<pre><code class="language-python">APP_NAME = &quot;MemoryDemoApp&quot;
+USER_ID = &quot;demo_user&quot;
+
+# Create agent
+user_agent = LlmAgent(
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    name=&quot;MemoryDemoAgent&quot;,
+    instruction=&quot;Answer user questions in simple words.&quot;,
+)
+</code></pre>
+<pre><code class="language-python"># Create Session Service
+session_service = InMemorySessionService()  # Handles conversations
+
+# Create runner with BOTH services
+runner = Runner(
+    agent=user_agent,
+    app_name=&quot;MemoryDemoApp&quot;,
+    session_service=session_service,
+    memory_service=memory_service,  # Memory service is now available!
+)
+</code></pre>
+<p>One thing to note is that adding the <code>MemoryService</code> to our <code>Runner</code> makes memory available to our agent, but the agent won't use it automatically. We still need to explicitly ingest data and enable retrieval.</p>
+<h2 id="ingest-session-data-to-memory">Ingest Session Data to Memory</h2>
+<p>We'll have a simple conversation to illustrate how to store session data in memory.</p>
+<pre><code class="language-python"># User tells agent about their favorite color
+await run_session(
+    runner,
+    &quot;My favorite color is blue-green. Can you write a Haiku about it?&quot;,
+    &quot;conversation-01&quot;,  # Session ID
+)
+</code></pre>
+<p>Before sending this to memory, let's verify that the session captured the interaction:</p>
+<pre><code class="language-python">session = await session_service.get_session(
+    app_name=APP_NAME, user_id=USER_ID, session_id=&quot;conversation-01&quot;
+)
+
+# Let's see what's in the session
+print(&quot;📝 Session contains:&quot;)
+for event in session.events:
+    text = (
+        event.content.parts[0].text[:60]
+        if event.content and event.content.parts
+        else &quot;(empty)&quot;
+    )
+    print(f&quot;  {event.content.role}: {text}...&quot;)
+</code></pre>
+<p>Now we can transfer it to memory using the <code>add_session_to_memory()</code> method.</p>
+<pre><code class="language-python">await memory_service.add_session_to_memory(session)
+</code></pre>
+<h2 id="memory-retrieval">Memory Retrieval</h2>
+<p>We can retrieve memories either with <code>load_memory</code> (a reactive approach) or <code>preload_memory</code> (a proactive approach). Studying for an exam is an analogy for these. <code>load_memory</code> only looks up things when we need to know them, whereas <code>preload_memory</code> reads all of the notes before answering each question.</p>
+<p>We can use either as a <a class="internal-link" href="/tools-ai-agents/">tool</a> available to the agent:</p>
+<pre><code class="language-python"># Create agent
+user_agent = LlmAgent(
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    name=&quot;MemoryDemoAgent&quot;,
+    instruction=&quot;Answer user questions in simple words. Use load_memory tool if you need to recall past conversations.&quot;,
+    tools=[
+        load_memory
+    ],  # Agent now has access to Memory and can search it whenever it decides to!
+)
+
+# Create a new runner with the updated agent
+runner = Runner(
+    agent=user_agent,
+    app_name=APP_NAME,
+    session_service=session_service,
+    memory_service=memory_service,
+)
+
+# # run a demo in 'birthday-session01'
+await run_session(runner, &quot;My birthday is on March 15th.&quot;, &quot;birthday-session-01&quot;)
+
+# Manually save the session to memory
+birthday_session = await session_service.get_session(
+    app_name=APP_NAME, user_id=USER_ID, session_id=&quot;birthday-session-01&quot;
+)
+
+await memory_service.add_session_to_memory(birthday_session)
+
+# Test retrieval in a NEW session
+await run_session(
+    runner, &quot;When is my birthday?&quot;, &quot;birthday-session-02&quot;  # Different session ID
+)
+</code></pre>
+<p><strong>What happens:</strong></p>
+<ol>
+<li>Agent receives: &quot;When is my birthday?&quot;</li>
+<li>Agent recognizes: This requires past conversation context</li>
+<li>Agent calls: <code>load_memory(&quot;birthday&quot;)</code></li>
+<li>Memory returns: Previous conversation containing &quot;March 15th&quot;</li>
+<li>Agent responds: &quot;Your birthday is on March 15th&quot;</li>
+</ol>
+<p>The memory retrieval worked even though this is a completely different session!</p>
+<h2 id="manually-searching-memory">Manually Searching Memory</h2>
+<p>Memories are just data, so we can manually search them if we want:</p>
+<pre><code class="language-python"># Search for color preferences
+search_response = await memory_service.search_memory(
+    app_name=APP_NAME, user_id=USER_ID, query=&quot;What is the user's favorite color?&quot;
+)
+
+print(&quot;🔍 Search Results:&quot;)
+print(f&quot;  Found {len(search_response.memories)} relevant memories&quot;)
+print()
+
+for memory in search_response.memories:
+    if memory.content and memory.content.parts:
+        text = memory.content.parts[0].text[:80]
+        print(f&quot;  [{memory.author}]: {text}...&quot;)
+</code></pre>
+<h2 id="callbacks">Callbacks</h2>
+<p>The code above <em>manually</em> saves sessions to memory. But in production systems, we need this to happen automatically. <em>Callbacks</em> are functions that execute automatically at specific stages during an agent's workflow (or when specific things happen).</p>
+<p><strong>Available callback types:</strong></p>
+<ul>
+<li><code>before_agent_callback</code> → Runs before agent starts processing a request</li>
+<li><code>after_agent_callback</code> → Runs after agent completes its turn</li>
+<li><code>before_tool_callback</code> / <code>after_tool_callback</code> → Around tool invocations</li>
+<li><code>before_model_callback</code> / <code>after_model_callback</code> → Around LLM calls</li>
+<li><code>on_model_error_callback</code> → When errors occur</li>
+</ul>
+<p><strong>Common use cases:</strong></p>
+<ul>
+<li>Logging and observability (track what the agent does)</li>
+<li>Automatic data persistence (like saving to memory)</li>
+<li>Custom validation or filtering</li>
+<li>Performance monitoring</li>
+</ul>
+<p>To learn more, see the <a href="https://google.github.io/adk-docs/agents/callbacks/">ADK Callbacks Documentation</a></p>
+<p>For memory storage, we typically want <code>after_agent_callback</code>, which will trigger the attached function whenever an agent finishes its turn.</p>
+<p>When you define a callback function, ADK automatically passes a special parameter called <code>callback_context</code> to it. The <code>callback_context</code> provides access to the Memory Service and other runtime components.</p>
+<p>Here's a callback function we might define:</p>
+<pre><code class="language-python">async def auto_save_to_memory(callback_context):
+    &quot;&quot;&quot;Automatically save session to memory after each agent turn.&quot;&quot;&quot;
+    await callback_context._invocation_context.memory_service.add_session_to_memory(
+        callback_context._invocation_context.session
+    )
+</code></pre>
+<p>And here's how we can create an agent that uses this callback:</p>
+<pre><code class="language-python">auto_memory_agent = LlmAgent(
+    model=Gemini(model=&quot;gemini-2.5-flash-lite&quot;, retry_options=retry_config),
+    name=&quot;AutoMemoryAgent&quot;,
+    instruction=&quot;Answer user questions.&quot;,
+    tools=[preload_memory],
+    after_agent_callback=auto_save_to_memory,  # Saves after each turn!
+)
+</code></pre>
+<p>And a runner to run it:</p>
+<pre><code class="language-python"># Create a runner for the auto-save agent
+# This connects our automated agent to the session and memory services
+auto_runner = Runner(
+    agent=auto_memory_agent,  # Use the agent with callback + preload_memory
+    app_name=APP_NAME,
+    session_service=session_service,  # Same services from Section 3
+    memory_service=memory_service,
+)
+</code></pre>
+<h3 id="how-often-should-we-save-sessions-to-memory">How often should we save sessions to memory?</h3>
+<table>
+<thead>
+<tr>
+<th>Timing</th>
+<th>Implementation</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>After every turn</strong></td>
+<td><code>after_agent_callback</code></td>
+<td>Real-time memory updates</td>
+</tr>
+<tr>
+<td><strong>End of conversation</strong></td>
+<td>Manual call when session ends</td>
+<td>Batch processing, reduce API calls</td>
+</tr>
+<tr>
+<td><strong>Periodic intervals</strong></td>
+<td>Timer-based background job</td>
+<td>Long-running conversations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="memory-consolidation">Memory Consolidation</h2>
+<p>If we save raw input in memory (e.g. every user message, every agent response, every tool call), we end up with a lot of noise and a lot of tokens to process when retrieving memory. Managed services like <code>VertexAiMemoryBankService</code> automatically consolidates memories before storing them.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing to a Database with Go and SQLite · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Writing to a Database with Go and SQLite</h1>
+    
+    <p class="meta">
+      <time datetime="2025-01-28">January 28, 2025</time>
+      <span class="tag">#programming/go</span> <span class="tag">#programming/sql</span> <span class="tag">#database/relational_db</span> <span class="tag">#database/sqlite</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Below is a very basic snippet that shows how to write to an <a class="internal-link" href="/sqlite/">SQLite</a> database using <a class="internal-link" href="/go/">Go</a>.</p>
+<p>One note about the code snippet below -- in it, I'm using the <a href="https://pkg.go.dev/modernc.org/sqlite">modernc.org/sqlite</a> package rather than the (more popular) <a href="https://pkg.go.dev/github.com/mattn/go-sqlite3">mattn/go-sqlite3</a> package. This is because the former doesn't require CGO or a gcc compiler, which makes it easier to set up. That said, both implementations are compatible with the <code>database/sql</code> base package, so switching should just be a drop-in replacement</p>
+<h2 id="setup">Setup</h2>
+<p>First, set up a demo database by running the following SQL script (<code>my_script.sql</code>):</p>
+<pre><code class="language-sql">CREATE TABLE person (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+</code></pre>
+<p>It can be run via:</p>
+<pre><code class="language-bash">sqlite3 demo.db
+.read my_script.sql
+</code></pre>
+<h2 id="go-program">Go Program</h2>
+<p>Then the following Go program will write a record into the <code>person</code> table in <code>demo.db</code></p>
+<pre><code class="language-go">package main
+
+import (
+    &quot;database/sql&quot;
+    &quot;fmt&quot;
+
+    _ &quot;modernc.org/sqlite&quot;
+)
+
+  
+
+func main() {
+
+    db, err := sql.Open(&quot;sqlite&quot;, &quot;./demo.db&quot;)
+
+    if err != nil {
+        panic(err)
+    }  
+
+    stmt, err := db.Prepare(&quot;INSERT INTO person (name) VALUES (?)&quot;)
+  
+    if err != nil {
+        panic(err)
+    }
+
+    _, err = stmt.Exec(&quot;Eric&quot;)
+
+    if err != nil {
+        panic(err)
+    }
+ 
+    fmt.Println(&quot;Successfully wrote record to db&quot;)
+
+}
+</code></pre>
+<p>The basic flow here is:</p>
+<ul>
+<li>Connect to the database via <code>sql.Open</code>, which takes two arguments -- the driver and the connection string</li>
+<li>Prepare a statement using the <code>db.Prepare()</code> method, which lets you create a statement using <code>?</code> as placeholders for arguments to be passed in later.</li>
+<li>Execute the statement/query via <code>stmt.Exec()</code>, which passes values to the <code>?</code> placeholders in the result from <code>db.Prepare()</code></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/go/">Go</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

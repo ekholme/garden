@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Package Development · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Python Package Development</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-15">November 15, 2024</time>
+      <span class="tag">#programming/python</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>This provides a bare-bones example of the workflow for creating and developing a python package. It is basically the workflow described in <a href="https://py-pkgs.org/03-how-to-package-a-python#">Beuzen &amp; Timbers' Python Packages book</a> but with some tweaks/some of my notes.</p>
+<p>And here's an <a href="https://github.com/ekholme/demo_py_pkg">example repo</a></p>
+<h1 id="step-0-install-tools">Step 0: Install Tools</h1>
+<p>We need the <a href="https://python-poetry.org/">poetry</a> and <a href="https://github.com/cookiecutter/cookiecutter">cookiecutter</a> tools to help manage dependencies and set up package templates. We can install these with <a href="https://pipx.pypa.io/">pipx</a></p>
+<pre><code class="language-bash">$ pipx install poetry
+$ pipx install cookiecutter
+</code></pre>
+<h1 id="step-1-create-pkg-structure-with-cookiecutter">Step 1: Create pkg structure with cookiecutter</h1>
+<pre><code class="language-bash">#use the python packages book cookiecutter template
+$ cookiecutter https://github.com/py-pkgs/py-pkgs-cookiecutter.git
+</code></pre>
+<p>Also in this step we probably want to add version control and make a virtual env</p>
+<pre><code class="language-bash">$ git init
+#etc -- do a first commit, add a remote, etc.
+</code></pre>
+<p>To make a virtual env, I like to use VS Code to do this (via the command palette &gt; Python: Create Virtual Environment)</p>
+<p>then activate the venv by:</p>
+<pre><code class="language-bash">$ .venv/Scripts/activate
+</code></pre>
+<h1 id="step-2-write-python-code-and-add-dependencies">Step 2: Write python code and add dependencies</h1>
+<p>Now we can write whatever python code we want (within <code>/src</code>). Whenever we need to add a dependency, we can add it via the shell:</p>
+<pre><code class="language-bash">$ poetry add &lt;dependency_name&gt;
+</code></pre>
+<p>We'll want to make sure we're doing this in our virtual environment.</p>
+<h1 id="step-3-install-our-pkg-and-try-it-out">Step 3: Install our pkg and try it out</h1>
+<p>We can install our in-development package with</p>
+<pre><code class="language-bash">$ poetry install
+</code></pre>
+<p>One useful note is that we can change code in the package and we don't need to reinstall it -- it'll just work with the new code</p>
+<h1 id="step-4-test-code">Step 4: Test code</h1>
+<p>First, we write tests for our code inside <code>/tests</code>. Test files should be prefixed with <code>test_</code>.</p>
+<p>We want to add <code>pytest</code> (for testing) and <code>pytest-cov</code> (for test coverage) as dependencies. But our main package doesn't actually depend on these things -- only the testing does. Since they're a development dependency, we can specify this in poetry via:</p>
+<pre><code class="language-bash">$ poetry add --group dev pytest pytest-cov
+</code></pre>
+<p>and then to run our tests, we can do (in the shell):</p>
+<pre><code class="language-bash">$ pytest tests/ --cov=&lt;pkg_name&gt;
+</code></pre>
+<p>Where the <code>--cov</code> flag says we also want to see the test coverage.</p>
+<h1 id="step-5-write-and-render-documentation">Step 5: Write and render documentation</h1>
+<p>Some of the boilerplate documentation will be pre-generated via the cookiecutter package we used. We'll definitely want to update the README, though, and possibly some other files.</p>
+<p>We'll definitely want to include some docstrings within our functions -- probably using the <a href="https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard">numpy docstring standard</a> (AI code assistants seem to be really good at writing these, but I've stopped using them because they make coding less fun).</p>
+<p>We also might want to include a vignette showing a worked example of a common workflow in the package. We can create these as Jupyter notebooks within the <code>docs/</code> directory.</p>
+<p>Finally, we'll want to render the documentation. Given our cookiecutter template, we can do this via the shell:</p>
+<pre><code class="language-bash">#add tools to render documentation
+$ poetry add --group dev myst-nb sphinx-autoapi sphinx-rtd-theme
+$ cd docs
+$ make html
+$ cd ..
+</code></pre>
+<p>The <code>make html</code> command in the above is doing al of the heavy lifting.</p>
+<p>Then we can optionally host the documentation on Github Pages or <a href="https://about.readthedocs.com/?ref=readthedocs.org">Read the Docs</a></p>
+<h1 id="step-6-tag-build-and-publish">Step 6: Tag, build, and publish</h1>
+<p>These probably should be multiple steps, but whatever.</p>
+<p>When we make changes, we probably want to tag these as part of a release, via:</p>
+<pre><code class="language-bash">$ git tag
+</code></pre>
+<p>The Python Packages book has more info on tagging versions <a href="https://py-pkgs.org/03-how-to-package-a-python#tagging-a-package-release-with-version-control">here</a></p>
+<p>We can build distributions of our package via:</p>
+<pre><code class="language-bash">poetry build
+</code></pre>
+<p>And if we want to publish our package to TestPyPI as a &quot;dry run&quot; before publishing to PyPI:</p>
+<pre><code class="language-bash">$ poetry config repositories.test-pypi \
+  https://test.pypi.org/legacy/
+$ poetry publish -r test-pypi
+$ pip install --index-url https://test.pypi.org/simple/ \
+  --extra-index-url https://pypi.org/simple \
+  &lt;pkg_name&gt;
+</code></pre>
+<p>And then if that works, we can publish to PyPI</p>
+<pre><code class="language-bash">$ poetry publish
+$ pip install &lt;pkg_name&gt;
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

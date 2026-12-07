@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pytest Fixtures · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Pytest Fixtures</h1>
+    
+    <p class="meta">
+      <time datetime="2025-03-24">March 24, 2025</time>
+      <span class="tag">#programming/python</span> <span class="tag">#programming/testing</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>A <a href="https://docs.pytest.org/en/stable/explanation/fixtures.html">fixture</a> in <a href="https://docs.pytest.org/en/stable/index.html">Pytest</a> helps provide reliable, consistent context for running tests on our code. Most often, this means providing either some sort of known dataset to run our tests against or a database with known schema, configuration. But it could be any other object that we use to test our functions.</p>
+<p>Fixtures are basically just functions that we declare with the decorator <code>@pytest.fixture</code>, e.g.:</p>
+<pre><code class="language-python">@pytest.fixture
+def database_connection():
+	conn = ... #setup database connection
+	yield conn #allow the test to use the connection
+	conn.close() #close the connection after the tests run
+</code></pre>
+<p>We could then use this in a test:</p>
+<pre><code class="language-python">def test_db_query(database_connection):
+  cursor = database_connection.cursor()
+  ... #logic to test database query
+</code></pre>
+<p>We could also create a fixture dataset that we then use in our tests, e.g.:</p>
+<pre><code class="language-python">import pytest
+import polars as pl
+
+@pytext.fixture
+def sample_data() -&gt; pl.DataFrame: #hint that the function will return a polars df
+	data = {
+		&quot;student_id&quot;:[1,2],
+		&quot;test_score&quot;:[90, 100],
+		&quot;classroom&quot;: ['A','B']	
+	}
+	return pl.DataFrame(data)
+</code></pre>
+<p>Which we then use in tests:</p>
+<pre><code class="language-python">def test_data(sample_data: pl.DataFrame):
+	#say we wanted to test a 'recode' function:
+	x_recoded = recode(sample_data)
+	#then add logic to test recoded data
+</code></pre>
+<h2 id="why-use-fixtures">Why Use Fixtures?</h2>
+<ol>
+<li>Fixtures handle setup and teardown automatically. By using <code>yield</code>, we can return something and then handle teardown afterwards. See the database example above. We can <code>yield</code> a connection that gets used in our tests, then close this connection automatically after all of the tests are run</li>
+<li>Fixtures help with dependency injection. Test functions can depend on fixtures, and we can pass these fixtures into the test functions as arguments to automatically get their return values.</li>
+<li>Separates test logic from dependencies. By injecting dependencies into the test functions, the test functions themselves can be more focused on the actual test logic and less on setting up/tearing down dependencies.</li>
+<li>Fixtures can be shared across multiple tests. This reduces code duplication and potential inconsistency, since the fixtures are defined in a single place.</li>
+</ol>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

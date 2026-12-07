@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dotfiles · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>dotfiles</h1>
+    
+    <p class="meta">
+      <time datetime="2026-09-15">September 15, 2026</time>
+      <span class="tag">#programming</span> <span class="tag">#linux</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Dotfiles are files used to customize and configure aspects of a <a class="internal-link" href="/linux/">Linux</a> machine (macOS apparently, too, but I don't use Macs). Typically, a given piece of software will have its own &quot;dotfile&quot; that defines custom configuration parameters for that piece of software. For instance, <code>neovim</code> has its own config files, <code>claude</code> has its own config files, etc.</p>
+<p>In a standard Linux setup, these will mostly live in <code>~/.config</code>, although some -- such as <code>.bashrc</code> or <code>.zshrc</code> -- live in the home directory.</p>
+<p>Often, users will customize their own dotfiles, store them in a <a class="internal-link" href="/git/">Git</a> repo, and symlink them back into the <code>.config</code> directory. This allows users to keep all of their configs in a centralized repo with version management, which makes the configurations portable. Tools like <code>stow</code> help manage symlinks and automate their generation</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

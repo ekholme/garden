@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julia Package Creation · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Julia Package Creation</h1>
+    
+    <p class="meta">
+      <time datetime="2025-07-31">July 31, 2025</time>
+      <span class="tag">#programming/julia</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="creating-a-package">Creating a Package</h2>
+<p>Creating a package in <a class="internal-link" href="/julia/">Julia</a> is pretty straightforward, thanks to <a href="https://juliaci.github.io/PkgTemplates.jl/stable/">PkgTemplates.jl</a>. It's probably easiest to create the package interactively. To do this, just open a Julia REPL, then run:</p>
+<pre><code class="language-julia">using PkgTemplates
+Template(interactive=true)(&quot;MyPkg&quot;)
+</code></pre>
+<p>And then follow the prompts to set up the package.</p>
+<h2 id="testing">Testing</h2>
+<p>To test functionality in a Julia package, create a file named <code>runtests.jl</code> within the <code>test/</code> directory. The test entrypoint <em>must</em> be named <code>runtests.jl</code>. The directory might look like this:</p>
+<pre><code>
+MyPackage/
+├── Project.toml
+├── src/
+│   └── MyPackage.jl
+└── test/
+    └── runtests.jl
+</code></pre>
+<p>Within the <code>runtests.jl</code> file, define test sets to run tests. Each test set can comprise multiple tests. The file might look like this:</p>
+<pre><code class="language-julia">using Test
+using MyPackage
+
+@testset &quot;MyPackage.jl Tests&quot; begin
+	@testset &quot;Basic Arithmetic&quot; begin
+		@test MyPackage.add_numbers(2, 3) == 5	
+		@test MyPackage.add_numbers(-1, 1) == 0	
+	end
+	
+	@testset &quot;Error Handling&quot; begin
+		@test_throws DomainError MyPackage.sqrt(-5)	
+	end
+end
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running R Scripts from the Command Line · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Running R Scripts from the Command Line</h1>
+    
+    <p class="meta">
+      <time datetime="2025-05-05">May 5, 2025</time>
+      <span class="tag">#programming/cli</span> <span class="tag">#programming/r</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Sometimes we want to be able to execute R scripts from the command line. The basic way to do this is (in Powershell) via:</p>
+<pre><code class="language-powershell">Rscript.exe my_script.R
+</code></pre>
+<p>in some cases, we might be able to omit the <code>exe</code> extension and just run:</p>
+<pre><code class="language-bash">Rscript my_script.R
+</code></pre>
+<h2 id="parameterized-scripts">Parameterized Scripts</h2>
+<p>A more flexible approach involves passing values from the command line script to the R script. To process command line input in <a class="internal-link" href="/r/">R</a>, we want the <code>commandArgs()</code> function:</p>
+<pre><code class="language-R">args &lt;- commandArgs(trailingOnly = TRUE)
+
+for (i in seq_len(length(args))) {
+	print(args[i])
+}
+</code></pre>
+<p>The above will take all of the command line args and print them out. The <code>trailingOnly</code> argument tells R to only process the arguments after the name of the executable (<code>Rscript.exe</code>) and the file name (<code>my_script.R</code>). So if we ran the code:</p>
+<pre><code class="language-powershell">Rscript.exe my_script.R &quot;hello&quot;
+</code></pre>
+<p>it would only print <code>&quot;hello&quot;</code></p>
+<p>To facilitate this from the shell side, we want to define our inputs as variables, then pass these to the <code>Rscript</code> command. Here's how this looks in Powershell:</p>
+<pre><code class="language-powershell">$var1 = 2024
+$var2 = &quot;hello&quot;
+
+Rscript.exe my_script.R $var1 $var2
+</code></pre>
+<p>One thing to note is that <code>$var1</code> in this example will be coerced to a string. If we want to treat it as a numeric variable, we'd need to coerce it to numeric in R.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

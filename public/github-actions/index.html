@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Github Actions · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Github Actions</h1>
+    
+    <p class="meta">
+      <time datetime="2026-06-10">June 10, 2026</time>
+      <span class="tag">#programming/devops</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://github.com/features/actions">Github Actions</a> (GA) is a continuous integration/continuous deployment (CI/CD) tool that automates software development and deployment for repositories hosted on Github.</p>
+<p>GA allows you to write workflows (via YAML files) that are executed whenever an event/trigger occurs. This can be a manual invocation, but is typically something like &quot;whenever I push to <code>master</code>&quot; or &quot;whenever a pull request is opened&quot; or &quot;Friday mornings at 9 a.m.&quot;</p>
+<p>The workflows specify what needs to happen. This includes how to set up the virtual machine that will run the actions (e.g. what OS to use, what system libraries to install, etc.) as well as what actions ought to be performed. Often, actions include things like running tests and, if the tests pass, deploying the resulting software (or something similar).</p>
+<p>One nice feature of GA is that it integrates seamlessly with repositories already hosted in Github, meaning we don't need to configure another CI/CD service. We can simply configure workflows inside a <code>.github/workflows</code> folder.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

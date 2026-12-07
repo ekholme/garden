@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lazyvim · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Lazyvim</h1>
+    
+    <p class="meta">
+      <time datetime="2025-12-15">December 15, 2025</time>
+      <span class="tag">#vim</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://www.lazyvim.org/">Lazyvim</a> is a Neovim setup that provides a lot of default functionality to help make Neovim into more of a fully-fledged IDE.</p>
+<h2 id="keybindings">Keybindings</h2>
+<p>This is a non-exhaustive set of keybindings.</p>
+<p><em>Note that the default keybinding for <code>&lt;leader&gt;</code> is Space</em></p>
+<h3 id="navigating-files">Navigating Files</h3>
+<p>To jump between open files (<em>buffers</em>) and the file explorer, we can use either:</p>
+<ul>
+<li><code>Ctrl+w+h</code> to move left to the file explorer, or</li>
+<li><code>&lt;leader&gt;e</code>, which will toggle and jump to the file explorer</li>
+</ul>
+<p>We can also use <code>Space-Space</code> to open the Telescope file picker, where we can use fuzzyfind to look for a file by name.</p>
+<p>To shift between open files, we can use <code>Shift-h</code> or <code>Shift-l</code>. Or we can use <code>Space-Space</code> to</p>
+<h3 id="line-diagnostics">Line Diagnostics</h3>
+<p>To view warnings (or errors) associated with a given line, we can use <code>&lt;leader&gt;cd</code>, which will open the message in a floating window. If we press <code>&lt;leader&gt;cd</code> again, it will move the cursor to that floating window so we can scroll or copy the message.</p>
+<p>We can also move between diagnostics (errors or warnings) by using <code>]d</code> to jump to the next diagnostic or <code>[d</code> to jump to the previous diagnostic. We can use <code>]w</code> or <code>[w</code> if we only want to jump between errors</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

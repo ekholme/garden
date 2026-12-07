@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loop Agents (AI) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Loop Agents (AI)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-17">November 17, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>One problem with the <a class="internal-link" href="/sequential-agents-ai/">sequential agent</a> and <a class="internal-link" href="/parallel-agents-ai/">parallel agent</a> approaches is that all of the components are &quot;one-shot&quot; -- they run once and finish. There's no way to go back and refine the output of each step if it's not good enough.</p>
+<p>A <code>LoopAgent</code> solves this problem by running a set of agents repeatedly until either</p>
+<ol>
+<li>A specific condition is met, or</li>
+<li>A max number of iterations is reached</li>
+</ol>
+<p>Imagine we want to write a story. We might create a writer agent to draft the story, and a critic agent to evaluate whether the story is good enough. If not, it sends the story to a refiner agent to revise.</p>
+<pre><code class="language-python"># This agent runs ONCE at the beginning to create the first draft.
+initial_writer_agent = Agent(
+    name=&quot;InitialWriterAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;Based on the user's prompt, write the first draft of a short story (around 100-150 words).
+    Output only the story text, with no introduction or explanation.&quot;&quot;&quot;,
+    output_key=&quot;current_story&quot;, # Stores the first draft in the state.
+)
+
+# This agent's only job is to provide feedback or the approval signal. It has no tools.
+critic_agent = Agent(
+    name=&quot;CriticAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;You are a constructive story critic. Review the story provided below.
+    Story: {current_story}
+    
+    Evaluate the story's plot, characters, and pacing.
+    - If the story is well-written and complete, you MUST respond with the exact phrase: &quot;APPROVED&quot;
+    - Otherwise, provide 2-3 specific, actionable suggestions for improvement.&quot;&quot;&quot;,
+    output_key=&quot;critique&quot;, # Stores the feedback in the state.
+)
+</code></pre>
+<p>We then need a way to tell the agent to stop, which we can do with a regular python function:</p>
+<pre><code class="language-python"># This is the function that the RefinerAgent will call to exit the loop.
+def exit_loop():
+    &quot;&quot;&quot;Call this function ONLY when the critique is 'APPROVED', indicating the story is finished and no more changes are needed.&quot;&quot;&quot;
+    return {&quot;status&quot;: &quot;approved&quot;, &quot;message&quot;: &quot;Story approved. Exiting refinement loop.&quot;}
+</code></pre>
+<p>And we define a Refiner Agent to revise the draft(s) OR call the <code>exit_loop()</code> function:</p>
+<pre><code class="language-python"># This agent refines the story based on critique OR calls the exit_loop function.
+refiner_agent = Agent(
+    name=&quot;RefinerAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;You are a story refiner. You have a story draft and critique.
+    
+    Story Draft: {current_story}
+    Critique: {critique}
+    
+    Your task is to analyze the critique.
+    - IF the critique is EXACTLY &quot;APPROVED&quot;, you MUST call the `exit_loop` function and nothing else.
+    - OTHERWISE, rewrite the story draft to fully incorporate the feedback from the critique.&quot;&quot;&quot;,
+    
+    output_key=&quot;current_story&quot;, # It overwrites the story with the new, refined version.
+    tools=[FunctionTool(exit_loop)], # The tool is now correctly initialized with the function reference.
+)
+</code></pre>
+<p>And then we can bring everything together into a <code>LoopAgent</code> (which is itself within a <code>SequentialAgent</code> since we need the initial draft first):</p>
+<pre><code class="language-python"># The LoopAgent contains the agents that will run repeatedly: Critic -&gt; Refiner.
+story_refinement_loop = LoopAgent(
+    name=&quot;StoryRefinementLoop&quot;,
+    sub_agents=[critic_agent, refiner_agent],
+    max_iterations=2, # Prevents infinite loops
+)
+
+# The root agent is a SequentialAgent that defines the overall workflow: Initial Write -&gt; Refinement Loop.
+root_agent = SequentialAgent(
+    name=&quot;StoryPipeline&quot;,
+    sub_agents=[initial_writer_agent, story_refinement_loop],
+)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/multi-agent-ai-systems/">Multi-Agent AI Systems</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

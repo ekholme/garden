@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mean Squared Error (MSE) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Mean Squared Error (MSE)</h1>
+    
+    <p class="meta">
+      <time datetime="2026-01-14">January 14, 2026</time>
+      <span class="tag">#stats/loss_function</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Mean_squared_error">Mean Squared Error (MSE)</a> is one of the most common <a class="internal-link" href="/loss-functions/">loss functions</a> for numerical problems. It represents the average (squared) error in a regression problem, where the error is the distance from the actual value $y_i$ to the predicted value $\hat{y}_i$.</p>
+<p>MSE is given by:
+$$
+MSE = \frac{1}{N}\sum_{i=1}^N(y_{i}-\hat{y}_{i})^2
+$$
+One feature of MSE is that, due to the error values being squared, larger errors are penalized more (i.e. they contribute more to the overall MSE) than are smaller errors.</p>
+<p>Note that since errors can be in the positive or negative direction (i.e. under-estimates or over-estimates), we need some way to incorporate the <em>magnitude</em> of the error into the loss function without accounting for the sign. Squaring the errors is a convenient way to do this. Another approach entails taking the absolute value.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/loss-functions/">Loss Functions</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

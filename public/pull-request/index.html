@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pull Request · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Pull Request</h1>
+    
+    <p class="meta">
+      <time datetime="2025-10-29">October 29, 2025</time>
+      <span class="tag">#programming/git</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>A <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">pull request</a> (PR) is a proposal to merge a set of changes from one <a class="internal-link" href="/git/">git</a> branch to another. They're helpful because they let contributors discuss the changes in a branch before merging them into another branch. They also show the differences (<code>diffs</code>) between the two branches so developers can easily see what will change.</p>
+<h2 id="internal-team-prs">Internal Team PRs</h2>
+<p>Generally, the process looks something like this if you have <strong>write access</strong> to a Github repository:</p>
+<h3 id="phase-1-local-development">Phase 1: Local Development</h3>
+<ol>
+<li>Clone a repository (<code>git clone REPO</code>) if you don't already have it</li>
+<li>Create a new branch (<code>git checkout -b my-feature-branch</code>)</li>
+<li>Make changes and commits (<code>git add .</code> and <code>git commit -m &quot;description of work&quot;</code>)</li>
+<li>Push your branch to the remote repository (<code>git push -u origin my-feature-branch</code>)</li>
+</ol>
+<h3 id="phase-2-creating-the-pull-request">Phase 2: Creating the Pull Request</h3>
+<ol start="5">
+<li>Go to Github to propose the merge using the Github website UI (there's typically a prompt  on the page that will say something like <strong>Compare &amp; pull request</strong> after pushing changes)</li>
+<li>Set the base (the target branch, typically <code>master</code>) and the head (<code>my-feature-branch</code>)</li>
+<li>Write a description</li>
+<li>Assign reviewers (optional)</li>
+<li>Click the <strong>Create pull request</strong> button</li>
+</ol>
+<h3 id="phase-3-review-and-merge">Phase 3: Review and Merge</h3>
+<ol start="10">
+<li>Reviewers will read code, test changes, and provide feedback.</li>
+<li>Address feedback. On your local machine, address any feedback provided by reviewers by making changes <em>in the same branch</em>. When you make changes, commit and push as normal (<code>git commit -m &quot;fix: address reviewer feedback on X&quot;</code>, <code>git push</code>). <em>Note that pushing will automatically update the PR</em></li>
+<li>Run tests. Typically, a PR can't be merged unless the tests all pass.</li>
+<li>Approve and merge</li>
+<li>Clean up. Delete the remote feature branch and your local feature branch (e.g. <code>git branch -d my-feature-branch</code>)</li>
+</ol>
+<h2 id="open-sourceexternal-contributor-prs">Open Source/External Contributor PRs</h2>
+<p>If we're making a PR to an open-source project where we don't have write access to the main project, the process is a little bit different.</p>
+<p>Here's a breakdown of the two scenarios and where the crucial distinction lies:</p>
+<hr>
+<h4 id="-two-collaboration-models">🤝 Two Collaboration Models</h4>
+<table>
+<thead>
+<tr>
+<th><strong>Feature</strong></th>
+<th><strong>Direct Clone (Internal Team Model)</strong></th>
+<th><strong>Fork &amp; Clone (Open Source/External Contributor Model)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Why You Use It</strong></td>
+<td>You already have <strong>write access</strong> to the main repository (e.g., you work on the core team).</td>
+<td>You <strong>do not have write access</strong> to the main project and need a personal copy to push to (e.g., contributing to an open-source project).</td>
+</tr>
+<tr>
+<td><strong>Phase 1: Local Push</strong></td>
+<td>You push your new branch directly to the <strong>main repository</strong> (<code>git push origin feature/my-fix</code>).</td>
+<td>You push your new branch to <strong><em>your personal fork</em></strong> (<code>git push origin feature/my-fix</code>).</td>
+</tr>
+<tr>
+<td><strong>Phase 2: Creating the PR</strong></td>
+<td>You open a PR <em>within the same repository</em>, comparing your branch (<code>feature/my-fix</code>) to <code>main</code>.</td>
+<td>You open a PR from <strong><em>your fork's branch</em></strong> to the <strong><em>original repository's <code>main</code> branch</em></strong>.</td>
+</tr>
+<tr>
+<td><strong>The Remote</strong></td>
+<td>One remote repository.</td>
+<td>Two remote repositories: <strong>Origin</strong> (your fork) and <strong>Upstream</strong> (the original project).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="the-critical-difference-phase-2">The Critical Difference (Phase 2)</h4>
+<p>When you <strong>fork and clone</strong>, you are essentially submitting a pull request <strong>across two different repositories</strong>.</p>
+<ol>
+<li>
+<p><strong>Direct Clone PR:</strong> You say, &quot;Merge <code>repo-A/branch-B</code> into <code>repo-A/main</code>.&quot;</p>
+</li>
+<li>
+<p><strong>Forked PR:</strong> You say, &quot;Merge <code>repo-B/branch-B</code> (your fork) into <code>repo-A/main</code> (the original project).&quot;1</p>
+</li>
+</ol>
+<p>The web interface (GitHub, GitLab, etc.) recognizes that your repository is a fork, and when you click the &quot;New Pull Request&quot; button, it automatically prompts you to create a request <em>back to the original, upstream repository</em>.2</p>
+<h4 id="important-extra-step-for-forking"><strong>Important Extra Step for Forking</strong></h4>
+<p>If you use the fork model, you will often need to do one extra step locally to keep your fork updated:</p>
+<ul>
+<li>
+<p><strong>Add an Upstream Remote:</strong> You need to point your local machine to the <em>original</em> repository (called <code>upstream</code>) so you can pull in the latest changes that other contributors have merged.3</p>
+<p>Bash</p>
+<pre><code>git remote add upstream [original-repository-url]
+git fetch upstream
+</code></pre>
+<p>This allows you to frequently <code>git pull upstream main</code> to keep your fork synchronized before you start coding, ensuring you're working with the latest version.</p>
+</li>
+</ul>
+<p>So, while the <strong>local development cycle</strong> of creating a branch, committing, and pushing remains identical, the <strong>push destination</strong> and the <strong>PR target</strong> are the key distinctions. You're pushing to <em>your own</em> remote copy (the fork) and then asking the maintainers of the <em>original</em> remote copy to pull your changes in.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

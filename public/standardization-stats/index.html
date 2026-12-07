@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standardization (statistics) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Standardization (statistics)</h1>
+    
+    <p class="meta">
+      <time datetime="2024-12-17">December 17, 2024</time>
+      <span class="tag">#machine_learning/feature_engineering</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Standard_score">Standardizing</a> is a statistical approach that centers the mean of a distribution at 0 and scales the standard deviation of a distribution to 1. It's synonymous with &quot;z-scoring.&quot;</p>
+<p>Mathematically, this looks like:</p>
+<p>$$
+z_{i} = \frac{(x_{i} - \mu)}{\sigma}
+$$</p>
+<p>This approach is useful for a few reasons, particularly when we standardize variables before including them in statistical models.</p>
+<p>First, it puts all of the coefficients on the same scale, and so we can (sort of) directly compare the magnitude of effects. This is useful both for coefficients in the same model(s) and for comparing effects from across different research studies. I say that we can &quot;sort of&quot; compare these effects because we still need to take into account uncertainty in our estimates (e.g. we shouldn't necessarily conclude that $\beta_{1} = .12$ has a larger effect than $\beta_2 = .10$, since there will be uncertainty in these estimates). Another caveat is that, if we're comparing across studies, the models we're comparing may include different controls/combinations of variables, which can make comparison more tricky.</p>
+<p>Second, sometimes standardized effects can be easier to interpret than unstandardized effects. This might be the case for Likert scales, for instance. But there are also obvious cases where the unstandardized variable has an intuitive meaning (dollars, age, pounds of bodyweight, etc.), and standardizing makes it less interpretable.</p>
+<p>Third, if we're using a <a class="internal-link" href="/regularized-regression/">regularized regression model</a>, ensuring the variables are all on (roughly) the same scale will also ensure that they are penalized similarly.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

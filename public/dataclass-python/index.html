@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataclass (Python) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Dataclass (Python)</h1>
+    
+    <p class="meta">
+      <time datetime="2026-11-19">November 19, 2026</time>
+      <span class="tag">#programming/python</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>In <a class="internal-link" href="/python/">Python</a>, a <code>dataclass</code> is a class decorated with <code>@dataclass</code>. It's similar to a regular old class, but it automatically generates some boilerplate special methods, including <code>__init__</code> (initialization), <code>__repr__</code> (string representation), and <code>__eq__</code> (equality testing), based on the class's type-annotated attributes.</p>
+<p>The point of a <code>dataclass</code> is to store and pass structured data. It's probably best to think of a dataclass as a special case of a more general python class. The reason it can automatically generate boilerplate special methods is because it is a narrower version of a class that makes some assumptions about its purpose.</p>
+<p>Here's an example demonstrating some of the boilerplate stuff that dataclasses abstract away:</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+# 1. Using @dataclass
+@dataclass
+class UserData:
+    username: str
+    email: str
+    is_active: bool = True
+
+
+# 2. Equivalent Regular Python Class
+class UserRegular:
+    def __init__(self, username: str, email: str, is_active: bool = True) -&gt; None:
+        self.username = username
+        self.email = email
+        self.is_active = is_active
+
+    def __repr__(self) -&gt; str:
+        return (
+            f&quot;UserRegular(username={self.username!r}, &quot;
+            f&quot;email={self.email!r}, is_active={self.is_active!r})&quot;
+        )
+
+    def __eq__(self, other: object) -&gt; bool:
+        if not isinstance(other, UserRegular):
+            return NotImplemented
+        return (
+            self.username == other.username
+            and self.email == other.email
+            and self.is_active == other.is_active
+        )
+</code></pre>
+<h2 id="example">Example</h2>
+<p>Here's a minimal example using data classes to implement a student test:</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+@dataclass(frozen=True)
+class Question:
+    &quot;&quot;&quot;Question on a test.&quot;&quot;&quot;
+
+    id: str
+    text: str
+
+@dataclass(frozen=True)
+class Answer:
+    &quot;&quot;&quot;An answer to a question inside a test&quot;&quot;&quot;
+
+    question: Question
+    correct: bool   
+
+@dataclass
+class Test:
+    &quot;&quot;&quot;A test for students&quot;&quot;&quot;
+
+    test_id: str
+    student_name: str
+    answers: list[Answer] = field(default_factory=list)
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+
+    def add_answer(self, question: Question, correct: bool) -&gt; None:
+        self.answers.append(Answer(question=question, correct=correct))
+
+    @property
+    def score(self) -&gt; int:
+        return sum(answer.correct for answer in self.answers) 
+
+def main() -&gt; None:
+    # create some questions and answers
+    q1 = Question(&quot;1&quot;, &quot;is a dog a mammal?&quot;)
+    q2 = Question(&quot;2&quot;, &quot;is a lizard a mammal?&quot;)
+
+    test = Test(test_id=&quot;test1&quot;, student_name=&quot;Jay Gatsby&quot;) 
+
+    test.add_answer(q1, True)
+    test.add_answer(q2, False)
+
+    print(test)
+    print(f&quot;Test Score: {test.score}&quot;) 
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

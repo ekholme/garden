@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context Engineering · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Context Engineering</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-12">November 12, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Context engineering is about dynamically managing the information in an LLM's context window, ensuring it has the most relevant information for the task it's performing.</p>
+<p>By default, LLMs are stateless -- the only information they have access to is the information provided in the context. So if we want to make <em>stateful</em> AI tools, we need to use context engineering.</p>
+<p>Context engineering ensures the model gets everything it needs, optimized for the current task. This can include:</p>
+<ul>
+<li>Tool definitions</li>
+<li>Few-shot examples to guide reasoning</li>
+<li>External data (pulling relevant info from memory or data stores)</li>
+<li>Information accessed via <a class="internal-link" href="/retrieval-augmented-generation/">Retrieval Augmented Generation</a></li>
+<li>Inputs from tools the model has called</li>
+<li>Conversation history</li>
+</ul>
+<h2 id="context-management">Context Management</h2>
+<p>The diagram below (taken from <a href="https://drive.google.com/file/d/1JW6Q_wwvBjMz9xzOtTldFfPiF7BrdEeQ/view">this whitepaper</a>) shows the flow of context management for agents.</p>
+<p><img src="public/img/agent_context_flowchart.png" alt="" class="broken-link"></p>
+<h2 id="context-rot">Context Rot</h2>
+<p><em>Context rot</em> refers to the phenomenon when the context window is too full, which impairs the ability of the tool to achieve the task at hand and degrades performance. One of the goals of context engineering, then, is to strike the balance between providing not enough information in the context and too much.</p>
+<p>Some straightforward (but crude) methods for preventing context rot include using only the <em>n</em> newest tokens in the conversation or using only the <em>k</em> most recent conversational turns.</p>
+<p>A more complex (but also probably better) approach is using <em>recursive summarization</em>, where the LLM summarizes the conversation to reduce the context. If we go this route, we have to do this asynchronously in the background, potentially using a smaller/less capable LLM (since summarization tends to be an easier task).</p>
+<h2 id="sessions">Sessions</h2>
+<p>A <em>session</em> is essentially a container for a conversation with an LLM. It's the immediate stuff that an LLM has access to.</p>
+<p>Sessions are specific to a given user and hold the context for a given conversation.</p>
+<p>Sessions typically keep track of two different things:</p>
+<ol>
+<li><strong>Events</strong>, which are distinct things that have happened (e.g. called Tool A, sent user response X, etc.)</li>
+<li><strong>State</strong>, which is the essentially a scratchpad it can use to store and update details during the conversation.</li>
+</ol>
+<p>See the <a class="internal-link" href="/agent-session-management-with-adk/">Agent Session Management with ADK</a> notes for a worked example managing a session with <a class="internal-link" href="/google-agent-developer-kit/">Google Agent Developer Kit</a>.</p>
+<h2 id="memory">Memory</h2>
+<p><em>Memory</em> is how you capture a process and consolidate memories across multiple sessions. Memory provides capabilities that sessions alone can't:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>What It Means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cross-Conversation Recall</strong></td>
+<td>Access information from any past conversation</td>
+<td>&quot;What preferences has this user mentioned across all chats?&quot;</td>
+</tr>
+<tr>
+<td><strong>Intelligent Extraction</strong></td>
+<td>LLM-powered consolidation extracts key facts</td>
+<td>Stores &quot;allergic to peanuts&quot; instead of 50 raw messages</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong></td>
+<td>Meaning-based retrieval, not just keyword matching</td>
+<td>Query &quot;preferred hue&quot; matches &quot;favorite color is blue&quot;</td>
+</tr>
+<tr>
+<td><strong>Persistent Storage</strong></td>
+<td>Survives application restarts</td>
+<td>Build knowledge that grows over time</td>
+</tr>
+</tbody>
+</table>
+<p>When storing data in session logs, we typically need to remove PII or other sensitive data (for compliance reasons).</p>
+<p>Just like people, we might have both <em>declarative memory</em> and <em>procedural memory</em>.</p>
+<p>Practically, memories are stored in a combination of <a class="internal-link" href="/vector-databases/">Vector Databases</a> and knowledge graphs.</p>
+<h3 id="memory-generation">Memory Generation</h3>
+<p>Memory generation is an ETL (extract, transform, load) pipeline with a few extra considerations.</p>
+<ol>
+<li><strong>Extract.</strong> Figure out what information is most meaningful (potentially for a given person) and then extract that.</li>
+<li><strong>Consolidate.</strong> Figure out if we need to create a new memory, update an old memory, forget a previous memory based on new information, etc. There's a lot that goes into this that I'm not getting into here.</li>
+<li><strong>Transform.</strong></li>
+<li><strong>Load.</strong></li>
+</ol>
+<p>Memory generation is a compute-intensive process, so it has to happen in the background as an async process.</p>
+<h3 id="memory-extraction">Memory Extraction</h3>
+<p>Finding the most semantically similar memory isn't always the best approach. Instead, when determining which memories to retrieve, we might want to blend scores across 3 factors:</p>
+<ol>
+<li>Relevance</li>
+<li>Recency</li>
+<li>Importance</li>
+</ol>
+<p>Memories can be retrieved either proactively or reactively. In the proactive approach, we fetch potentially relevant memories at the start of each conversational turn. The advantage is that memories are then always available, but one disadvantage is that it potentially increases latency if we fetch memories we don't end up needing.</p>
+<p>In the reactive approach, we might think of memory as a tool that an agent can call if it decides it's necessary. This can reduce latency, but it requires a smarter agent and potentially introduces an additional LLM call.</p>
+<h2 id="additional-links">Additional Links</h2>
+<p><a href="https://drive.google.com/file/d/1JW6Q_wwvBjMz9xzOtTldFfPiF7BrdEeQ/view">Google Whitepaper on Context Engineering</a></p>
+<h3 id="kaggle-notebooks">Kaggle Notebooks</h3>
+<ul>
+<li><a href="https://www.kaggle.com/code/ekholme/day-3a-agent-sessions/edit?fromFork=1">Agent Sessions</a></li>
+<li><a href="https://www.kaggle.com/code/ekholme/day-3b-agent-memory/edit?fromFork=1">Agent Memory</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/agent-session-management-with-adk/">Agent Session Management with ADK</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

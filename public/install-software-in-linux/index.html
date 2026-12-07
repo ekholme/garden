@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Software in Linux · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Install Software in Linux</h1>
+    
+    <p class="meta">
+      <time datetime="2025-02-25">February 25, 2025</time>
+      <span class="tag">#linux/shell</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>This is a generic guide for how to download and install something in Linux.</p>
+<h2 id="using-apt">Using apt</h2>
+<p>The easiest way to install something is to use the <code>apt</code> package manager. The general workflow here is to do the following:</p>
+<pre><code class="language-zsh">sudo apt update &amp;&amp; sudo apt upgrade
+sudo apt install package_name
+</code></pre>
+<p>The problem with this approach is that <code>apt</code> goesn’t always have the latest version of a piece of software.</p>
+<h2 id="install-manually">Install manually</h2>
+<p>To install something manually through the shell, we use a combination of <code>wget</code>, <code>tar</code> and <code>mv</code>. These do the following:</p>
+<ul>
+<li><code>wget</code> downloads files;</li>
+<li><code>tar</code> provides utilities to work with tarballs</li>
+<li><code>mv</code> moves (and also renames) files</li>
+</ul>
+<p>So imagine we want to install Go 1.24 (the current version at the time of writing). We could do the following:</p>
+<pre><code class="language-zsh">VERSION=1.24.0
+OS=linux
+ARCH=amd64
+
+cd $HOME
+wget https://storage.googleapis.com/golang/go$VERSION.$OS-$ARCH.tar.gz
+tar -xvf go$VERSION.$OS-$ARCH.tar.gz
+sudo mv go /usr/local
+</code></pre>
+<p>This does the following:</p>
+<ul>
+<li>The first few lines set variables that we’ll use later.</li>
+<li>Change our current directory (<code>cd</code>) to whatever our home directory is</li>
+<li>Downloads the tarball with Go 1.24 from the internet.</li>
+<li>extracts (<code>x</code>) in verbose mode (<code>v</code>) the specified file (<code>f go$VERSION.$OS-$ARCH.tar.gz</code>)</li>
+<li>moves (<code>mv</code>) the extracted file to the <code>/usr/local</code> directory</li>
+</ul>
+<p>We probably then want to ensure that this is in our path, which we can do by fiddling with our <code>~/.bashrc</code> or <code>~/.zshrc</code> file (or whatever file is relevant for the shell you use). We want to look for (or add) something like this:</p>
+<pre><code class="language-zsh">#some other stuff in your ~/.zshrc file
+export GOROOT=/usr/local/go 
+export PATH=$PATH:$GOROOT/bin
+</code></pre>
+<p>et voila, you now have go installed. And this logic applies to any other software, too.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

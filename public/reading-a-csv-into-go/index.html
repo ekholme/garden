@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading a csv into go · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Reading a csv into go</h1>
+    
+    <p class="meta">
+      <time datetime="2025-09-29">September 29, 2025</time>
+      <span class="tag">#programming/go</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>The general approach for reading a csv into <a class="internal-link" href="/go/">Go</a> is to:</p>
+<ol>
+<li>Open a file;</li>
+<li>Create a new <code>*csv.Reader</code> object;</li>
+<li>Read the file in</li>
+</ol>
+<p>This can basically be accomplished like this:</p>
+<pre><code class="language-go">p := &quot;my_csv.csv&quot;
+
+f, err := os.Open(p)
+
+//handle error
+
+defer f.Close()
+
+reader := csv.NewReader(f)
+
+</code></pre>
+<p>There are two approaches at this point. The first is to use the <code>ReadAll()</code> method to read everything in at once as a <code>[][]string</code>:</p>
+<pre><code class="language-go">data := reader.ReadAll()
+</code></pre>
+<p>This works pretty well if the csv <em>doesn't</em> have headers.</p>
+<p>Another approach is to loop over each row of the csv, which is better if the csv does have headers that we need to process.</p>
+<h2 id="reading-data-in-as-mapstringstring">Reading Data in as []map[string]string:</h2>
+<p>If we want to read the contents of a csv in as <code>[]map[string]string</code> (a slice of maps), where the headers are the keys in our map, we can do this as follows:</p>
+<pre><code class="language-go">p := &quot;my_csv.csv&quot;
+
+f, err := os.Open(p)
+
+//handle error
+
+defer f.Close()
+
+reader := csv.NewReader(f)
+
+//read in just the first row as headers
+headers, err := reader.Read()
+//nb that the internal cursor is now positioned at the 2nd row of the csv
+
+//handle error
+
+var data []map[string]string
+
+for {
+	row, err := reader.Read()
+	
+	if err == io.EOF {
+		break
+	}
+
+	//handle not end-of-file error
+
+	if len(row) != len(headers) {
+		fmt.Println(&quot;Skipping row with incorrect number of fields&quot;)	
+		continue
+	}
+	
+	d := make(map[string]string, len(headers))
+
+	for i := range headers {
+		d[headers[i]] = row[i]	
+	}
+	
+	data = append(data, d)
+}
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

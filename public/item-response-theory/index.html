@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Item Response Theory · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Item Response Theory</h1>
+    
+    <p class="meta">
+      <time datetime="2024-11-13">November 13, 2024</time>
+      <span class="tag">#stats/psychometrics</span> <span class="tag">#stats/irt</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="what-is-item-response-theory">What Is Item Response Theory?</h2>
+<p><a href="https://en.wikipedia.org/wiki/Item_response_theory">Item response theory (IRT)</a> is an approach for estimating a latent trait (often something like knowledge, but it can be an attitude or something similar) that incorporates item-specific information into the estimation of a true score. It's often contrasted with <a class="internal-link" href="/classical-test-theory/">Classical Test Theory</a>.</p>
+<p>IRT is predicated on the idea that the probability of someone getting a question (item) right is a function of:</p>
+<ol>
+<li>the person's ability, and</li>
+<li><a class="internal-link" href="#irt-parameters">some parameters of an item</a></li>
+</ol>
+<p>The person's ability is the latent trait we're interested in estimating.</p>
+<h3 id="item-response-theory-vs-classical-test-theory">Item Response Theory vs Classical Test Theory</h3>
+<p><em>The table below is taken from <a href="https://www.publichealth.columbia.edu/research/population-health-methods/item-response-theory">Columbia's Mailman School of Public Health</a></em></p>
+<table>
+<thead>
+<tr>
+<th>IRT</th>
+<th>CTT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The item is the unit of analysis</td>
+<td>The test is the unit of analysis</td>
+</tr>
+<tr>
+<td>Shorter measures can be more reliable than longer counterparts</td>
+<td>Longer measures are always more reliable than shorter counterparts</td>
+</tr>
+<tr>
+<td>Item responses from different measures can be compared as long as they measure the same latent trait</td>
+<td>Comparing scores from different measures can only be done when test forms are parallel</td>
+</tr>
+<tr>
+<td>Item properties don't depend on a representative sample</td>
+<td>Item properties depend on a representative sample</td>
+</tr>
+<tr>
+<td>Position on the latent trait continuum is derived by comparing the distance between items on the ability scale</td>
+<td>Position on the latent trait continuum is derived by comparing the test score with scores of the reference group</td>
+</tr>
+<tr>
+<td>Items can have different response categories</td>
+<td>All items on the measure must have the same response categories</td>
+</tr>
+</tbody>
+</table>
+<p>The biggest thing here is the treatment of the item as the unit of analysis versus the test as the unit of analysis -- basically everything else in the above table follows from this.</p>
+<h2 id="irt-parameters">IRT Parameters</h2>
+<p>IRT models are named according to how many parameters they have. The three parameters are:</p>
+<ol>
+<li>A <strong>difficulty</strong> parameter ($b_i$), which describes how difficult the item is;</li>
+<li>A <strong>discrimination</strong> parameter ($a_i$), which describes how well an item discriminates between test-takers with lower and higher abilities. Test-takers with low ability have a much lower chance of answering a question with high discrimination correctly.</li>
+<li>A <strong>guessing</strong> parameter ($c_i$), which incorporates the probability that a person guessed to get a correct response. This is usually only applicable for multiple choice or true/false questions.</li>
+</ol>
+<p>A <em>3PL</em> (3 parameter logistic) model has all three parameters, a <em>2PL</em> model has the difficulty and discrimination parameters, and a <em>1PL</em> model has only the difficulty parameter.</p>
+<p>A 2PL model might be appropriate for questions where it's unlikely that a person will guess the answer correctly (&quot;What is the square root of 121?&quot;). A 1PL model is analogous to a <a class="internal-link" href="/cfa/">confirmatory factor analysis</a> model with equal factor loadings across items. In other words, it assumes all items are equally discriminatory.</p>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a class="internal-link" href="/rasch-model/">Rasch Model</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/classical-test-theory/">Classical Test Theory</a></li>
+    <li><a href="/item-information/">Item Information</a></li>
+    <li><a href="/rasch-model/">Rasch Model</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

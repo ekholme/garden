@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python main function · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Python main function</h1>
+    
+    <p class="meta">
+      <time datetime="2025-08-05">August 5, 2025</time>
+      <span class="tag">#programming/python</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Unlike languages like <a class="internal-link" href="/go/">Go</a>, the <code>main()</code> function isn't a special, built-in part of <a class="internal-link" href="/python/">Python</a>. Instead, it's a convention that people use to execute code. It's typically paired with an <code>if __name__ == &quot;__main__&quot;:</code> block, that looks like this:</p>
+<pre><code class="language-python">if __name__ == &quot;__main__&quot;:
+	main()
+</code></pre>
+<p>Although <code>main()</code> isn't special in python, the <code>__name__</code> variable is. If we run a script <em>directly</em> (e.g. by running <code>python my_script.py</code> or <code>uv run my_script.py</code>), then the python interpreter sets the <code>__name__</code> variable for that script to <code>__main__</code>. Whereas if we import <code>my_script.py</code> from another script, the <code>__name__</code> variable will be set to its module name (e.g. <code>my_script</code> in this case).</p>
+<p>This is a useful pattern because it lets us define logic that will only be executed if a python script is run directly. For example, imagine the following script:</p>
+<pre><code class="language-python">#my_script.py
+def hello(name):
+	return f&quot;Hello, {name}&quot;
+
+def main():
+	nm = &quot;Eric&quot;
+	x = hello(nm)
+	print(x)
+
+if __name__ == &quot;__main__&quot;:
+	main()
+</code></pre>
+<p>If we ran <code>python my_script.py</code> directly, we'd get <code>&quot;Hello, Eric&quot;</code>, like we would expect. But if we had another script that imported this script, we could access the <code>hello()</code> function without executing the <code>main()</code> function:</p>
+<pre><code class="language-python">#another_script.py
+from my_script import hello
+
+print(hello(&quot;Kendall&quot;))
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

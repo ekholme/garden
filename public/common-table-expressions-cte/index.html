@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common Table Expressions · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Common Table Expressions</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-23">April 23, 2025</time>
+      <span class="tag">#programming/sql</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://www.geeksforgeeks.org/cte-in-sql/">Common Table Expressions</a> are temporary, named results (tables) that we can generate using SQL. They're useful in that they help break down potentially complex queries into smaller, modular components that can be used in other parts of a larger query.</p>
+<h2 id="syntax">Syntax</h2>
+<p>Generally, the syntax for a CTE is something like this:</p>
+<pre><code class="language-sql">WITH tbl (col1, col2) AS (
+  SELECT col1,
+  col2
+  FROM other_tbl
+  WHERE ...
+)
+
+SELECT *
+from tbl;
+</code></pre>
+<p>This isn't a very useful example, but it shows that we can create the CTE using the <code>WITH</code> clause, then defining the name of the CTE (<code>tbl</code> in this case) as well the names of the columns in this CTE.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

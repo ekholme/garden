@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logging in Python · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Logging in Python</h1>
+    
+    <p class="meta">
+      <time datetime="2026-02-19">February 19, 2026</time>
+      <span class="tag">#programming/python</span> <span class="tag">#logging</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>The <code>logging</code> module in <a class="internal-link" href="/python/">Python</a> is designed to be easy to use. It does many things implicitly, using a <code>root logger</code> that we can configure early in a script by doing something like this:</p>
+<pre><code class="language-python">import logging
+
+#ensure the log directory exists
+os.makedirs(&quot;logs&quot;, exist_ok=True),
+
+logging.basicConfig(
+	filename = &quot;logs/mylog.log&quot;,
+	level = logging.INFO, #sets the minimum lvl of message to be logged 
+	format = &quot;%(asctime)s - %(levelname)s - %(message)s&quot;,
+	filemode = &quot;w&quot; #overwrite log file on each run
+)
+</code></pre>
+<p>After we configure our <code>root logger</code>, this gets called implicitly whenever we log something in a function using functionality from the <code>logging</code> module. For example:</p>
+<pre><code class="language-python">def my_logged_func(x, y):
+	try:
+		return x + y
+	except Exception as e:
+		logging.error(f&quot;Error running my_logged_func: {e}&quot;)
+		return &quot;Error: could not run function&quot;
+</code></pre>
+<p>Even though we don't explicitly pass any sort of logger to <code>my_logged_func()</code>, since we've already configured our (global) root logger previously, any call to a logging method (e.g. <code>logging.info()</code>, <code>logging.error()</code>) will implicitly send messages to the root logger.</p>
+<p>With larger applications, we might use named loggers for different modules to give more granular control over logging behaviors for different pieces of the application, but the global root logger approach is fine for smaller apps.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision Trees · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Decision Trees</h1>
+    
+    <p class="meta">
+      <time datetime="2025-06-02">June 2, 2025</time>
+      <span class="tag">#machine_learning</span> <span class="tag">#stats/tree_based_models</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://en.wikipedia.org/wiki/Decision_tree#">Decision trees</a> are nonparametric statistical models that generate predictions by stratifying a given set of predictors $X$ into a number of simple regions, then predicting the outcome for each of these regions using either the mean (for regression problems) or the mode (for classification problems) of the response variable for all observations contained in that region.</p>
+<p>Here's an example of what a decision tree might look like for a regression problem:
+<img src="https://images.datacamp.com/image/upload/v1685620898/image11_4904c1c107.png" alt=""></p>
+<p>One of the benefits of decision trees is that they're easy to interpret. They may also more accurately represent human decision processes than something like linear regression.</p>
+<p>The biggest drawback of decision trees is that individual trees tend to make pretty poor predictions, largely because they're high-variance models. Approaches such as random forests or boosting tend to solve this issue, but at the cost of some interpretability.</p>
+<h2 id="building-a-regression-tree">Building a Regression Tree</h2>
+<p>Broadly, the steps for building a regression tree are:</p>
+<ol>
+<li>Split the predictor space, $X$, into $j$ distinct and nonoverlapping regions, $R_1, R_2, ..., R_j$</li>
+<li>For every observation in $R_j$, predict the mean of the $y$ values for all observations in $R_j$</li>
+</ol>
+<p>To divide the predictor space into regions, we want to find regions that minimize the RSS, where
+$$
+RSS = \sum_{j=1}^J\sum_{i\in R_{j}}(y_{i}-\hat{y}<em>{R</em>{j}})^2
+$$</p>
+<p>It's not computationally feasible to consider every possible partition of the feature space into $J$ boxes, so we take a top-down greedy approach where the first split is the one that minimizes the RSS at an arbitrary split point, $s$, on a single variable. In other words, the first split is the best split, and each successive split is the best split conditional on the previous splits.</p>
+<p>The first step in the algorithm considers all predictors $X_1, X_2, ..., X_p$ and all possible values of $s$, then chooses the predictor and cut point combo that has the lowest RSS. It then repeats this process by trying to split in the resulting regions. This process will continue until a stopping criterion is reached, e.g. continuing until no region contains more than 5 observations.</p>
+<p>To prevent overfitting, we typically grow a large (too large) tree, then <em>prune</em> it back. Our goal is to select the subtree that yields the lowest test error rate. The way we do this is with <em>cost complexity pruning</em>, where we have some tuning parameter, $\alpha$, that denotes the penalty weight, and we multiply this penalty by $|T|$, where this is the number of terminal nodes in the tree. This ends up being similar to the lasso model in that it causes terminal nodes to be removed.</p>
+<h2 id="building-a-classification-tree">Building a Classification Tree</h2>
+<p>When we build a classification tree, we follow largely the same process as we do for building a regression tree. The biggest difference is that we obviously can't use RSS as a loss function for determining splits. Accuracy/classification error rate ends up not working well, though, because it's not sensitive enough. Instead, we use the <a class="internal-link" href="/gini-index/">Gini Index</a>, which gives us a measure of the total variance across all $K$ classes in the $m$th region.</p>
+<p>The Gini Index is defined mathematically as:
+$$
+G = \sum_{k=1}^K\hat{p}<em>{mk}(1-\hat{p}</em>{mk})
+$$</p>
+<p>The Gini index will be small if all $\hat{p}_{mk}$ are close to 1 or 0. The Gini index is also sometimes referred to as a measure of <em>node purity</em>, since a small value indicates that the node mostly contains observations from a single class.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

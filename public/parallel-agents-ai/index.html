@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parallel Agents (AI) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Parallel Agents (AI)</h1>
+    
+    <p class="meta">
+      <time datetime="2025-11-17">November 17, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>&quot;Parallel Agents&quot; is a <a class="internal-link" href="/multi-agent-ai-systems/">multi-agent</a> paradigm in which <a class="internal-link" href="/ai-agents/">AI Agents</a> work in parallel to accomplish a given task.</p>
+<p>If we have tasks that aren't dependent on one another, we can create a <code>ParallelAgent</code>. Parallel agents run concurrently, and once they're all done, the results can be aggregated in a final step.</p>
+<p>Imagine we wanted to conduct research on multiple topics, then aggregate all of this into a summary.</p>
+<pre><code class="language-python"># Tech Researcher: Focuses on AI and ML trends.
+tech_researcher = Agent(
+    name=&quot;TechResearcher&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;Research the latest AI/ML trends. Include 3 key developments,
+the main companies involved, and the potential impact. Keep the report very concise (100 words).&quot;&quot;&quot;,
+    tools=[google_search],
+    output_key=&quot;tech_research&quot;, # The result of this agent will be stored in the session state with this key.
+)
+
+# Health Researcher: Focuses on medical breakthroughs.
+health_researcher = Agent(
+    name=&quot;HealthResearcher&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;Research recent medical breakthroughs. Include 3 significant advances,
+their practical applications, and estimated timelines. Keep the report concise (100 words).&quot;&quot;&quot;,
+    tools=[google_search],
+    output_key=&quot;health_research&quot;, # The result will be stored with this key.
+)
+
+# Finance Researcher: Focuses on fintech trends.
+finance_researcher = Agent(
+    name=&quot;FinanceResearcher&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    instruction=&quot;&quot;&quot;Research current fintech trends. Include 3 key trends,
+their market implications, and the future outlook. Keep the report concise (100 words).&quot;&quot;&quot;,
+    tools=[google_search],
+    output_key=&quot;finance_research&quot;, # The result will be stored with this key.
+)
+
+# The AggregatorAgent runs *after* the parallel step to synthesize the results.
+aggregator_agent = Agent(
+    name=&quot;AggregatorAgent&quot;,
+    model=&quot;gemini-2.5-flash-lite&quot;,
+    # It uses placeholders to inject the outputs from the parallel agents, which are now in the session state.
+    instruction=&quot;&quot;&quot;Combine these three research findings into a single executive summary:
+
+    **Technology Trends:**
+    {tech_research}
+    
+    **Health Breakthroughs:**
+    {health_research}
+    
+    **Finance Innovations:**
+    {finance_research}
+    
+    Your summary should highlight common themes, surprising connections, and the most important key takeaways from all three reports. The final summary should be around 200 words.&quot;&quot;&quot;,
+    output_key=&quot;executive_summary&quot;, # This will be the final output of the entire system.
+)
+</code></pre>
+<p>We then create a parallel agent, which is itself a sub-agent in a <a class="internal-link" href="/sequential-agents-ai/">sequential agent</a> (all of the research needs to happen first, then it can be summarized).</p>
+<pre><code class="language-python"># The ParallelAgent runs all its sub-agents simultaneously.
+parallel_research_team = ParallelAgent(
+    name=&quot;ParallelResearchTeam&quot;,
+    sub_agents=[tech_researcher, health_researcher, finance_researcher],
+)
+
+# This SequentialAgent defines the high-level workflow: run the parallel team first, then run the aggregator.
+root_agent = SequentialAgent(
+    name=&quot;ResearchSystem&quot;,
+    sub_agents=[parallel_research_team, aggregator_agent],
+)
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/loop-agents-ai/">Loop Agents (AI)</a></li>
+    <li><a href="/multi-agent-ai-systems/">Multi-Agent AI Systems</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

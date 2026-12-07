@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agents · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>AI Agents</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-02">April 2, 2025</time>
+      <span class="tag">#ai/5dgai</span> <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><em>See also Google's <a class="internal-link" href="/google-agent-developer-kit/">Agent Developer Kit (ADK)</a></em> for tools to build agents.</p>
+<h2 id="what-is-an-ai-agent">What is an AI Agent?</h2>
+<p>An AI agent is an application that attempts to best achieve a goal by using the tools it has at its disposal. This means that it might use (for example) a calculator to answer one request, whereas it might make an API call to answer another, assuming it has these tools available to it.</p>
+<p>One potential way to differentiate between agents and LLMs is that agents are active, while LLMs are more passive. Agents can actually <em>do</em> things -- book flights, get directions, retrieve inventory from a database, etc. -- whereas LLMs by themselves &quot;just&quot; respond to prompts.</p>
+<p>An agent has 3 core components:</p>
+<ul>
+<li>the model</li>
+<li>the suite of available <a class="internal-link" href="/tools-ai-agents/">tools</a></li>
+<li>an orchestration component</li>
+</ul>
+<p>The <em>model</em> refers to the LLM that will serve as the centralized decision maker. One of the key jobs of the model is to manage the context window &amp; to curate what information matters for the next decision it needs to make.</p>
+<p><em>Tools</em> are the tools that the agent has available to it to interact with the outside world. We might think of tools as aligning with common API methods (e.g. GET, POST, PATCH, DELETE). Tools allow agents to access real-time information. Tools tend to fall into 2 different buckets:</p>
+<ol>
+<li>Letting the model learn something new (by fetching real-time data, e.g. a weather forecast); or</li>
+<li>Letting the model do something (e.g. writing to a database)</li>
+</ol>
+<p>The <em>orchestration layer</em> describes a cyclical process governing how the agent takes in information, performs some internal reasoning, and uses that reasoning to inform its next action or decision. The orchestration layer can be governed by simple calculations with decision rules or by more complex machine learning or probabilistic learning techniques.</p>
+<p>An agent's work involves (potentially multiple) cycles of planning, execution, and adjustment until a satisfactory result is produced.</p>
+<p><a class="internal-link" href="/prompt-engineering/">Prompt Engineering</a> is a critical component of the agent's orchestration layer, and prompting strategies that explicitly require models to iteratively work through reasoning seem to work best for agents. These are described <a class="internal-link" href="/prompt-engineering/#general-prompting-approaches">here</a> and include strategies such as:</p>
+<ul>
+<li>ReAct</li>
+<li>Chain-of-Thought (CoT)</li>
+<li>Tree-of-thoughts (ToT)</li>
+</ul>
+<p>Building a successful, production-grade agent (or system of agents) requires more than just calling the most-advanced LLM available. It requires thoughtful engineering and decisions about how the components of the agent interact.</p>
+<h2 id="examples-of-agent-sequencing">Examples of Agent Sequencing</h2>
+<h3 id="example-1-checking-flights-for-a-single-person">Example 1: Checking Flights for a Single Person</h3>
+<p><strong>Prompt from user:</strong> I want to book a flight from Richmond to San Diego</p>
+<p><strong>Thought:</strong> I should search for flights</p>
+<p><strong>Action:</strong> Send parameterized GET request to flight tool (that the agent explicitly has access to)</p>
+<p><strong>Observation:</strong> The flight tool returns many options</p>
+<p><strong>Thought:</strong> I should present these to the user</p>
+<p><strong>Final Action:</strong> Here are some flights from Richmond to San Diego...</p>
+<h3 id="example-2-booking-flights-for-a-team">Example 2: Booking Flights for a Team</h3>
+<p><strong>Prompt from user:</strong> I want to book flights for my whole team to attend this conference in NYC.</p>
+<p><strong>Thought:</strong> I should look up the members of the team</p>
+<p><strong>Action:</strong> Send GET request (or something similar) to the datastore containing personnel information</p>
+<p><strong>Observation:</strong> The datastore returns a list of team members</p>
+<p><strong>Thought:</strong> I have a list of team members, now I should search for flights...</p>
+<p>etc, etc. This cycle of think-act-observe will be repeated until the agent determines it has accomplished its goal.</p>
+<h2 id="agent-complexity">Agent Complexity</h2>
+<p><a href="https://www.kaggle.com/whitepaper-introduction-to-agents">This whitepaper</a> categorizes agents into different ordinal levels of complexity. This provides a framework for helping users scope out their architecture and determining how complex their agent needs to be.</p>
+<p><strong>Level 0: Baseline.</strong> Just the LLM on its own.</p>
+<p><strong>Level 1: Connected Problem-Solver.</strong> Connect the LLM/reasoning engine to tools. This agent can have real-time awareness.</p>
+<p><strong>Level 2: Strategic Problem-Solver.</strong> Capable of solving complex, multi-part goals. Context engineering (agent needs to be smart about crafting the input for each step) becomes relevant.</p>
+<p><em>Example: find a coffee shop halfway between X and Y. The agent would begin by querying a Maps API and finding the midpoint. It would then send these lat/long coordinates as part of a crafted request to another API (e.g. Yelp) to find a coffee shop. Essentially we're using the output of one step to shape the input of the next step.</em></p>
+<p><strong>Level 3: Collaborative Multi-Agent System.</strong> We have a team of specialists, where agents treat other agents as tools.</p>
+<p><em>Example: We want to analyze competitor pricing. We might have a &quot;project manager&quot; agent who sends a request to a specialized &quot;market research&quot; agent. The PM might take the response from the market research agent and use that to send a request to a specialized &quot;data analytics&quot; agent, etc.</em></p>
+<p><strong>Level 4: Self-Evolving System.</strong> The system can identify gaps in its own capabilities and take steps to address these gaps.</p>
+<p><em>Example: our project manager agent might determine it needs real-time sentiment analysis data from social media. If an agent doesn't exist that can do this, the PM might call an agent-creator tool and spin up an agent that can fulfill the need in pursuit of its goal (analyze competitor pricing).</em></p>
+<h2 id="models">Models</h2>
+<p>It's important to choose the right model(s) as part of your agent. Sometimes this will be the &quot;biggest &amp; best&quot; model, but sometimes it might be a smaller or more specialized model.</p>
+<p><em>Model routing</em> is an approach where we route different tasks to different models. We might route tasks that require complex planning to more capable models, whereas we might route simpler tasks (e.g. summarize this text) to smaller models (to optimize performance and cost).</p>
+<h2 id="tools">Tools</h2>
+<p><em>See <a class="internal-link" href="/tools-ai-agents/">here</a> for detailed notes on agent tools</em></p>
+<h2 id="orchestration-layer">Orchestration Layer</h2>
+<p>The orchestration layer defines the agent's persona and the operating rules. It also helps to manage memory (short term and long term memory). <em>Short-term memory</em> is like the model's scratch pad for the current task, whereas <em>long-term memory</em> persists between sessions/tasks.</p>
+<p>Practically, long-term memory is implemented as a <a class="internal-link" href="/retrieval-augmented-generation/">RAG</a> system, where memories are stored in a vector database.</p>
+<h2 id="agent-quickstart-with-langchain">Agent Quickstart with LangChain</h2>
+<p>Below is a snippet that shows how to create an AI agent that uses the SerpAPI (Google Search) and the Google Places API as extensions. This is taken directly from page 36 of <a href="https://drive.google.com/file/d/1W8EnoPXRLTQesfjvb-b3Zj-dnBf1f--n/view">this whitepaper</a></p>
+<pre><code class="language-python">from langgraph.prebuilt import create_react_agent
+from langchain_core.tools import tool
+from langchain_community.utilities import SerpAPIWrapper
+from langchain_community.tools import GooglePlacesTool
+
+os.environ[&quot;SERPAPI_API_KEY&quot;] = &quot;XXXXX&quot;
+os.environ[&quot;GPLACES_API_KEY&quot;] = &quot;XXXXX&quot;
+
+@tool
+def search(query: str):
+	&quot;&quot;&quot;Use the SerpAPI to run a Google Search.&quot;&quot;&quot;
+	search = SerpAPIWrapper()
+	return search.run(query)
+
+@tool
+def places(query: str):
+	&quot;&quot;&quot;Use the Google Places API to run a Google Places Query.&quot;&quot;&quot;
+	places = GooglePlacesTool()
+	return places.run(query)
+
+model = ChatVertexAI(model=&quot;gemini-2.0-flash-001&quot;)
+
+tools = [search, places]
+
+query = &quot;Who did the Texas Longhorns play in football last week? What is the address of the other team's stadium?&quot;
+
+agent = create_react_agent(model, tools)
+
+input = {&quot;messages&quot;: [(&quot;human&quot;, query)]}
+
+for s in agent.stream(input, stream_mode=&quot;values&quot;):
+	message = s[&quot;messages&quot;][-1]
+	if isinstance(message, tuple):
+		print(message)
+	else:
+		message.pretty_print()
+</code></pre>
+<h2 id="building-production-agents-with-vertex-ai">Building Production Agents with Vertex AI</h2>
+<p>The above is a quickstart that shows the building blocks of an AI agent, but it's hardly a production-ready tool. Vertex AI provides a <a href="https://cloud.google.com/products/agent-builder?hl=en">fully managed environment</a> that lets users build agents with natural language inputs.</p>
+<h3 id="considerations-for-agents-in-production">Considerations for Agents in Production</h3>
+<p>We want to have safeguards in production that:</p>
+<ul>
+<li>prevent agents from consuming too many resources (API calls, $, network, etc.)</li>
+<li>prevent agents from leaking secrets/sensitive data</li>
+<li>prevent agents from performing risky actions</li>
+</ul>
+<p>We can have another AI agent  serve as a monitor that watches for these things (among others).</p>
+<h2 id="related-resources">Related Resources</h2>
+<ul>
+<li><a class="internal-link" href="/multi-agent-ai-systems/">Multi-Agent AI Systems</a></li>
+<li><a class="internal-link" href="/agent-skills/">Agent Skills</a></li>
+</ul>
+<h3 id="links">Links</h3>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=D3Kaqz7VW28&amp;list=PLqFaTIg4myu_yKJpvF8WE2JfaG5kGuvoE&amp;index=5">Link to Spring 2025 podcast</a></li>
+<li><a href="https://www.youtube.com/watch?v=zTxvGzpfF-g">Link to Fall 2025 podcast</a></li>
+<li><a href="https://drive.google.com/file/d/1W8EnoPXRLTQesfjvb-b3Zj-dnBf1f--n/view">Link to Spring 2025 whitepaper</a></li>
+<li><a href="https://www.kaggle.com/whitepaper-introduction-to-agents">Link to Fall 2025 whitepaper</a></li>
+<li><a href="https://github.com/GoogleCloudPlatform/agent-starter-pack?tab=readme-ov-file">Google Cloud AI Agent Starter Pack Repo</a></li>
+</ul>
+<h3 id="kaggle-notebooks">Kaggle Notebooks</h3>
+<ul>
+<li><a href="https://www.kaggle.com/code/ekholme/day-1a-from-prompt-to-action/edit?fromFork=1">Build your first agent using Gemini and Agent Development Kit (ADK)</a></li>
+<li><a href="https://www.kaggle.com/code/ekholme/day-1b-agent-architectures/edit?fromFork=1">Build a multi-agent system using ADK</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/agent-harness/">Agent Harness</a></li>
+    <li><a href="/agent-skills/">Agent Skills</a></li>
+    <li><a href="/custom-ai-agent-tools/">Custom AI Agent Tools</a></li>
+    <li><a href="/fine-tuning-llms/">Fine Tuning LLMs</a></li>
+    <li><a href="/google-antigravity/">Google Antigravity</a></li>
+    <li><a href="/google-gen-ai-course/">Google Gen AI Course</a></li>
+    <li><a href="/mlops/">MLOps</a></li>
+    <li><a href="/model-context-protocol-mcp/">Model Context Protocol (MCP)</a></li>
+    <li><a href="/multi-agent-ai-systems/">Multi-Agent AI Systems</a></li>
+    <li><a href="/parallel-agents-ai/">Parallel Agents (AI)</a></li>
+    <li><a href="/sequential-agents-ai/">Sequential Agents (AI)</a></li>
+    <li><a href="/tools-ai-agents/">Tools (AI Agents)</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

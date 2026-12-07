@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Skills · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Agent Skills</h1>
+    
+    <p class="meta">
+      <time datetime="2026-07-07">July 7, 2026</time>
+      <span class="tag">#ai/agents</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>An Agent Skill is a higher-level, goal-oriented capability that can be given to <a class="internal-link" href="/ai-agents/">AI Agents</a>. Agent Skills typically combine prompt engineering, logic, and potentially multiple tools to autonomously solve a complex task. Skills will typically define <em>how</em> and <em>when</em> to use various tools to solve a problem. As an analogy, tools might be a hammer, measuring tape, and a saw, whereas a skill might be &quot;Carpentry,&quot; and the carpentry skill might entail knowing how to use these tools to build a table.</p>
+<p>Well-defined skills will also include logic for what an agent should do if an action fails. They also must manage short-term memory and long-term memory.</p>
+<h2 id="example">Example</h2>
+<p>A more apt example might be the <a href="https://github.com/omacom/omarchy/tree/quattro/agents/skills">Omarchy Skill</a>. This provides agents with a skill to help users manage and customize their <a class="internal-link" href="/omarchy/">Omarchy</a> distros. If we have an agent running on our Omarchy machine, we can ask it to perform some action (e.g. &quot;Change my terminal font&quot; or &quot;Develop a new theme using the Virginia Tech color palette.&quot;). Our agent will recognize that we're asking it to do something that involving Omarchy, then it will evaluate our prompt against its list of <em>Skill Definitions</em>, which are populated using metadata from each skill (via the <code>description</code> field in each skill's <code>SKILL.md</code> file). The agent then &quot;routes&quot; the conversation to that specific skill. This skill will give the agent access to the Omarchy manual, provide instructions for how to respond to user queries (e.g. &quot;ALWAYS fetch the relevant manual page BEFORE answering...&quot;), and describe a workflow the agent should undertake when editing files.</p>
+<h2 id="creating-agent-skills">Creating Agent Skills</h2>
+<p>Anyone can create Agent Skills. There is a standardized way to create skills as described on <a href="https://agentskills.io/home">Agentskills.io</a>. Most of what needs to be included in a skill can be included in a <code>SKILL.md</code> file, although in some cases it may be worthwhile to include scripts, templates, reference materials, or other documents as well. A directory defining a skill might look like this:</p>
+<pre><code>my-skill/
+├── README.md         # Optional, but should be included
+├── SKILL.md          # Required: metadata + instructions
+├── scripts/          # Optional: executable code
+├── references/       # Optional: documentation
+├── assets/           # Optional: templates, resources
+└── ...               # Any additional files or directories
+</code></pre>
+<h3 id="skillmd">SKILL.md</h3>
+<p>The <code>SKILL.md</code> file is at the heart of defining an agent skill. This file contains YAML frontmatter followed by Markdown content. The YAML frontmatter fields can be:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Yes</td>
+<td>Max 64 characters. Lowercase letters, numbers, and hyphens only. Must not start or end with a hyphen.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Yes</td>
+<td>Max 1024 characters. Non-empty. Describes what the skill does and when to use it.</td>
+</tr>
+<tr>
+<td><code>license</code></td>
+<td>No</td>
+<td>License name or reference to a bundled license file.</td>
+</tr>
+<tr>
+<td><code>compatibility</code></td>
+<td>No</td>
+<td>Max 500 characters. Indicates environment requirements (intended product, system packages, network access, etc.).</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>No</td>
+<td>Arbitrary key-value mapping for additional metadata.</td>
+</tr>
+<tr>
+<td><code>allowed-tools</code></td>
+<td>No</td>
+<td>Space-separated string of pre-approved tools the skill may use. (Experimental)</td>
+</tr>
+</tbody>
+</table>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/ai-agents/">AI Agents</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

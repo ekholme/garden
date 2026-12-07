@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coefficient of Variation · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Coefficient of Variation</h1>
+    
+    <p class="meta">
+      <time datetime="2024-12-18">December 18, 2024</time>
+      <span class="tag">#stats</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>The <a href="https://en.wikipedia.org/wiki/Coefficient_of_variation">coefficient of variation</a> (CV) is a basically a standardized version of a standard deviation. It's calculated by dividing the standard deviation of a distribution by its mean (or the absolute value of the mean, if $\mu$ is negative):</p>
+<p>$$
+CV = \frac{\sigma}{|\mu|}
+$$</p>
+<p>The rationale behind the coefficient of variation is that it makes standard deviations comparable. Typically, measures with larger averages also tend to have larger standard deviations (i.e. the correlation between a measure's mean and its standard deviation is positive), and so if we wanted to compare the variability of two measures, a raw comparison between these standard deviations doesn't tell us much.</p>
+<p>For instance, imagine we wanted to know if men or women tend to vary more in terms of height. On average, men are taller, and so the standard deviation of the height distribution for men will be larger than the standard deviation of the height distribution for women. We <em>could</em> directly compare these standard deviations, but what we probably care more about is the variability in height <em>proportional to the average height</em>. This is what the CV allows us to do.</p>
+<h3 id="a-caveat">A Caveat</h3>
+<p>The CV only works for <em>ratio measures</em>, i.e. those that have meaningful 0 points and equal spacing between items on the measurement scale (e.g. heigh in centimeters, weight in kilograms, etc.). For interval or ordinal measures, the CV probably doesn't have a meaningful interpretation.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

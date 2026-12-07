@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Htmx · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Htmx</h1>
+    
+    <p class="meta">
+      <time datetime="2025-06-30">June 30, 2025</time>
+      <span class="tag">#web_development</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://htmx.org/">htmx</a> is a Javascript library that makes it simpler to create reactive frontends by extending basic HTML with <code>hx-</code> attributes. Rather than requiring developers to use large front-end Javascript frameworks like React, htmx allows developers to write slightly modified html code to achieve reactivity. htmx allows for elements of a webpage/DOM to be updated in response to user behavior without a full page reload.</p>
+<p>In sites built with htmx, the server will typically respond with HTML (or HTML fragments) rather than with JSON. htmx will then insert the HTML into the specified part of the page. This approach works very well with <a class="internal-link" href="/go/">Go</a>'s templating, making it possible to build websites with reactive front-ends using only Go and HTML templates.</p>
+<h2 id="example-application">Example Application</h2>
+<p>Here's a minimal example Go application that uses htmx. It allows users of a webpage to type a value into a text box, hit a submit button, and then see the value instantly show up in the page without requiring a full page reload.</p>
+<h3 id="maingo">main.go</h3>
+<p>Here's the go code for the application:</p>
+<pre><code class="language-go">package main
+
+import (
+    &quot;html/template&quot;
+    &quot;log&quot;
+    &quot;net/http&quot;
+)
+
+type app struct {
+    templates *template.Template
+    router    *http.ServeMux
+}
+
+func main() {
+    templates := template.Must(template.ParseGlob(&quot;templates/*.go.html&quot;))
+
+    app := NewApp(templates)
+
+    app.router.HandleFunc(&quot;GET /&quot;, app.handleIndex)
+    app.router.HandleFunc(&quot;POST /value&quot;, app.handleValue)
+
+    log.Println(&quot;Starting server on :8080&quot;)
+    log.Fatal(http.ListenAndServe(&quot;:8080&quot;, app.router))
+}
+
+func NewApp(templates *template.Template) *app {
+    return &amp;app{
+        templates: templates,
+        router:    http.NewServeMux(),
+    }
+}
+  
+func (a *app) handleIndex(w http.ResponseWriter, r *http.Request) {
+    a.templates.ExecuteTemplate(w, &quot;index.go.html&quot;, nil)
+} 
+
+func (a *app) handleValue(w http.ResponseWriter, r *http.Request) {
+    val := r.FormValue(&quot;val-input&quot;)
+    a.templates.ExecuteTemplate(w, &quot;value.go.html&quot;, val)
+}
+</code></pre>
+<p>This is all pretty standard -- it's just a basic web server with two endpoints: <code>GET /</code> and <code>POST /value</code>. Even though the application is only a single page that we'll view at the index, we still need the <code>POST /value</code> endpoint because that defines how the <code>&lt;p id=&quot;value&quot;&gt;&lt;/p&gt;</code> element in the index gets updated.</p>
+<h3 id="templatesindexgohtml">templates/index.go.html</h3>
+<p>This is the only page of the application that we'll actually see. The html looks like this:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Demo HTMX Page&lt;/title&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src=&quot;https://unpkg.com/htmx.org@1.9.10&quot;
+        integrity=&quot;sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC&quot;
+        crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;h1&gt;HTMX Demo Page&lt;/h1&gt;
+    &lt;h2&gt;Input a value&lt;/h2&gt;
+    &lt;form hx-post=&quot;/value&quot; hx-target=&quot;#value&quot; hx-swap=&quot;outerHTML&quot;&gt;
+        &lt;div&gt;
+            &lt;label for=&quot;val-input&quot; class=&quot;form-label&quot;&gt;
+                Enter an input value:
+            &lt;/label&gt;
+           &lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;val-input&quot; name=&quot;val-input&quot;&gt;
+            &lt;button type=&quot;submit&quot; class=&quot;btn btn-primary&quot;&gt;Submit&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/form&gt;
+    &lt;br&gt;
+    &lt;h2&gt;Value&lt;/h2&gt;
+    &lt;div&gt;
+        &lt;p id=&quot;value&quot;&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre>
+<p>The key things to notice here are the attributes of the <code>&lt;form&gt;</code>:</p>
+<pre><code class="language-html">    &lt;form hx-post=&quot;/value&quot; hx-target=&quot;#value&quot; hx-swap=&quot;outerHTML&quot;&gt;
+</code></pre>
+<p>This is telling our code, basically, when this form is submitted, send a <code>POST</code> request to the <code>/value</code> endpoint, then take whatever is returned by that endpoint and replace whatever is currently in the HTML element with <code>id=&quot;value&quot;</code> with the returned contents.</p>
+<h3 id="templatesvaluegohtml">templates/value.go.html</h3>
+<p>This file defines what is returned when we make a <code>POST</code> request to the <code>/value</code> endpoint. Since we're the HTML returned from this request and inserting it back into the index, we're only returning an HTML fragment here rather than a full page. Here are the contents of the file:</p>
+<pre><code class="language-html">&lt;p id=&quot;value&quot;&gt;{{.}}&lt;/p&gt;
+</code></pre>
+<p>That's it!</p>
+<p>Note that the <code>{{.}}</code> notation is a placeholder for the data that gets passed into the template by the handler. So if we look back at the handler that processes this request:</p>
+<pre><code class="language-go">func (a *app) handleValue(w http.ResponseWriter, r *http.Request) {
+	val := r.FormValue(&quot;val-input&quot;)
+	a.templates.ExecuteTemplate(w, &quot;value.go.html&quot;, val)
+}
+</code></pre>
+<p>We can see that we're extracting the input from the form and then passing it into the template.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

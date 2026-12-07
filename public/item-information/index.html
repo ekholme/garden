@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Item Information · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Item Information</h1>
+    
+    <p class="meta">
+      <time datetime="2026-09-16">September 16, 2026</time>
+      <span class="tag">#stats/psychometrics</span> <span class="tag">#stats/irt</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>In <a class="internal-link" href="/item-response-theory/">Item Response Theory</a>, Item Information quantifies the precision with which a given item measures a test-taker's latent ability, $\theta$.</p>
+<p>In <a class="internal-link" href="/classical-test-theory/">Classical Test Theory</a>, we assume that items are equally precise across all test-takers. In contrast, IRT measures precision as a function of ability. And item information tells you where along a continuum of ability a given item functions best (i.e. where it provides the most information).</p>
+<p>Item Information is inversely related to standard error, i.e.
+$$
+SE(\theta) = \frac{1}{\sqrt{ I(\theta) }}
+$$</p>
+<p>Item information is tied to the metric of $\theta$. This means that item information is directly comparable across items on the same scale. For instance, an item with $I(0) = 1.0$ provides four times as much precision at $\theta = 0$ as an item with $I(0) = 0.25$.</p>
+<p>Item information is also <em>additive</em>, so we can get test information by just summing all of the item information scores, i.e.:
+$$
+I_{test}(\theta) = \sum_{i=1}^NI_{i}(\theta)
+$$
+Because item information is additive, test information is directly comparable across tests. Test information is a function of both <em>item quality</em> and <em>test length.</em> A shorter test can outperform a longer test (i.e. provide more information) if its items have higher discrimination ($a$) parameters for a given $\theta$. One obvious corollary here is that this only applies to 2PL and 3PL items. Assuming items are equally-discriminating, longer tests will yield more test information.</p>
+<h2 id="item-information-function">Item Information Function</h2>
+<p>The Item Information Function is a curve that plots the item information across a range of values of $\theta$.</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uv · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>uv</h1>
+    
+    <p class="meta">
+      <time datetime="2025-07-01">July 1, 2025</time>
+      <span class="tag">#programming/python</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://docs.astral.sh/uv/">uv</a> is a python package and project manager, written in Rust. It's really fast and feels really good.</p>
+<h2 id="project-workflow">Project Workflow</h2>
+<p>To create a new project:</p>
+<ol>
+<li>Create the directory for the project, navigate there, and initialize the project with <code>uv init</code>, e.g.:</li>
+</ol>
+<pre><code class="language-bash">mkdir my-project
+cd my-project
+uv init
+</code></pre>
+<ol start="2">
+<li><code>uv</code> will automatically create a <code>venv</code> and a <code>uv.lock</code> file when we run a <code>uv</code> command now, so run something like <code>uv run main.py</code> to create the venv.</li>
+<li>Activate the virtual environment (in Windows, this is via something like <code>.venv\Scripts\Activate.ps1</code>)</li>
+</ol>
+<p>Then, install packages as appropriate, via:
+<code>uv add package-name</code>, e.g. <code>uv add polars</code></p>
+<p>We can install local packages with something like:
+<code>uv add --editable path/to/my-local-package</code></p>
+<p>The <code>--editable</code> command creates a symlink between the current project and <code>my-local-package</code> to automatically sync code without needing to reinstall.</p>
+<h2 id="versions">Versions</h2>
+<p><code>uv</code> also provides <a href="https://docs.astral.sh/uv/guides/package/#updating-your-version">tooling for versioning</a></p>
+<p>You can check the version of your project with <code>uv version</code></p>
+<p>And you can bump versions with:</p>
+<pre><code class="language-bash">uv version --bump minor
+</code></pre>
+<p>where we can use <code>major</code>, <code>minor</code>, <code>patch</code>, etc. to update the version</p>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

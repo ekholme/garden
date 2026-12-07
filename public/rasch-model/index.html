@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rasch Model · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Rasch Model</h1>
+    
+    <p class="meta">
+      <time datetime="2026-07-22">July 22, 2026</time>
+      <span class="tag">#stats/psychometrics</span> <span class="tag">#stats/irt</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>A <a href="https://en.wikipedia.org/wiki/Rasch_model">Rasch Model</a> is a psychometric model used for analyzing assessment data. Rasch models are synonymous with one parameter logistic (1PL) <a class="internal-link" href="/item-response-theory/">Item Response Theory</a> models.</p>
+<p>In the framework of a Rasch model, we assume that the probability a person will answer a test question correctly is a function of two parameters:</p>
+<ul>
+<li>The ability of the person ($\theta$)</li>
+<li>The difficulty of the question ($b$)</li>
+</ul>
+<p>This relationship is modeled via the formula:
+$$
+P(X_{\text{pi}}=1|\theta_{p}, b_{i}) = \frac{e^{\theta_{p}}-b_{i}}{1+e^{\theta_{p}-b_{i}}}
+$$</p>
+<p>where $\theta_p$ is the latent ability of person $p$ and $b_i$ is the difficulty of item $i$.</p>
+<p>On a fixed-form test (i.e. one where all students get the same test form), one of the nice properties of the Rasch model is that the number of questions answered correctly is sufficient to estimate a student's ability ($\theta$). We don't need to know <em>which</em> questions the students answered correctly. This property is <em>raw score sufficiency.</em></p>
+<p>Another nice feature of the Rasch model is that it separates person ability from item difficulty, so we can:</p>
+<ul>
+<li>compare the ability of two students who took different versions of the same test (so long as there are some overlapping anchor items)</li>
+<li>compare the difficulty of questions that were answered by different groups of students.</li>
+</ul>
+<p>These properties allow test makers to develop vertical scaled scores.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/item-response-theory/">Item Response Theory</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

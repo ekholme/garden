@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working with SQL DBs in Go · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Working with SQL DBs in Go</h1>
+    
+    <p class="meta">
+      <time datetime="2025-02-27">February 27, 2025</time>
+      <span class="tag">#programming/go</span> <span class="tag">#programming/sql</span> <span class="tag">#database/relational_db</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a class="internal-link" href="/go/">Go</a>'s <a href="https://pkg.go.dev/database/sql">database/sql</a> package -- part of the standard library -- provides a <a href="https://pkg.go.dev/database/sql#DB">DB</a> struct that allows us to interact with SQL (relational) databases.</p>
+<p>There are 3 methods available for executing queries:</p>
+<ul>
+<li><a href="https://pkg.go.dev/database/sql#DB.QueryContext">DB.QueryContext()</a> for <code>SELECT</code> queries that return multiple rows;</li>
+<li><a href="https://pkg.go.dev/database/sql/#DB.QueryRowContext">DB.QueryRowContext()</a> for <code>SELECT</code> queries that return a single row;</li>
+<li><a href="https://pkg.go.dev/database/sql/#DB.ExecContext">DB.ExecContext()</a> for queries that don't return any rows (e.g. <code>INSERT</code>)</li>
+</ul>
+<p>The idiomatic way to execute these queries is with the &quot;context-aware&quot; variants listed above, but there are also variants that don't accept a context, e.g. <code>DB.Query()</code></p>
+<h2 id="dbexeccontext">DB.ExecContext()</h2>
+<p>The function signature is:</p>
+<pre><code class="language-go">func (db *DB) ExecContext(ctx context.Context, query string, args ...any) (Result, error)
+</code></pre>
+<p>where <code>args</code> are placeholder arguments passed to the query.</p>
+<h2 id="dbquerycontext">DB.QueryContext()</h2>
+<p>The function signature is</p>
+<pre><code class="language-go">func (db *DB) QueryContext(ctx context.Context, query string, args ...any) (*Rows, error)
+</code></pre>
+<p>where <code>args</code> are placeholder arguments passed to the query.</p>
+<h2 id="dbqueryrowcontext">DB.QueryRowContext()</h2>
+<p>The function signature is</p>
+<pre><code class="language-go">func (db *DB) QueryRowContext(ctx context.Context, query string, args ...any) *Row
+</code></pre>
+<p>where <code>args</code> are placeholder arguments passed to the query.</p>
+<p>For some reason I'm not quite sure of, the <code>*Row</code> struct has an error field in it, so this method <em>can</em> return an error -- it's just in the row struct?</p>
+<h2 id="transactions">Transactions</h2>
+<p>Transactions ensure that any writes to the database are atomic -- meaning either the whole thing succeeds or the whole thing fails. This prevents a part of the write from succeeding and another part failing, which can mess up data quality. If an interaction with the database needs to write to 2 different tables, and only 1 of those writes succeeds, then we can end up with data quality issues. In this scenario, if we wrap our database interactions in a transaction, the first write would be &quot;rolled back&quot; if the second one failed.</p>
+<p>In <a class="internal-link" href="/go/">Go</a>, database transactions take a context and a pointer to transaction options, e.g.</p>
+<pre><code class="language-go">//i've only ever passed nil to the options
+tx, err := db.BeginTx(ctx, nil)
+</code></pre>
+<p>And we can &quot;use&quot; it by deferring the rollback. So a function that would write to a database using a transaction would look something like this:</p>
+<pre><code class="language-go">func writeDB(db *sql.DB, ctx context.Context, s *MyStruct) error {
+	tx, err := db.BeginTx(ctx, nil)
+	
+	if err != nil {
+		return err	
+	}
+	
+	
+	
+	defer tx.Rollback() //won't actually do anything if the entire write succeeds
+	
+	//logic to write to db goes here
+	
+	// 2. Commit the transaction if everything succeeded 
+	if err := tx.Commit(); err != nil { 
+		return err 
+	} 
+	// If tx.Commit() succeeds, the deferred tx.Rollback() will effectively 
+	// do nothing since the transaction is already closed. 
+	return nil
+}
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/go/">Go</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

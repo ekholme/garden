@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear Regression · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Linear Regression</h1>
+    
+    <p class="meta">
+      <time datetime="2026-02-10">February 10, 2026</time>
+      <span class="tag">#stats/linear_model</span> <span class="tag">#stats/glm</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Linear regression is a fundamental approach to both prediction and inference in statistical applications. It is one of the most basic models we can fit in a <a class="internal-link" href="/supervised-learning/">supervised learning</a> context, and it is the basis for more advanced <a class="internal-link" href="/generalized-linear-model/">generalized linear models</a>.</p>
+<p>Linear regression works by estimating the outcome variable as a linear combination of weighted input variables, e.g.
+$$
+y = \beta_{0} + \beta_{1}x_{1} + \beta_{2}x_{2} + \dots + \epsilon
+$$</p>
+<p>or, in matrix notation
+$$
+\mathbf{y} = \mathbf{X}\mathbf{\beta} + \epsilon
+$$
+In the case where there is one predictor variable, this amounts to modeling the relationship between $y$ and $x$ as a straight line.</p>
+<h2 id="benefits">Benefits</h2>
+<p>Although linear regression is a very simple model (relatively speaking), it still has several potential benefits and reasons why you might choose it over more complex models.</p>
+<p>First, and probably most importantly, linear models are very easy to interpret. The $\beta$ parameters we estimate in linear regression models can be interpreted as the &quot;effect&quot; of the given predictor on the outcome after controlling for the effects of all other predictors. This interpretability makes linear models particularly compelling for estimating causal effects (although causal claims obviously require much more than a statistical model).</p>
+<p>Linear regression is also useful in cases where we have a small sample size, where there's a low signal-to-noise ratio, or where we have sparse data.</p>
+<h2 id="bias-and-variance">Bias and Variance</h2>
+<p>Linear regression is a high-bias/low-variance model (see the <a class="internal-link" href="/bias-variance-tradeoff/">Bias Variance Tradeoff</a>).  This means that the amount of structural error (caused by underfitting) is relatively high (<em>high bias</em>). On the other hand, the function $\hat{f}(x)$ is will change very little when exposed to new data, making the model very stable (<em>low variance</em>).</p>
+<h2 id="estimation">Estimation</h2>
+<p>Least squares is one of the most common methods for estimating the $\beta$ parameters of a linear regression. This approach estimates the $\beta$ coefficients to minimize the residual sum of squares (RSS), e.g.:
+$$
+RSS(\beta) = \sum_{i=1}^N\left( y_{i}-\beta_{0}-\sum_{j=1}^px_{ij}\beta_{j} \right)
+$$</p>
+<p>or, in matrix notation,
+$$
+RSS(\beta) = (\mathbf{y} - \mathbf{X}\beta)^T(\mathbf{y}-\mathbf{X}\beta)
+$$</p>
+<p>Since this is a quadratic function, we can minimize it by taking the first derivative and setting it equal to 0:
+$$
+\mathbf{X}^T(\mathbf{y}-\mathbf{X}\beta) = 0
+$$</p>
+<p>which we can rewrite as:
+$$
+\hat{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}(\mathbf{X}^T\mathbf{y})
+$$</p>
+<h2 id="assumptions">Assumptions</h2>
+<p>Linear regression models assume the following:</p>
+<ol>
+<li><strong>Linearity:</strong> The relationship between $y$ and $X$ is linear in its parameters.</li>
+<li><strong>Independence:</strong> All observations are independent.</li>
+<li><strong>Homoskedasticity:</strong> Constant error variance. Another way to frame this is that errors are uncorrelated with the predictors.</li>
+<li><strong>Normality:</strong> Errors are normally distributed.</li>
+</ol>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

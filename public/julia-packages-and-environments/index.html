@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julia Packages and Environments · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Julia Packages and Environments</h1>
+    
+    <p class="meta">
+      <time datetime="2024-12-17">December 17, 2024</time>
+      <span class="tag">#programming/julia</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="installing-packages-the-typical-approach">Installing Packages: The Typical Approach</h2>
+<p>Most often, if we want to install a <a class="internal-link" href="/julia/">Julia</a> package, we install it via the REPL</p>
+<pre><code class="language-julia">] #the ] command enters the Pkg REPL
+add PackageName
+</code></pre>
+<p>This will install <code>PackageName</code> from the <a href="https://github.com/JuliaRegistries/General">Julia Package Registry</a>. If we want to install multiple packages, we just write them out with a space between them</p>
+<pre><code class="language-julia">]
+add PackageName OtherPackageName
+</code></pre>
+<h2 id="installing-unregistered-packages">Installing Unregistered Packages</h2>
+<p>If a package isn't registered, we can just add the URL of the Git repository:</p>
+<pre><code class="language-julia">pkg&gt; add https://github.com/OWNER/REPO.jl
+</code></pre>
+<h2 id="installing-a-localin-development-package">Installing a Local/In-Development Package</h2>
+<p>If you want to install a local, in-development package, use <code>dev</code> instead of <code>add</code></p>
+<pre><code class="language-julia">pkg&gt; dev MyPkg
+</code></pre>
+<p>This assumes that <code>MyPkg</code> is in the <code>~/.julia/dev</code> directory, but we can change this via the environment variable <code>JULIA_PKG_DEVDIR</code></p>
+<h2 id="creating-an-environment">Creating an Environment</h2>
+<p>By default, Julia installs packages to your global/default environment, which is denoted by the Julia version name. It's usually better practice to have a dedicated environment for each project (to help better manage dependencies).</p>
+<p>To create an environment, use the <code>activate</code> command from the Pkg REPL. First, navigate to your project directory</p>
+<pre><code class="language-bash">cd path/to/MyPkg
+</code></pre>
+<p>Then <code>activate</code> the project from the Julia Pkg REPL:</p>
+<pre><code class="language-julia">]
+activate .
+</code></pre>
+<p>You'll get a message saying that project has been activated, but you won't see any new files yet. The Pkg REPL prompt will change, though, to look like:</p>
+<pre><code class="language-julia">(MyPkg) pkg&gt;
+</code></pre>
+<p>And then when you <code>add</code> a package, Julia will create a <code>Project.toml</code> and <code>Manifest.toml</code> file in the project root.</p>
+<h2 id="installing-a-projects-dependencies">Installing a Project's Dependencies</h2>
+<p>If we use someone else's project (e.g. if we clone a repo from Github), we want to be able to ensure we have all of the dependencies as well. Julia's <code>instantiate</code> handles this for us. So once we navigate to a project we've cloned a project:</p>
+<pre><code class="language-bash">git clone https://github.com/OWNER/MyPkg.jl.git
+cd MyPkg.jl
+</code></pre>
+<p>And activated it locally:</p>
+<pre><code class="language-julia">]
+pkg&gt; activate .
+</code></pre>
+<p>We can <code>instantiate</code> it to install any dependencies:</p>
+<pre><code class="language-julia">(MyPkg) pkg&gt; instantiate
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argparse (Python) · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Argparse (Python)</h1>
+    
+    <p class="meta">
+      <time datetime="2026-11-19">November 19, 2026</time>
+      <span class="tag">#programming/python</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>In <a class="internal-link" href="/python/">Python</a>, the <code>argparse</code> module allows us to build command line interfaces and parse command line arguments in python scripts. The basic <code>argparse</code> pattern involves:</p>
+<ol>
+<li>Creating a parser (<code>ArgumentParser</code>);</li>
+<li>Defining arguments (<code>add_argument</code>); and</li>
+<li>Parsing the arguments (<code>parse_args</code>)</li>
+</ol>
+<h2 id="example">Example</h2>
+<p>Here's a very basic example:</p>
+<pre><code class="language-python">import argparse 
+
+def my_sum(x: int, y: int) -&gt; int:
+    return x + y
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description=&quot;Demo argument parser&quot;)
+
+    parser.add_argument(&quot;--x&quot;, type=int, default=1, help=&quot;first value to add&quot;)
+  
+    parser.add_argument(&quot;--y&quot;, type=int, default=2, help=&quot;second value to add&quot;)
+
+    args = parser.parse_args()
+
+    z = my_sum(args.x, args.y)
+
+    print(f&quot;Summed {args.x} and {args.y} to get: {z}&quot;) 
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>And we can then run this via the command line:</p>
+<pre><code class="language-bash">#assuming we're using uv
+uv run src/my_script.py # use default values
+
+uv run src/my_script.py --x 2 --y 3 # supply non-default values
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

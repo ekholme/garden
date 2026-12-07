@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flex Creek Running Notes · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Flex Creek Running Notes</h1>
+    
+    <p class="meta">
+      <time datetime="2025-02-14">February 14, 2025</time>
+      <span class="tag">#programming/go</span> <span class="tag">#projects/personal</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <h2 id="link-to-github-repo">Link to Github Repo</h2>
+<p><a href="https://github.com/ekholme/flexcreek">FlexCreek Github Repo</a></p>
+<h2 id="2025-08-19">2025-08-19</h2>
+<p>I made a bunch of changes to the files in <code>sqlite</code> using Gemini. I need to go back and check that 1) they work and 2) I actually understand what's happening. This should entail some code review &amp; writing, but also writing out some notes (maybe in brain) to make sure I understand the logic.</p>
+<h2 id="2025-08-07">2025-08-07</h2>
+<p>I only had a few minutes to work on this today, but I wrote a few methods for the <code>movementService</code>. Next, I need to write the <code>update</code> and <code>delete</code> methods, then I probably want to write some handlers. I've written a fair amount of code, but beyond doing some unit tests, I haven't actually spun up the application in any real way (because I don't have handlers).</p>
+<h2 id="2025-08-04">2025-08-04</h2>
+<p>I checked over the database schema and my entities, and I think they make sense. I also started to implement the <code>movementService</code> for interacting with the database. I need to continue to do this moving forward.</p>
+<h2 id="2025-07-31">2025-07-31</h2>
+<p>I took some suggestions from Gemini for re-architecting my entities/models today, and Gemini also rewrote a bunch of code, which I accepted kind of accidentally. Next time I work, I need to review all of the logic in my types, interfaces, and database tables to ensure everything is what it should be.</p>
+<h2 id="2025-07-30">2025-07-30</h2>
+<p>Fiddled a bit today. I need to update my <code>MovementInstance</code> struct to align with the DB table. I also want to rethink my <code>movement_instances</code> table (and the corresponding struct) to remove the constraint that all sets have the same number of reps. I'll need to make a <code>set</code> struct that has something like <code>weight</code> and <code>reps</code> fields.</p>
+<h2 id="2025-07-21">2025-07-21</h2>
+<p>We're back after an extended hiatus. Today I finished (hopefully) defining the database schema, then I wrote all of the methods for the <code>userService</code>. I also had Gemini write test cases for the sqlite userService.</p>
+<p>The next step is probably to write out all of the methods for the movementService.</p>
+<h2 id="2025-06-12">2025-06-12</h2>
+<p>I had a little bit of time to work today, so I defined a <code>User</code> type, which I realized I hadn't done yet. I also started to define some of the database schema, but I didn't get that far. I definitely haven't defined all of the links between the tables yet.</p>
+<h2 id="2025-06-06">2025-06-06</h2>
+<p>I've been swamped lately, so I haven't had a ton of time to work. I spent some time today defining the other core structs that I'll use in this application, namely a <code>MovementInstance</code> and a <code>Workout</code></p>
+<p>The general idea is that a workout a <code>Movement</code> is something like a squat, a <code>MovementInstance</code> is an instance of that movement (e.g. doing 5x5 squats at 225 on June 6), and a <code>Workout</code> is a collection of one or more <code>MovementInstances</code> on a given day (e.g. on June 6, I did 5x5 squats at 225 and a 30 minute run).</p>
+<p>I still need to define the service interfaces that implement methods on these types. I also still need to define the actual database structure, which will take some thought. That's probably the next step.</p>
+<h2 id="2025-05-29">2025-05-29</h2>
+<p>Only spent a little bit of time working today, but I redefined a movement struct. It's much simpler this time, because I think I want this to transition to a workout/performance tracking app rather than a workout recommender. So the signature is</p>
+<pre><code class="language-go">type Movement struct {
+    ID          int       `json:&quot;id&quot;`
+    Name        string    `json:&quot;name&quot;`
+    Description string    `json:&quot;description&quot;`
+    CreatedAt   time.Time `json:&quot;createdAt&quot;`
+    UpdatedAt   time.Time `json:&quot;updatedAt&quot;`
+}
+</code></pre>
+<p>At least that's what it is for now. And I defined a <code>MovementService</code> interface:</p>
+<pre><code class="language-go">type MovementService interface {
+    CreateMovement(ctx context.Context, m *Movement) (int, error)
+    GetMovementByID(ctx context.Context, id int) (*Movement, error)
+    GetMovementByName(ctx context.Context, name string) (*Movement, error)
+    GetAllMovements(ctx context.Context) ([]*Movement, error)
+    UpdateMovement(ctx context.Context, m *Movement) error
+    DeleteMovement(ctx context.Context, id int) error
+}
+</code></pre>
+<h2 id="2025-05-28">2025-05-28</h2>
+<p>I just had a chance to revisit the project after a ~3 month hiatus, and I'm not convinced I liked the direction. So, I'm (once again) nuking it and starting over. This probably isn't the most efficient approach, but you know, whatever.</p>
+<p>To that end, I got a basic webserver up that can serve an index. Essentially a &quot;hello, world&quot; web server.</p>
+<h2 id="2025-03-04">2025-03-04</h2>
+<p>I didn't have that long to work today, but I spent some time fixing the API endpoint naming (see below). I also consolidated some logic associated with getting all of the muscles associated with a movement into a method (see <code>movementService.GetMovementMuscles())</code>, which reduced some duplication in the code. And I wrote a couple of other methods for getting movements from the sqlite database.</p>
+<p>The next step is probably to write the <code>DeleteMovement</code> method, then start to take care of some more API endpoints. And from there I can branch out to start working on <code>Workout</code> stuff and finally get beyond just <code>Movement</code>.</p>
+<p>Although I should probably write some tests and add logging before doing that?</p>
+<h2 id="2025-02-26">2025-02-26</h2>
+<p>I spent a few minutes working today, and I wrote an API endpoint to get a movement by ID (<code>handleAPIGetMovementByID</code>). I want to write functionality to retrieve by name next, though, and I probably need to change how I'm defining paths in the API. Rather than having a request to get an API by ID go to the route <code>api/v1/movement/{id}</code>, I probably want it to go to <code>api/v1/movement/id/{id}</code>, which would allow me to route names via <code>api/v1/movement/name/{name}</code>. An alternative, though, would be to use query parameters, e.g. <code>api/v1/movement?id={id}</code> or something.</p>
+<p>I think I prefer having different routes for each request type, but I want to think on it more.</p>
+<p>Unrelated, but I think I might also want to add a <code>GetLatestWorkout</code> method?</p>
+<p>I also want to add some logging soon, I think.</p>
+<h2 id="2025-02-24">2025-02-24</h2>
+<p>Once again I took too much time off. Last week was weird with snow, but that's also an excuse.</p>
+<p>It took a bit to shake off the rust, but I basically just wrote the <code>GetMovementByID</code> functionality this afternoon (see <code>sqlite/movement.go</code>). I haven't tested it out, yet, though, so that's the next step I guess.</p>
+<h2 id="2025-02-14-update">2025-02-14 Update</h2>
+<p>I shouldn't have waited a whole week to work on this. Oops.</p>
+<p>But, I figured out a solution to the issue of the dependency between the <code>MovementService</code> and <code>MuscleService</code> -- I injected the <code>MuscleService</code> interface into the <code>MovementService</code> struct. So the definition for a <code>movementService</code> in my <code>sqlite</code> package is now:</p>
+<pre><code class="language-go">type movementService struct {
+    db  *sql.DB
+    mus flexcreek.MuscleService
+}
+
+  
+
+func NewMovementService(db *sql.DB, mus flexcreek.MuscleService) flexcreek.MovementService {
+    return &amp;movementService{
+        db:  db,
+        mus: mus,
+    }
+}
+</code></pre>
+<p>Which I think is a pretty tidy way to resolve this. It also presents me with a route forward when I start defining functionality for, like, a <code>WorkoutService</code>, because I'll need to inject <code>MovementService</code> as a dependency in there.</p>
+<p>Now that I have all of that figured out, I then went through and defined a bunch of CRUD methods for the <code>MuscleService</code>. The next step is to define all of the methods for <code>MovementService</code>. When I do this, I also need to clean up existing methods to ensure they call appropriate methods from the injected <code>MuscleService</code> rather than writing ad-hod to the database.</p>
+<p>Oh and then of course I need to write tests for both services.</p>
+<h2 id="2025-02-07-update">2025-02-07 Update</h2>
+<p>So, I did a couple of things today.</p>
+<p>First, I defined a helper function to handle creating a database used for testing (<code>sqlite/utils.go</code>).</p>
+<p>Second, I scaffolded a <code>MuscleService</code> struct and interface. My thinking is that, like <code>MovementService</code> will have methods for adding movements to the database, <code>MuscleService</code> will define these methods for adding muscles. At first this seemed like a decent idea, but I think I might be adding a bit more complexity than I need to be adding. The more I think about it, I feel like a better approach might just be to define these as functions within the <code>sqlite</code> package, especially since the <code>MovementService</code> will need to access these functions, since muscles will be read/written by the <code>MovementService</code>.</p>
+<h2 id="2025-02-03-update">2025-02-03 Update</h2>
+<p>I wrote a pretty basic test for writing a movement to the sqlite database. I need to expand on the test cases, here, moving forward.</p>
+<p>I'm also realizing I don't have a create way to test writing muscles to the database (which get written along with movements), so I probably need to define a <code>MuscleService</code> as well. Otherwise, I'll be writing piecemeal SQL in multiple places when I need to handle muscle stuff</p>
+<h2 id="2025-01-31-update">2025-01-31 Update</h2>
+<p>I finally got a handler set up for creating a movement (<code>handleApiCreateMovement</code>), and I did an ad-hoc test (aka I started the server and ran a POST request to that route), and it seemed to work.</p>
+<p>The next step is to test the sqlite functionality, which I started doing in <code>sqlite/movement_test.go</code>. I have historically ignored testing my go code, so this might be slow-ish learning.</p>
+<h2 id="2025-01-27-update">2025-01-27 Update</h2>
+<p>I didn't have very much time today to work, and I had to do some searching on how to handle writing a record given the database schema. But I think I have a reasonable approach for <code>CreateMovement</code> now. I haven't tested it yet, so writing a handler and checking the functionality will be the next step.</p>
+<p>to do:</p>
+<ul>
+<li>Use <code>modernc.org/sqlite</code> driver instead of <code>mattn/go-sqlite3</code> bc the former doesn't require gcc.</li>
+</ul>
+<h2 id="2025-01-22-update">2025-01-22 Update</h2>
+<p>I spent some time today working on a <code>MovementService</code> to write movements to the sqlite database. I'm still mostly just scaffolding, although I did <em>start</em> to write some of the functionality to create a new movement. I'll need to pick back up here next time. I think once I get the <code>CreateMovement</code> functionality done, I'll add a handler so I can check the functionality.</p>
+<p>And I should probably also write a test at that point...</p>
+<h2 id="2025-01-16-update">2025-01-16 Update</h2>
+<p>It's been too long since I've worked on this, and I didn't even have all that much time today. I spent a bit of time remembering where I was (which wasn't all that far in), and doing some scaffolding. I set up a few skeleton routes in <code>server/server.go</code> to get and create movements, with both API and HTML endpoints. The next step is probably to implement a service that interacts with the db so that I can actually implement the logic and have these routes do something.</p>
+<h2 id="2025-01-02-update">2025-01-02 Update</h2>
+<p>I think I want to change what FlexCreek is. After doing a bit more thinking, I believe I want it to be essentially a workout log. Basically a high-tech workout journal. I can record movements, workouts, and my performances on workouts (along with the date I completed them) along with notes describing how I felt.</p>
+<p>Some of the functionality will be the same, but a fair amount will be simplified by going this route, I think.</p>
+<p>In other news, I started work on the database schema. I started small, just creating 3 tables -- <code>movements</code>, <code>muscles</code>, and <code>movement_muscles</code>. This will allow me to start putting movements in and associating each movement with the muscles it recruits. My understanding is that this 3-table structure is best for capturing many-to-many relationships.</p>
+<p>The code is in <code>sql/migration.sql</code>, which I'll build out more once I start adding other elements (workouts, users, etc).</p>
+<h2 id="2024-12-11-update">2024-12-11 Update</h2>
+<p>Some odds and ends today, and mostly just scaffolding. I set up a pretty basic server struct, a constructor to create a new server, and then methods on the server to register routes and run the server. The application doesn't do anything different than it did before, but it's got a bit more structure to it.</p>
+<p>I also started to define a <code>Movement</code> struct, which is:</p>
+<pre><code class="language-go">type Movement struct {
+    ID      int
+    Name    string
+    Muscles []string
+}
+</code></pre>
+<p>This will probably be my simplest struct, so that's why I started here. Soon, I'll need to start thinking about the schema and table structures for my database...oof</p>
+<h2 id="2024-11-25-update">2024-11-25 Update</h2>
+<p>I've decided to completely restart my <a href="https://github.com/ekholme/flexcreek">FlexCreek</a> workout web app project. I've dabbled in this for a while, but I've never really kept momentum or gotten very far on it. But I'm hoping to have more luck this time, because I'm committing to keeping a set of running notes to document my learning while I write up the application.</p>
+<p>The basic idea is that FlexCreek is an app to keep track of workouts. Initially, it'll be a way to log different workout structures, movements, etc. For example, I might just be able to log that I did a 20 minute AMRAP of 10 kettlebell swings, 10 box jumps, and 10 thrusters (for example). I'd also assign various tags when creating the workout, and I could then search for workouts later based on the tags, movements included, length, type of workout, etc. People would also be able to &quot;favorite&quot; certain workouts, and I could view my favorites.</p>
+<p>Eventually I might also add the ability to track workout performances.</p>
+<p>Today, I just started the project. I did the following:</p>
+<ul>
+<li>Wrote the most basic &quot;hello world&quot; web server;</li>
+<li>Wrote a <code>Makefile</code> to execute basic parts of the build process (build, run, clean)</li>
+</ul>
+<p>Not very much actual coding today, but I'm excited about the process. The next step(s) are probably to define structs for my data types, then define the database schema.</p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/go/">Go</a></li>
+    <li><a href="/make/">Make and Makefiles</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

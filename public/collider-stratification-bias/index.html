@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collider-Stratification Bias · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Collider-Stratification Bias</h1>
+    
+    <p class="meta">
+      <time datetime="2026-04-14">April 14, 2026</time>
+      <span class="tag">#methodology/causal_inference</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Collider-stratification bias is a type of bias induced in <a class="internal-link" href="/causal-inference/">causal analysis</a> when you condition on a collider.</p>
+<p>The image below shows three variables: X, Y, and a collider.</p>
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Collider%28statistics%29.png" alt=""></p>
+<p>In this diagram, X and Y both <em>cause</em> the collider. The relationship between X and Y is unknown and is the estimate of interest (the extent to which X causes Y). If we fit a model that controls for the collider, our estimate of the effect of X on Y will be biased.</p>
+<p>It's helpful to think about this temporally. If X and Y both <em>cause</em> the collider, they must happen <em>before</em> the collider. Given this, the collider can't cause X or Y. But it will be correlated with both.</p>
+<p>Here's an image that shows what this might look like in a plot (where <code>q</code> is the collider variable):
+<img src="https://www.r-causal.org/chapters/04-dags_files/figure-html/fig-collider-scatter-1.png" alt=""></p>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/causal-inference/">Causal Inference</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

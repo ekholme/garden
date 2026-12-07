@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Git</h1>
+    
+    <p class="meta">
+      <time datetime="2025-04-30">April 30, 2025</time>
+      <span class="tag">#programming/git</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p><a href="https://git-scm.com/">Git</a> is a free and open-source version control system. It facilitates collaborative work on software projects.</p>
+<p>Beyond helping people collaborate on software development, git via <a href="https://github.com/">Github</a> is also now kind of a networking, professional development, and project visibility tool in that people can use public repositories as artifacts representing proficiencies.</p>
+<p>Git (and Github) also enable continuous integration/continuous development (CI/CD) workflows, which basically means that software (e.g. websites, applications) can be continuously tested, built, and deployed from git repositories through the use of tools like <a href="https://github.com/features/actions">Github Actions</a>.</p>
+<h2 id="fundamental-concepts">Fundamental Concepts</h2>
+<p><strong>Repositories</strong> are kind of the foundational unit in git. They basically refer to the whole project itself.</p>
+<p><strong>Branches</strong> are kind of like independent timelines that track changes across files. A project will have a <code>main</code> (or <code>master</code>) branch that is the central timeline/path through the project, but there will often be other branches that diverge from this main timeline at a given point. By creating a new branch, a developer can ensure that any changes they make to this new branch won't affect the <code>master</code> branch until they choose to merge the new branch back into the master branch. See the image below for a representation of this:</p>
+<p><img src="https://gitbookdown.dallasdatascience.com/img/git_branch_merge.png" alt=""></p>
+<h2 id="useful-commands">Useful Commands</h2>
+<h3 id="branches">Branches</h3>
+<p>Show current branch</p>
+<pre><code class="language-bash">git branch --show-current
+</code></pre>
+<p>Show all branches</p>
+<pre><code class="language-bash">git branch -a
+</code></pre>
+<p>Delete a branch</p>
+<pre><code class="language-bash">git branch -d branch_name
+</code></pre>
+<h2 id="tags">Tags</h2>
+<p>Git tags are a mechanism for denoting versions. We can specify a tag like so:</p>
+<pre><code class="language-bash">git tag -a v0.1.0 -m &quot;Release v0.1.0: added XX features&quot;
+</code></pre>
+<p>And we can then push these tags to Github</p>
+<pre><code class="language-bash">git push origin v0.1.0
+</code></pre>
+<h2 id="readings">Readings</h2>
+<ul>
+<li><a href="https://happygitwithr.com/">Happy Git... by Jenny Bryan</a></li>
+<li><a href="https://peerj.com/preprints/3159v2/">Excuse me, do you have a moment to talk about version control? by Jenny Bryan</a></li>
+</ul>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/ci-cd-with-google-cloud/">CI CD with Google Cloud</a></li>
+    <li><a href="/dotfiles/">dotfiles</a></li>
+    <li><a href="/pull-request/">Pull Request</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

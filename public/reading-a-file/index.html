@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading a file · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Reading a file</h1>
+    
+    <p class="meta">
+      <time datetime="2026-08-04">August 4, 2026</time>
+      <span class="tag">#programming/go</span> <span class="tag">#programming/fundamentals</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Reading a file from disk into a computer program involves the following steps:</p>
+<ol>
+<li><strong>System Call:</strong> The program asks the OS for permission to open the file;</li>
+<li><strong>Buffer Allocation:</strong> The program sets aside RAM to temporarily store the incoming chunks of data;</li>
+<li><strong>Byte Transfer:</strong> The OS transfers bytes into the RAM buffer;</li>
+<li><strong>Data Decoding:</strong> The program translates bytes into a higher-level data type (e.g. strings, JSON, custom structs, etc.)</li>
+<li><strong>Cleanup:</strong> The connection to the file is closed.</li>
+</ol>
+<h2 id="reading-a-text-file-into-go">Reading a Text File into Go</h2>
+<p>One of the simplest versions of this might be reading a text file with a single word (&quot;Hello&quot;) into a <a class="internal-link" href="/go/">Go</a> program. This could be done via the following program:</p>
+<pre><code class="language-go">package main
+
+import (
+    &quot;fmt&quot;
+    &quot;log&quot;
+    &quot;os&quot;
+)
+
+func main() {
+
+	//open the demo_txt file
+    f, err := os.Open(&quot;demo_txt.txt&quot;)
+
+    if err != nil {
+        log.Fatal(&quot;couldn't open file&quot;)
+    }
+	
+	defer f.Close()
+
+    l := 10
+
+	//allocate a slice of bytes of length l
+    buf := make([]byte, l)
+
+	//read the bytes into the buffer; return the number of bytes read and an error
+    n, err := f.Read(buf)
+
+	//create a new slice header pointing at buf
+    j := buf[:n]
+
+	//parse the slice of bytes as a string
+    k := string(j)
+  
+    fmt.Printf(&quot;Contents of buf through n bytes as string: %v\n&quot;, k)
+
+}
+</code></pre>
+<p>The above version assumes that the entire content of the file can be read into the buffer. This won't always be true, so a more robust version would be:</p>
+<pre><code class="language-go">package main
+
+import (
+	&quot;fmt&quot;
+	&quot;io&quot;
+	&quot;log&quot;
+	&quot;os&quot;
+)
+
+func main() {
+	// 1. Open the file (registers file descriptor with OS)
+	f, err := os.Open(&quot;demo_txt.txt&quot;)
+	if err != nil {
+		log.Fatal(err)
+	}
+	// Always clean up file descriptors
+	defer f.Close()
+
+	// 2. Prepare buffer
+	buf := make([]byte, 10)
+	var content []byte
+
+	// 3. Iteratively read until End Of File (EOF)
+	for {
+		n, err := f.Read(buf)
+		if n &gt; 0 {
+			// Append only the freshly read bytes to our accumulator
+			content = append(content, buf[:n]...)
+		}
+		if err == io.EOF {
+			break // System reached the end of the file safely
+		}
+		if err != nil {
+			log.Fatalf(&quot;error reading file: %v&quot;, err)
+		}
+	}
+
+	// 4. Convert accumulated bytes to useful data structure (string)
+	k := string(content)
+	fmt.Printf(&quot;File content: %s\n&quot;, k)
+}
+</code></pre>
+
+  </div>
+</article>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>

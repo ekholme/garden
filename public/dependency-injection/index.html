@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dependency Injection · Brain</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/">Brain</a>
+  </header>
+  <main>
+    
+<article>
+  <header>
+    <h1>Dependency Injection</h1>
+    
+    <p class="meta">
+      <time datetime="2026-06-17">June 17, 2026</time>
+      <span class="tag">#programming/go</span> <span class="tag">#programming/r</span> 
+    </p>
+    
+  </header>
+  <div class="content">
+    <p>Dependency injection refers to passing a piece of code all of the &quot;things&quot; it needs to perform a given task rather than asking that code to create all of those things itself.</p>
+<h2 id="advantages">Advantages</h2>
+<p>Without using dependency injection, we end up tightly coupling our components to specific implementations. This makes it difficult to refactor and test our code. By using dependency injection we get:</p>
+<ol>
+<li><strong>Loose coupling:</strong> Components/functions only care about what a dependency does, not how it does it</li>
+<li><strong>Testability:</strong> We can swap out large or complex dependencies (e.g. databases) for mocks when testing.</li>
+<li><strong>Clarity:</strong> Function/type definitions explicitly state what dependencies they need</li>
+</ol>
+<h2 id="a-go-example">A Go Example</h2>
+<p>In Go, we typically see dependency injection go hand-in-hand with <a class="internal-link" href="/go-interfaces/">interfaces</a>. We might define a function or method that accepts an interface, define a type that implements that interface, then inject the dependency via a constructor.</p>
+<pre><code class="language-go">type UserRepo interface {
+  Save(user string) error
+}
+
+type SQLiteRepo struct {
+	ConnectString string
+}
+
+func (s *SQLiteRepo) Save(user string) error {
+	//logic to save to the db
+	return nil
+}
+
+type UserService struct {
+	repo UserRepo
+}
+
+func NewUserService(r UserRepo) *UserService {
+	return &amp;UserService{repo: r}
+}
+
+func main() {
+	//create the dependency
+	db := &amp;SQLiteRepo{ConnectString: &quot;myConnectString&quot;}
+	
+	//inject the dependency into the service
+	userService := NewUserService(db)
+}
+</code></pre>
+
+  </div>
+</article>
+
+<aside class="backlinks">
+  <h2>Linked from</h2>
+  <ul>
+    <li><a href="/go-interfaces/">Go Interfaces</a></li>
+    
+  </ul>
+</aside>
+
+
+  </main>
+  <footer class="site-footer">
+    Built with <a href="https://github.com/ekholme/mulch">mulch</a>.
+  </footer>
+</body>
+</html>
