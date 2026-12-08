@@ -23,12 +23,10 @@
     
   </header>
   <div class="content">
-    <p>When building classifier decision trees, the Gini index is a metric used to determine the best way to split data at a given node. It is given by:
-$$
-G = \sum_{k=1}^K\hat{p}<em>{mk}(1-\hat{p}</em>{mk})
-$$
-where $\hat{p}_{mk}$ is the probability of observations in the $m$th region that are class $K$.</p>
-<p>The Gini index will be small if all $\hat{p}_{mk}$ are close to 1 or 0. The Gini index is also sometimes referred to as a measure of <em>node purity</em>, since a small value indicates that the node mostly contains observations from a single class.</p>
+    <p>When building classifier decision trees, the Gini index is a metric used to determine the best way to split data at a given node. It is given by:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mrow><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover></mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">p</mi><mo stretchy="true">^</mo></mover><mrow><mi>m</mi><mi>k</mi></mrow></msub><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">p</mi><mo stretchy="true">^</mo></mover><mrow><mi>m</mi><mi>k</mi></mrow></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G = \sum_{k=1}^K\hat{p}_{mk}(1-\hat{p}_{mk})</annotation></semantics></math></div>
+<p>where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">p</mi><mo stretchy="true">^</mo></mover><mrow><mi>m</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat{p}_{mk}</annotation></semantics></math> is the probability of observations in the <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math>th region that are class <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>.</p>
+<p>The Gini index will be small if all <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">p</mi><mo stretchy="true">^</mo></mover><mrow><mi>m</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat{p}_{mk}</annotation></semantics></math> are close to 1 or 0. The Gini index is also sometimes referred to as a measure of <em>node purity</em>, since a small value indicates that the node mostly contains observations from a single class.</p>
 
   </div>
 </article>

@@ -27,11 +27,9 @@
 <p>For example, suppose that a student qualifies for a reading intervention if they fail a reading SOL (earning a score lower than 400). For all intents and purposes, a student who scores a 399 has the same reading proficiency as a student who scores a 401, except the student who scored a 399 failed their SOL and the student who scored 401 passed. We can estimate the effect of this reading intervention by comparing the later outcomes of the students who just barely qualified to receive it (e.g. those who scored 395-399, give or take) against those who just barely didn't qualify (e.g. those who scored a 400-405, give or take).</p>
 <p>This same logic can be applied to lots cases where eligibility for an intervention is dependent on crossing the threshold of some quantitative measure.</p>
 <h2 id="model">Model</h2>
-<p>A simple linear RD model might be formulated like this:
-$$
-Y_{i} = \alpha + \beta D_{i} + \gamma(X_{i}-c) + \epsilon_{i}
-$$</p>
-<p>Where $D_i$ is a dummy variable indicating whether a person received the intervention and $X_i-c$ represents the distance of the score ($X$) from the cutoff ($c$). $\beta$ is the effect of the intervention.</p>
+<p>A simple linear RD model might be formulated like this:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><mi>γ</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><mo form="postfix" stretchy="false">)</mo><mo>+</mo><msub><mi>ϵ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Y_{i} = \alpha + \beta D_{i} + \gamma(X_{i}-c) + \epsilon_{i}</annotation></semantics></math></div>
+<p>Where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D_i</annotation></semantics></math> is a dummy variable indicating whether a person received the intervention and <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">X_i-c</annotation></semantics></math> represents the distance of the score (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math>) from the cutoff (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math>). <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math> is the effect of the intervention.</p>
 <h3 id="kernel-weighting">Kernel Weighting</h3>
 <p>We can weight observations closes to the cutoff using a weighting function known as a kernel. There are a few different kernel types, including:</p>
 <ul>
@@ -40,17 +38,13 @@ $$</p>
 <li><strong>Gaussian Kernels</strong></li>
 </ul>
 <p>The names of these kernels correspond to the shape and how they weight data.</p>
-<p>Kernel estimators rely on a <em>bandwidth</em> parameter, $h$. The bandwidth determines the window around the cutoff that contributes data to the model. The choice of bandwidth is an example of the <a class="internal-link" href="/bias-variance-tradeoff/">Bias Variance Tradeoff</a>, since narrow bandwidth will yield a high variance/low bias model, and vice versa.</p>
-<p>When we actually apply a kernel, $K$, the model will attempt to minimize a weighted sum of squares, similar to how <a class="internal-link" href="/regularized-regression/">Regularized Regression</a> works (n.b. that the models are different, but the idea of weights is similar).</p>
-<p>For each observation, we calculate the weight as:
-$$
-w_{i} = K(\frac{X_{i}-c}{h})
-$$
-where $K$ is the kernel function.</p>
-<p>We then minimize:
-$$
-\sum_{i=1}^n{Y_{i} - \alpha-\beta D_{i} - \gamma(X_{i}-c)}^{2} \cdot w_{i}
-$$</p>
+<p>Kernel estimators rely on a <em>bandwidth</em> parameter, <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math>. The bandwidth determines the window around the cutoff that contributes data to the model. The choice of bandwidth is an example of the <a class="internal-link" href="/bias-variance-tradeoff/">Bias Variance Tradeoff</a>, since narrow bandwidth will yield a high variance/low bias model, and vice versa.</p>
+<p>When we actually apply a kernel, <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math>, the model will attempt to minimize a weighted sum of squares, similar to how <a class="internal-link" href="/regularized-regression/">Regularized Regression</a> works (n.b. that the models are different, but the idea of weights is similar).</p>
+<p>For each observation, we calculate the weight as:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mi>K</mi><mo form="prefix" stretchy="false">(</mo><mfrac><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi></mrow><mi>h</mi></mfrac><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w_{i} = K(\frac{X_{i}-c}{h})</annotation></semantics></math></div>
+<p>where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math> is the kernel function.</p>
+<p>We then minimize:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover></mrow><msup><mrow><msub><mi>Y</mi><mi>i</mi></msub><mo>−</mo><mi>α</mi><mo>−</mo><mi>β</mi><msub><mi>D</mi><mi>i</mi></msub><mo>−</mo><mi>γ</mi><mo form="prefix" stretchy="false">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><mo form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>⋅</mo><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{i=1}^n{Y_{i} - \alpha-\beta D_{i} - \gamma(X_{i}-c)}^{2} \cdot w_{i}</annotation></semantics></math></div>
 
   </div>
 </article>

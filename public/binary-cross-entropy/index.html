@@ -23,11 +23,9 @@
     
   </header>
   <div class="content">
-    <p>Binary cross entropy (BCE; aka log-loss) is a <a class="internal-link" href="/loss-functions/">loss function</a> associated with binary classification problems. The formula for BCE is:
-$$
-\text{loss} = \frac{1}{N}\sum_{i=1}^N{y_{i} \cdot \log(\hat{y_{i}})+(1-y_{i})\cdot \log(1-\hat{y_{i}})}
-$$
-where $\hat{y_{i}}$ is the predicted probability that $y_i = 1$ and $y_i$ is either 0 or 1.</p>
+    <p>Binary cross entropy (BCE; aka log-loss) is a <a class="internal-link" href="/loss-functions/">loss function</a> associated with binary classification problems. The formula for BCE is:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>loss</mtext><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mrow><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover></mrow><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>⋅</mo><mi lspace="0.11111em">log</mi><mo form="prefix" stretchy="false">(</mo><mover accent="true"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mo stretchy="true">^</mo></mover><mo form="postfix" stretchy="false">)</mo><mo>+</mo><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>⋅</mo><mi lspace="0.11111em">log</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mo stretchy="true">^</mo></mover><mo form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{loss} = \frac{1}{N}\sum_{i=1}^N{y_{i} \cdot \log(\hat{y_{i}})+(1-y_{i})\cdot \log(1-\hat{y_{i}})}</annotation></semantics></math></div>
+<p>where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><mo stretchy="true">^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y_{i}}</annotation></semantics></math> is the predicted probability that <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i = 1</annotation></semantics></math> and <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math> is either 0 or 1.</p>
 
   </div>
 </article>

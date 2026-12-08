@@ -33,22 +33,16 @@
 </ul>
 <h2 id="logistic-regression">Logistic Regression</h2>
 <p>I'll use logistic regression in these notes to illustrate some more general ideas of classification models, such as model accuracy, sensitivity, and specificity</p>
-<p>Logistic regression is a generalization of linear regression that constraints the outcome to be  $0 \leq p(X) \leq 1$</p>
+<p>Logistic regression is a generalization of linear regression that constraints the outcome to be  <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0 \leq p(X) \leq 1</annotation></semantics></math></p>
 <p>To do this, we use the logistic (or sigmoid) link function:</p>
-<p>$$
-p(X) = \frac{e^{\beta_{0} + \beta_{1}x + \dots}}{1 +e^{\beta_{0} + \beta_{1}x + \dots} }
-$$
-With some algebra, we can simplify this to <em>odds</em>:
-$$
-\frac{p(X)}{1-p(X)} = e^{\beta_{0}+\beta_{1}x+\dots}
-$$</p>
-<p>which we can then convert to log-odds (or logit):
-$$
-\log(\frac{p(X)}{1-p(X)})=\beta_{0}+\beta_{1}x + \dots
-$$
-So, logistic regression gives us a model that is linear in its inputs.</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>…</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>…</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">p(X) = \frac{e^{\beta_{0} + \beta_{1}x + \dots}}{1 +e^{\beta_{0} + \beta_{1}x + \dots} }</annotation></semantics></math></div>
+<p>With some algebra, we can simplify this to <em>odds</em>:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo></mrow></mfrac><mo>=</mo><msup><mi>e</mi><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>…</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{p(X)}{1-p(X)} = e^{\beta_{0}+\beta_{1}x+\dots}</annotation></semantics></math></div>
+<p>which we can then convert to log-odds (or logit):</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi lspace="0.11111em">log</mi><mo form="prefix" stretchy="false">(</mo><mfrac><mrow><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mo form="postfix" stretchy="false">)</mo></mrow></mfrac><mo form="postfix" stretchy="false">)</mo><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">\log(\frac{p(X)}{1-p(X)})=\beta_{0}+\beta_{1}x + \dots</annotation></semantics></math></div>
+<p>So, logistic regression gives us a model that is linear in its inputs.</p>
 <h2 id="classifying-outcomes">Classifying Outcomes</h2>
-<p>We can use the probabilities produced by a logistic regression model (or some other classifier) to assign an observation to a class (e.g. <code>Yes</code> or <code>No</code>) based on some threshold. The most straightforward way to do this is by using the threshold $p &gt; .5$, at least for a binary classification problem. This threshold will minimize the error rate, but it doesn't take into account any other costs associated with classifying something as a <code>Yes</code> or <code>No</code>. For instance, if it is considerably costlier to classify something as a <code>Yes</code>, and we are willing to accept more false negatives, we might use a threshold of $p &gt; .75$.</p>
+<p>We can use the probabilities produced by a logistic regression model (or some other classifier) to assign an observation to a class (e.g. <code>Yes</code> or <code>No</code>) based on some threshold. The most straightforward way to do this is by using the threshold <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mo>.</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">p > .5</annotation></semantics></math>, at least for a binary classification problem. This threshold will minimize the error rate, but it doesn't take into account any other costs associated with classifying something as a <code>Yes</code> or <code>No</code>. For instance, if it is considerably costlier to classify something as a <code>Yes</code>, and we are willing to accept more false negatives, we might use a threshold of <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mo>.</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">p > .75</annotation></semantics></math>.</p>
 <h3 id="confusion-matrix">Confusion Matrix</h3>
 <p>A confusion matrix provides us with a tabular way to look at predictions vs ground truth in training data. The columns in the table represent the ground truth -- <code>Yes</code> and <code>No</code> in this case, and the rows represent the predictions.</p>
 <p>The diagonals show correct predictions, while the off-diagonals show incorrect predictions.</p>
@@ -85,14 +79,10 @@ So, logistic regression gives us a model that is linear in its inputs.</p>
 </table>
 <h3 id="sensitivity-and-specificity">Sensitivity and Specificity</h3>
 <p>The confusion matrix above can also give us some additional information about <em>sensitivity</em> and <em>specificity</em>.</p>
-<p><strong>Sensitivity</strong> refers to the percentage of truths that are correctly identified -- in this case, this would be the percentage of people who defaulted that the model correctly identifies:
-$$
-\frac{81}{333} = 0.243
-$$</p>
-<p><strong>Specificity</strong> refers to the percentage of &quot;falses&quot; or &quot;no's&quot; that are correctly identified -- in this case, this would be the percentages of people who did not default that the model correctly identifies:
-$$
-\frac{9644}{9667} = 0.997
-$$</p>
+<p><strong>Sensitivity</strong> refers to the percentage of truths that are correctly identified -- in this case, this would be the percentage of people who defaulted that the model correctly identifies:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>81</mn><mn>333</mn></mfrac><mo>=</mo><mn>0.243</mn></mrow><annotation encoding="application/x-tex">\frac{81}{333} = 0.243</annotation></semantics></math></div>
+<p><strong>Specificity</strong> refers to the percentage of &quot;falses&quot; or &quot;no's&quot; that are correctly identified -- in this case, this would be the percentages of people who did not default that the model correctly identifies:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>9644</mn><mn>9667</mn></mfrac><mo>=</mo><mn>0.997</mn></mrow><annotation encoding="application/x-tex">\frac{9644}{9667} = 0.997</annotation></semantics></math></div>
 <p>Most classification models, by default, try to maximize overall accuracy -- the percentage of observations correctly classified. In cases such as this one, where defaulting is infrequent (only ~3% of the total observations were defaults in this dataset), the best strategy for maximizing overall accuracy is to predict mostly <code>No Default</code>. Which means the model will probably have a high specificity and a low sensitivity.</p>
 <p>One way to address this is to change the threshold for which we assign an observation to <code>Yes</code> or <code>No</code>. If we want better sensitivity, we can lower the threshold. Or if we want better specificity, we can raise the threshold.</p>
 <p>Generally, there's a tradeoff between sensitivity and specificity, such that working to improve one will often worsen the other.</p>

@@ -24,16 +24,12 @@
   </header>
   <div class="content">
     <p>Reliability refers to the consistency of test scores. This consistency can refer to consistency over time (e.g. across multiple test administrations), consistency across multiple test forms, inter-rater reliability (consistency across raters), or internal consistency (the extent to which the items on the test are all related to one another).</p>
-<p>Reliability as a concept is central to <a class="internal-link" href="/classical-test-theory/">Classical Test Theory</a> (CTT). Recall that in CTT, a person's observed score ($X$) is comprised of their true score ($T$) and error ($E$):
-$$
-X = T + E
-$$</p>
-<p>In this framework, reliability measures the proportion of observed score variance that is attributable to true-score variance:
-$$
-r_{\text{xx}} = \frac{\sigma_{T}^2}{\sigma_{X}^2}
-$$</p>
+<p>Reliability as a concept is central to <a class="internal-link" href="/classical-test-theory/">Classical Test Theory</a> (CTT). Recall that in CTT, a person's observed score (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math>) is comprised of their true score (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math>) and error (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math>):</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>T</mi><mo>+</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">X = T + E</annotation></semantics></math></div>
+<p>In this framework, reliability measures the proportion of observed score variance that is attributable to true-score variance:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mtext>xx</mtext></msub><mo>=</mo><mfrac><mrow><msubsup><mi>σ</mi><mi>T</mi><mn>2</mn></msubsup></mrow><mrow><msubsup><mi>σ</mi><mi>X</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">r_{\text{xx}} = \frac{\sigma_{T}^2}{\sigma_{X}^2}</annotation></semantics></math></div>
 <h2 id="internal-consistency">Internal Consistency</h2>
-<p>When we talk about reliability in terms of internal consistency, we often use metrics such as <a class="internal-link" href="/cronbachs-alpha/">Cronbach's Alpha</a>, <span class="broken-link">McDonald's Omega</span>, or Kuder-Richardson 20 (KR-20). These metrics range from $-\infty$ to 1 (although in practice they're usually between 0 and 1) and provide an indication of the extent to which items on the test are inter-related.</p>
+<p>When we talk about reliability in terms of internal consistency, we often use metrics such as <a class="internal-link" href="/cronbachs-alpha/">Cronbach's Alpha</a>, <span class="broken-link">McDonald's Omega</span>, or Kuder-Richardson 20 (KR-20). These metrics range from <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math> to 1 (although in practice they're usually between 0 and 1) and provide an indication of the extent to which items on the test are inter-related.</p>
 <p>The table below describes each of these metrics, when they might be appropriate, and some additional notes:</p>
 <table>
 <thead>
@@ -45,12 +41,12 @@ $$</p>
 </thead>
 <tbody>
 <tr>
-<td>Cronbach's $\alpha$</td>
+<td>Cronbach's <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></td>
 <td>Items are continuous or polytomous and are tau equivalent</td>
 <td>Assumes items have equal factor loadings &amp; will underestimate reliability if this assumption is violated. Sensitive to test/scale length.</td>
 </tr>
 <tr>
-<td>McDonald's $\omega$</td>
+<td>McDonald's <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></td>
 <td>Items are continuous or polytomous.</td>
 <td>Preferred over Cronbach's alpha because it doesn't assume equal factor loadings. Does require SEM software to estimate, though.</td>
 </tr>

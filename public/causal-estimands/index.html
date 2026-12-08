@@ -27,39 +27,29 @@
 <p>Some of the more common causal estimands are:</p>
 <h2 id="average-treatment-effect-ate">Average Treatment Effect (ATE)</h2>
 <p><strong>Definition:</strong>  the expected causal effect if <em>everyone</em> in the population were treated (when compared to if <em>nobody</em> is treated).</p>
-<p><strong>Formula:</strong>
-$$
-ATE = E[Y(1) - Y(0)]
-$$</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>T</mi><mi>E</mi><mo>=</mo><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">ATE = E[Y(1) - Y(0)]</annotation></semantics></math></div>
 <p><strong>Application:</strong> Universal policy decisions (e.g. what would happen if we rolled out this intervention to everyone?)</p>
 <h2 id="average-treatment-effect-among-the-treated-att">Average Treatment Effect among the Treated (ATT)</h2>
 <p><strong>Definition:</strong> the average effect among people who <em>actually received</em> the treatment.</p>
-<p><strong>Formula:</strong>
-$$
-ATT = E[Y(1) - Y(0) | A = 1]
-$$</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>T</mi><mi>T</mi><mo>=</mo><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mi>|</mi><mi>A</mi><mo>=</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">ATT = E[Y(1) - Y(0) | A = 1]</annotation></semantics></math></div>
 <p><strong>Application:</strong> Evaluating voluntary programs or existing interventions (e.g. how much did this intervention benefit the people who chose to sign up?)</p>
 <h2 id="average-treatment-effect-among-the-untreated-atu">Average Treatment Effect among the Untreated (ATU)</h2>
 <p><strong>Definition:</strong> The average effect among the people who <em>did not</em> receive the treatment.</p>
-<p><strong>Formula:</strong>
-$$
-ATU = E[Y(1) - Y(0) | A = 0]
-$$
-<strong>Application:</strong> Assessing expansion potential (e.g. what gains would non-participating eligible people see if we expanded access?)</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>T</mi><mi>U</mi><mo>=</mo><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mi>|</mi><mi>A</mi><mo>=</mo><mn>0</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">ATU = E[Y(1) - Y(0) | A = 0]</annotation></semantics></math></div>
+<p><strong>Application:</strong> Assessing expansion potential (e.g. what gains would non-participating eligible people see if we expanded access?)</p>
 <h2 id="conditional-average-treatment-effect-cate">Conditional Average Treatment Effect (CATE)</h2>
 <p><strong>Definition:</strong> The average effect among people with a particular combination of covariates (i.e. the average effect within a given subgroup)</p>
-<p><strong>Formula:</strong>
-$$
-CATE(x) = E[Y(1) - Y(0) | X = x]
-$$</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>A</mi><mi>T</mi><mi>E</mi><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mi>|</mi><mi>X</mi><mo>=</mo><mi>x</mi><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">CATE(x) = E[Y(1) - Y(0) | X = x]</annotation></semantics></math></div>
 <p><strong>Application:</strong> Heterogenous treatment effects or targeted interventions (e.g. what's the effect on students with low prior achievement?)</p>
 <h2 id="intent-to-treat-effect-itt">Intent to Treat Effect (ITT)</h2>
 <p><strong>Definition:</strong> The effect of being <em>assigned</em> to the treatment, regardless of actual compliance.</p>
-<p><strong>Formula:</strong>
-$$
-ITT = E[Y(Z=1) - Y(Z=0)]
-$$
-where $Z$ is the treatment assignment</p>
+<p><strong>Formula:</strong></p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>T</mi><mi>T</mi><mo>=</mo><mi>E</mi><mo form="prefix" stretchy="false">[</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mi>Z</mi><mo>=</mo><mn>1</mn><mo form="postfix" stretchy="false">)</mo><mo>−</mo><mi>Y</mi><mo form="prefix" stretchy="false">(</mo><mi>Z</mi><mo>=</mo><mn>0</mn><mo form="postfix" stretchy="false">)</mo><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">ITT = E[Y(Z=1) - Y(Z=0)]</annotation></semantics></math></div>
+<p>where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math> is the treatment assignment</p>
 <p><strong>Application:</strong> Real-world trials or policy rollouts where perfect compliance is essentially impossible.</p>
 <h2 id="hypothetical-scenario">Hypothetical Scenario</h2>
 <p>Imagine we have a school with 1,000 students that is piloting an AI-assisted reading intervention and wants to estimate the effect of this intervention on student reading comprehension scores. Students are given the opportunity to voluntarily sign up for the intervention. Here's how these different estimands address different questions that the school might have.</p>
@@ -77,7 +67,7 @@ where $Z$ is the treatment assignment</p>
 <p>If we have a limited budget, we might want to ask for whom the program works best so we can target those students.</p>
 <h3 id="itt">ITT</h3>
 <p><em>What is the impact of <strong>offering</strong> this program to students, accounting for the fact that some students will skip it.</em></p>
-<p>If we have a situation where we offer the program to 200 students ($Z$ = 1) but only 120 use it ($A$ = 1), we might be more interested in the ITT than in the ATT, since this is probably a more realistic estimate of the effect we might expect to see (assuming some noncompliance).</p>
+<p>If we have a situation where we offer the program to 200 students (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math> = 1) but only 120 use it (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> = 1), we might be more interested in the ITT than in the ATT, since this is probably a more realistic estimate of the effect we might expect to see (assuming some noncompliance).</p>
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a class="internal-link" href="/causal-inference/">Causal Inference</a></li>

@@ -24,42 +24,30 @@
   </header>
   <div class="content">
     <p>Linear regression is a fundamental approach to both prediction and inference in statistical applications. It is one of the most basic models we can fit in a <a class="internal-link" href="/supervised-learning/">supervised learning</a> context, and it is the basis for more advanced <a class="internal-link" href="/generalized-linear-model/">generalized linear models</a>.</p>
-<p>Linear regression works by estimating the outcome variable as a linear combination of weighted input variables, e.g.
-$$
-y = \beta_{0} + \beta_{1}x_{1} + \beta_{2}x_{2} + \dots + \epsilon
-$$</p>
-<p>or, in matrix notation
-$$
-\mathbf{y} = \mathbf{X}\mathbf{\beta} + \epsilon
-$$
-In the case where there is one predictor variable, this amounts to modeling the relationship between $y$ and $x$ as a straight line.</p>
+<p>Linear regression works by estimating the outcome variable as a linear combination of weighted input variables, e.g.</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>β</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>…</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">y = \beta_{0} + \beta_{1}x_{1} + \beta_{2}x_{2} + \dots + \epsilon</annotation></semantics></math></div>
+<p>or, in matrix notation</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐲</mi><mo>=</mo><mi>𝐗</mi><mi>𝛃</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\mathbf{y} = \mathbf{X}\mathbf{\beta} + \epsilon</annotation></semantics></math></div>
+<p>In the case where there is one predictor variable, this amounts to modeling the relationship between <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math> as a straight line.</p>
 <h2 id="benefits">Benefits</h2>
 <p>Although linear regression is a very simple model (relatively speaking), it still has several potential benefits and reasons why you might choose it over more complex models.</p>
-<p>First, and probably most importantly, linear models are very easy to interpret. The $\beta$ parameters we estimate in linear regression models can be interpreted as the &quot;effect&quot; of the given predictor on the outcome after controlling for the effects of all other predictors. This interpretability makes linear models particularly compelling for estimating causal effects (although causal claims obviously require much more than a statistical model).</p>
+<p>First, and probably most importantly, linear models are very easy to interpret. The <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math> parameters we estimate in linear regression models can be interpreted as the &quot;effect&quot; of the given predictor on the outcome after controlling for the effects of all other predictors. This interpretability makes linear models particularly compelling for estimating causal effects (although causal claims obviously require much more than a statistical model).</p>
 <p>Linear regression is also useful in cases where we have a small sample size, where there's a low signal-to-noise ratio, or where we have sparse data.</p>
 <h2 id="bias-and-variance">Bias and Variance</h2>
-<p>Linear regression is a high-bias/low-variance model (see the <a class="internal-link" href="/bias-variance-tradeoff/">Bias Variance Tradeoff</a>).  This means that the amount of structural error (caused by underfitting) is relatively high (<em>high bias</em>). On the other hand, the function $\hat{f}(x)$ is will change very little when exposed to new data, making the model very stable (<em>low variance</em>).</p>
+<p>Linear regression is a high-bias/low-variance model (see the <a class="internal-link" href="/bias-variance-tradeoff/">Bias Variance Tradeoff</a>).  This means that the amount of structural error (caused by underfitting) is relatively high (<em>high bias</em>). On the other hand, the function <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">f</mi><mo stretchy="true">^</mo></mover><mo form="prefix" stretchy="false">(</mo><mi>x</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{f}(x)</annotation></semantics></math> is will change very little when exposed to new data, making the model very stable (<em>low variance</em>).</p>
 <h2 id="estimation">Estimation</h2>
-<p>Least squares is one of the most common methods for estimating the $\beta$ parameters of a linear regression. This approach estimates the $\beta$ coefficients to minimize the residual sum of squares (RSS), e.g.:
-$$
-RSS(\beta) = \sum_{i=1}^N\left( y_{i}-\beta_{0}-\sum_{j=1}^px_{ij}\beta_{j} \right)
-$$</p>
-<p>or, in matrix notation,
-$$
-RSS(\beta) = (\mathbf{y} - \mathbf{X}\beta)^T(\mathbf{y}-\mathbf{X}\beta)
-$$</p>
-<p>Since this is a quadratic function, we can minimize it by taking the first derivative and setting it equal to 0:
-$$
-\mathbf{X}^T(\mathbf{y}-\mathbf{X}\beta) = 0
-$$</p>
-<p>which we can rewrite as:
-$$
-\hat{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}(\mathbf{X}^T\mathbf{y})
-$$</p>
+<p>Least squares is one of the most common methods for estimating the <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math> parameters of a linear regression. This approach estimates the <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math> coefficients to minimize the residual sum of squares (RSS), e.g.:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>S</mi><mi>S</mi><mo form="prefix" stretchy="false">(</mo><mi>β</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mrow><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>β</mi><mn>0</mn></msub><mo>−</mo><mrow><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover></mrow><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>β</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">RSS(\beta) = \sum_{i=1}^N\left( y_{i}-\beta_{0}-\sum_{j=1}^px_{ij}\beta_{j} \right)</annotation></semantics></math></div>
+<p>or, in matrix notation,</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>S</mi><mi>S</mi><mo form="prefix" stretchy="false">(</mo><mi>β</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mo form="prefix" stretchy="false">(</mo><mi>𝐲</mi><mo>−</mo><mi>𝐗</mi><mi>β</mi><msup><mo form="postfix" stretchy="false">)</mo><mi>T</mi></msup><mo form="prefix" stretchy="false">(</mo><mi>𝐲</mi><mo>−</mo><mi>𝐗</mi><mi>β</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">RSS(\beta) = (\mathbf{y} - \mathbf{X}\beta)^T(\mathbf{y}-\mathbf{X}\beta)</annotation></semantics></math></div>
+<p>Since this is a quadratic function, we can minimize it by taking the first derivative and setting it equal to 0:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐗</mi><mi>T</mi></msup><mo form="prefix" stretchy="false">(</mo><mi>𝐲</mi><mo>−</mo><mi>𝐗</mi><mi>β</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbf{X}^T(\mathbf{y}-\mathbf{X}\beta) = 0</annotation></semantics></math></div>
+<p>which we can rewrite as:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">β</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mo form="prefix" stretchy="false">(</mo><msup><mi>𝐗</mi><mi>T</mi></msup><mi>𝐗</mi><msup><mo form="postfix" stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo form="prefix" stretchy="false">(</mo><msup><mi>𝐗</mi><mi>T</mi></msup><mi>𝐲</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}(\mathbf{X}^T\mathbf{y})</annotation></semantics></math></div>
 <h2 id="assumptions">Assumptions</h2>
 <p>Linear regression models assume the following:</p>
 <ol>
-<li><strong>Linearity:</strong> The relationship between $y$ and $X$ is linear in its parameters.</li>
+<li><strong>Linearity:</strong> The relationship between <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math> and <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math> is linear in its parameters.</li>
 <li><strong>Independence:</strong> All observations are independent.</li>
 <li><strong>Homoskedasticity:</strong> Constant error variance. Another way to frame this is that errors are uncorrelated with the predictors.</li>
 <li><strong>Normality:</strong> Errors are normally distributed.</li>

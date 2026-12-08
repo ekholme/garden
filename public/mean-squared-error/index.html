@@ -23,12 +23,10 @@
     
   </header>
   <div class="content">
-    <p><a href="https://en.wikipedia.org/wiki/Mean_squared_error">Mean Squared Error (MSE)</a> is one of the most common <a class="internal-link" href="/loss-functions/">loss functions</a> for numerical problems. It represents the average (squared) error in a regression problem, where the error is the distance from the actual value $y_i$ to the predicted value $\hat{y}_i$.</p>
-<p>MSE is given by:
-$$
-MSE = \frac{1}{N}\sum_{i=1}^N(y_{i}-\hat{y}_{i})^2
-$$
-One feature of MSE is that, due to the error values being squared, larger errors are penalized more (i.e. they contribute more to the overall MSE) than are smaller errors.</p>
+    <p><a href="https://en.wikipedia.org/wiki/Mean_squared_error">Mean Squared Error (MSE)</a> is one of the most common <a class="internal-link" href="/loss-functions/">loss functions</a> for numerical problems. It represents the average (squared) error in a regression problem, where the error is the distance from the actual value <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math> to the predicted value <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">y</mi><mo stretchy="true">^</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat{y}_i</annotation></semantics></math>.</p>
+<p>MSE is given by:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><mrow><munderover><mo largeop="true" movablelimits="true">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover></mrow><mo form="prefix" stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">y</mi><mo stretchy="true">^</mo></mover><mi>i</mi></msub><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">MSE = \frac{1}{N}\sum_{i=1}^N(y_{i}-\hat{y}_{i})^2</annotation></semantics></math></div>
+<p>One feature of MSE is that, due to the error values being squared, larger errors are penalized more (i.e. they contribute more to the overall MSE) than are smaller errors.</p>
 <p>Note that since errors can be in the positive or negative direction (i.e. under-estimates or over-estimates), we need some way to incorporate the <em>magnitude</em> of the error into the loss function without accounting for the sign. Squaring the errors is a convenient way to do this. Another approach entails taking the absolute value.</p>
 
   </div>

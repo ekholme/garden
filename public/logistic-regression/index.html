@@ -23,24 +23,16 @@
     
   </header>
   <div class="content">
-    <p><a href="https://en.wikipedia.org/wiki/Logistic_regression">Logistic Regression</a> is a statistical technique for predicting a binary outcome given a set of independent variables. It is a <a class="internal-link" href="/generalized-linear-model/">Generalized Linear Model</a> that extends linear regression via a link function. In the case of logistic regression, the link function is the logit (sigmoid) function:
-$$
-\sigma(z) = \frac{1}{1+e^{-z}}
-$$</p>
-<p>where $z = X\beta$</p>
-<p>In a logistic regression, we're predicting the probability, $p$, of an outcome, so the equations end up being:
-$$
-\text{logit}(p) = \ln\left( \frac{p}{1-p} \right)
-$$
-then
-$$
-\ln\left( \frac{p}{1-p} \right) = X\beta
-$$
-then
-$$
-p = \frac{1}{1+e^{-(X\beta)}}
-$$
-From this model, we can either generate probabilistic predictions, or we can assign predictions to <code>yes/no</code> categories by comparing the predicting probabilities to some threshold. Usually, we'll just use <code>p = .5</code> as the threshold, where cases with a predicted probability of greater than or equal to .5 are assigned to <code>yes</code>, and cases with a predicted probability of less than .5 are assigned to <code>no</code>, but this threshold can be set at any value.</p>
+    <p><a href="https://en.wikipedia.org/wiki/Logistic_regression">Logistic Regression</a> is a statistical technique for predicting a binary outcome given a set of independent variables. It is a <a class="internal-link" href="/generalized-linear-model/">Generalized Linear Model</a> that extends linear regression via a link function. In the case of logistic regression, the link function is the logit (sigmoid) function:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo form="prefix" stretchy="false">(</mo><mi>z</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z) = \frac{1}{1+e^{-z}}</annotation></semantics></math></div>
+<p>where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>X</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">z = X\beta</annotation></semantics></math></p>
+<p>In a logistic regression, we're predicting the probability, <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math>, of an outcome, so the equations end up being:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>logit</mtext><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi lspace="0.11111em">ln</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{logit}(p) = \ln\left( \frac{p}{1-p} \right)</annotation></semantics></math></div>
+<p>then</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi lspace="0.11111em">ln</mi><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mi>X</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\ln\left( \frac{p}{1-p} \right) = X\beta</annotation></semantics></math></div>
+<p>then</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo form="prefix" stretchy="false">(</mo><mi>X</mi><mi>β</mi><mo form="postfix" stretchy="false">)</mo></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{1}{1+e^{-(X\beta)}}</annotation></semantics></math></div>
+<p>From this model, we can either generate probabilistic predictions, or we can assign predictions to <code>yes/no</code> categories by comparing the predicting probabilities to some threshold. Usually, we'll just use <code>p = .5</code> as the threshold, where cases with a predicted probability of greater than or equal to .5 are assigned to <code>yes</code>, and cases with a predicted probability of less than .5 are assigned to <code>no</code>, but this threshold can be set at any value.</p>
 <h2 id="model-fitting">Model Fitting</h2>
 <p>The model coefficients for a logistic regression are typically estimated using <a class="internal-link" href="/maximum-likelihood-estimation/">maximum likelihood estimation</a>.</p>
 <h2 id="implementation-in-r">Implementation in R</h2>

@@ -26,65 +26,61 @@
     <h2 id="what-is-classical-test-theory">What is Classical Test Theory?</h2>
 <p>Classical test theory (CTT) is an approach to estimating a latent trait (e.g. math aptitude, attitude toward writing) that uses a measure (test) to estimate a person's amount of that trait. It's often contrasted with <a class="internal-link" href="/item-response-theory/">Item Response Theory</a>.</p>
 <p>The idea of CTT is expressed in the very basic equation:</p>
-<p>$$
-X = T + \epsilon
-$$</p>
-<p>Or, a person's score, $X$ on a test is their true score, $T$, plus some error, $\epsilon$. The error is assumed to be normally distributed with a mean of 0.</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>T</mi><mo>+</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">X = T + \epsilon</annotation></semantics></math></div>
+<p>Or, a person's score, <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math> on a test is their true score, <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math>, plus some error, <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>. The error is assumed to be normally distributed with a mean of 0.</p>
 <h2 id="core-concepts">Core Concepts</h2>
 <h3 id="item-difficulty">Item Difficulty</h3>
 <p>In the CTT paradigm, item difficulty is the proportion of examinees who get the item correct. It's actually a measure of item easiness (since high values indicate that most people get the item correct).</p>
-<p>Although there might be reasons to include some very hard or very easy items in a test, it's generally beneficial for items to be around $p = 0.5$. Items with difficulty $p &lt; 0.2$ or $p &gt; 0.8$ probably should be reviewed.</p>
+<p>Although there might be reasons to include some very hard or very easy items in a test, it's generally beneficial for items to be around <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p = 0.5</annotation></semantics></math>. Items with difficulty <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">p &lt; 0.2</annotation></semantics></math> or <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">p > 0.8</annotation></semantics></math> probably should be reviewed.</p>
 <h3 id="item-discrimination">Item Discrimination</h3>
-<p>Item discrimination measures how well an item differentiates between high- and low-performing examinees. We typically use the point-biserial correlation as a measure of item discrimination. This is the Pearson correlation between examinees' scores on a single item and their overall score on the test. It can be calculated as:
-$$
-r_{pb}=\frac{\bar{X}<em>{1}-\bar{X}</em>{0}}{S_{X}}\sqrt{p_{j}(1-p_{j})}
-$$</p>
+<p>Item discrimination measures how well an item differentiates between high- and low-performing examinees. We typically use the point-biserial correlation as a measure of item discrimination. This is the Pearson correlation between examinees' scores on a single item and their overall score on the test. It can be calculated as:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>p</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">X</mi><mo stretchy="true">¯</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">X</mi><mo stretchy="true">¯</mo></mover><mn>0</mn></msub></mrow><mrow><msub><mi>S</mi><mi>X</mi></msub></mrow></mfrac><msqrt><mrow><msub><mi>p</mi><mi>j</mi></msub><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">r_{pb}=\frac{\bar{X}_{1}-\bar{X}_{0}}{S_{X}}\sqrt{p_{j}(1-p_{j})}</annotation></semantics></math></div>
 <p>where:</p>
 <ul>
-<li>$\bar{X}_1$ is the average score for people who got the item correct;</li>
-<li>$\bar{X}_0$ is the average score for people who got the item incorrect;</li>
-<li>$S_X$ is the standard deviation of the total test scores</li>
-<li>$p_j$ is the item difficulty</li>
+<li><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">X</mi><mo stretchy="true">¯</mo></mover><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\bar{X}_1</annotation></semantics></math> is the average score for people who got the item correct;</li>
+<li><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi style="font-feature-settings: 'dtls' on;">X</mi><mo stretchy="true">¯</mo></mover><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\bar{X}_0</annotation></semantics></math> is the average score for people who got the item incorrect;</li>
+<li><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">S_X</annotation></semantics></math> is the standard deviation of the total test scores</li>
+<li><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">p_j</annotation></semantics></math> is the item difficulty</li>
 </ul>
 <p><em>note that when we calculate the average test scores, we should exclude the item for which we are calculating discrimination in these scores. Leaving that item in will bias the estimates.</em></p>
 <p>Rules of thumb for interpreting item discrimination estimates:</p>
 <table>
 <thead>
 <tr>
-<th><strong>Discrimination ($r_{pb}$)</strong></th>
+<th><strong>Discrimination (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>p</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_{pb}</annotation></semantics></math>)</strong></th>
 <th><strong>Quality Evaluation</strong></th>
 <th><strong>Action</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>$\ge 0.40$</strong></td>
+<td><strong><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">\ge 0.40</annotation></semantics></math></strong></td>
 <td>Excellent</td>
 <td>Keep item</td>
 </tr>
 <tr>
-<td><strong>$0.30 - 0.39$</strong></td>
+<td><strong><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo>−</mo><mn>0.39</mn></mrow><annotation encoding="application/x-tex">0.30 - 0.39</annotation></semantics></math></strong></td>
 <td>Good</td>
 <td>Little to no revision needed</td>
 </tr>
 <tr>
-<td><strong>$0.20 - 0.29$</strong></td>
+<td><strong><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.20</mn><mo>−</mo><mn>0.29</mn></mrow><annotation encoding="application/x-tex">0.20 - 0.29</annotation></semantics></math></strong></td>
 <td>Marginal</td>
 <td>Needs improvement/review</td>
 </tr>
 <tr>
-<td><strong>$&lt; 0.20$</strong></td>
+<td><strong><math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">&lt; 0.20</annotation></semantics></math></strong></td>
 <td>Poor</td>
 <td>Eliminate or rewrite</td>
 </tr>
 <tr>
-<td><strong>Negative ($&lt; 0.00$)</strong></td>
+<td><strong>Negative (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mn>0.00</mn></mrow><annotation encoding="application/x-tex">&lt; 0.00</annotation></semantics></math>)</strong></td>
 <td>Defective</td>
 <td><strong>Major red flag:</strong> High scorers are missing it, low scorers are guessing correctly (often miskeyed).</td>
 </tr>
 </tbody>
 </table>
-<p>In CTT, item discrimination tends to peak when item difficulty is around $p = 0.5$, since this provides the maximum variability. If items are extremely hard or extremely easy, the variance ($p(1-p)$) is near zero, which will make the discrimination low.</p>
+<p>In CTT, item discrimination tends to peak when item difficulty is around <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p = 0.5</annotation></semantics></math>, since this provides the maximum variability. If items are extremely hard or extremely easy, the variance (<math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(1-p)</annotation></semantics></math>) is near zero, which will make the discrimination low.</p>
 
   </div>
 </article>

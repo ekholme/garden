@@ -23,15 +23,11 @@
     
   </header>
   <div class="content">
-    <p>The <a href="https://en.wikipedia.org/wiki/Bayes_classifier">Bayes Classifier</a> is a classifier that simply assigns an observation to the most likely class (the class with the highest probability), given some predictor values:
-$$
-Pr(Y = j|X = x_{o})
-$$
-In a binary classification problem, the Bayes classifier corresponds to predicting TRUE if
-$$
-Pr(Y=1|X=x_{o}) &gt; 0.5
-$$
-where $x_0$ is a vector of predictors for a given observation.</p>
+    <p>The <a href="https://en.wikipedia.org/wiki/Bayes_classifier">Bayes Classifier</a> is a classifier that simply assigns an observation to the most likely class (the class with the highest probability), given some predictor values:</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mo form="prefix" stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mi>j</mi><mi>|</mi><mi>X</mi><mo>=</mo><msub><mi>x</mi><mi>o</mi></msub><mo form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Pr(Y = j|X = x_{o})</annotation></semantics></math></div>
+<p>In a binary classification problem, the Bayes classifier corresponds to predicting TRUE if</p>
+<div class="math-display"><math class="math-displaystyle" display="block" displaystyle="true" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mo form="prefix" stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mi>|</mi><mi>X</mi><mo>=</mo><msub><mi>x</mi><mi>o</mi></msub><mo form="postfix" stretchy="false">)</mo><mo>&gt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">Pr(Y=1|X=x_{o}) > 0.5</annotation></semantics></math></div>
+<p>where <math class="math-textstyle" display="inline" style="font-feature-settings: 'dtls' off;" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math> is a vector of predictors for a given observation.</p>
 <p>One maybe not obvious wrinkle is that estimating the parameters of the Bayes Classifier doesn't require Bayesian methods.</p>
 <h2 id="naive-bayes">Naive Bayes</h2>
 <p>The <a href="https://en.wikipedia.org/wiki/Naive_Bayes_classifier">Naive Bayes Classifier</a> is a flavor of the Bayes Classifier that assumes all predictors are independent of one another.</p>
