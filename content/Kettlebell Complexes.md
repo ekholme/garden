@@ -69,6 +69,15 @@ Perform with a heavy KB
 - switch sides after each movement (i.e. performs swings on right, swings on left, cleans on right, cleans on left, etc)
 
 *To make this a workout, do a descending ladder 6-5-4-3-2-1, then ascend back to 6 reps*
+
+## Hercules
+- 3 single arm swings
+- 3 single arm cleans
+- 3 single arm push press
+- 3 front squats
+- repeat with other side
+
+*repeat as needed to turn this into a workout*
 ## Orin
 *do this with a single heavy KB*
 - clean & press (RH)

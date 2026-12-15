@@ -49,3 +49,13 @@ Rules of thumb for interpreting item discrimination estimates:
 | **Negative ($< 0.00$)**       | Defective              | **Major red flag:** High scorers are missing it, low scorers are guessing correctly (often miskeyed). |
 
 In CTT, item discrimination tends to peak when item difficulty is around $p = 0.5$, since this provides the maximum variability. If items are extremely hard or extremely easy, the variance ($p(1-p)$) is near zero, which will make the discrimination low.
+### Standard Error of Measurement (SEM)
+
+In a CTT context, the standard error of measurement is given by:
+
+$$
+SEM = s_{x}\sqrt{ 1-r_{\text{xx}} }
+$$
+
+where $s_x$ is the standard deviation of the total scores and $r_{xx}$ is a reliability estimate (e.g. from [[Cronbach's Alpha]])
+
