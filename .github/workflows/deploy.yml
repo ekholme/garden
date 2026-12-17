@@ -30,11 +30,7 @@ jobs:
           cache: false
 
       - name: Install mulch
-        # Built from a clone: the Go module proxy rejects mulch's emoji testdata
-        # file name, so `go install ...@latest` fails.
-        run: |
-          git clone --depth 1 https://github.com/ekholme/mulch.git "$RUNNER_TEMP/mulch"
-          go -C "$RUNNER_TEMP/mulch" build -o "$(go env GOPATH)/bin/mulch" .
+        run: go install github.com/ekholme/mulch@latest
 
       - id: pages
         uses: actions/configure-pages@v5
