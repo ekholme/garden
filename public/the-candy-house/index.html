@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Candy House · Brain</title>
+  <title>The Candy House · Garden</title>
   <link rel="stylesheet" href="/style.css">
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="/">Brain</a>
+    <a class="site-title" href="/">Garden</a>
+    <nav class="site-nav">
+      <a href="/tags/">Tags</a>
+      <form class="search" role="search" data-index="/search.json" hidden>
+        <input type="search" placeholder="Search" aria-label="Search notes" autocomplete="off">
+        <ul class="search-results" hidden></ul>
+      </form>
+    </nav>
   </header>
   <main>
     
@@ -18,7 +26,8 @@
     
     <p class="meta">
       <time datetime="2026-11-12">November 12, 2026</time>
-      <span class="tag">#books/book_review</span> <span class="tag">#literature</span> 
+      <span class="updated">Updated <time datetime="2026-12-07">December 7, 2026</time></span>
+      <a class="tag" href="/tags/books/#books/book-review">#books/book_review</a> <a class="tag" href="/tags/literature/">#literature</a> 
     </p>
     
   </header>

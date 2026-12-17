@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recursion · Brain</title>
+  <title>Recursion · Garden</title>
   <link rel="stylesheet" href="/style.css">
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="/">Brain</a>
+    <a class="site-title" href="/">Garden</a>
+    <nav class="site-nav">
+      <a href="/tags/">Tags</a>
+      <form class="search" role="search" data-index="/search.json" hidden>
+        <input type="search" placeholder="Search" aria-label="Search notes" autocomplete="off">
+        <ul class="search-results" hidden></ul>
+      </form>
+    </nav>
   </header>
   <main>
     
@@ -18,7 +26,8 @@
     
     <p class="meta">
       <time datetime="2025-03-03">March 3, 2025</time>
-      <span class="tag">#programming/algorithms</span> <span class="tag">#programming/julia</span> 
+      <span class="updated">Updated <time datetime="2026-12-07">December 7, 2026</time></span>
+      <a class="tag" href="/tags/programming/#programming/algorithms">#programming/algorithms</a> <a class="tag" href="/tags/programming/#programming/julia">#programming/julia</a> 
     </p>
     
   </header>

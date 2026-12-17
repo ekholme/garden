@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>David Foster Wallace · Brain</title>
+  <title>David Foster Wallace · Garden</title>
   <link rel="stylesheet" href="/style.css">
+  <script src="/search.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="/">Brain</a>
+    <a class="site-title" href="/">Garden</a>
+    <nav class="site-nav">
+      <a href="/tags/">Tags</a>
+      <form class="search" role="search" data-index="/search.json" hidden>
+        <input type="search" placeholder="Search" aria-label="Search notes" autocomplete="off">
+        <ul class="search-results" hidden></ul>
+      </form>
+    </nav>
   </header>
   <main>
     
@@ -18,7 +26,8 @@
     
     <p class="meta">
       <time datetime="2026-05-28">May 28, 2026</time>
-      <span class="tag">#author/David_Foster_Wallace</span> <span class="tag">#literature/postmodernism</span> 
+      <span class="updated">Updated <time datetime="2026-12-07">December 7, 2026</time></span>
+      <a class="tag" href="/tags/author/#author/david-foster-wallace">#author/David_Foster_Wallace</a> <a class="tag" href="/tags/literature/#literature/postmodernism">#literature/postmodernism</a> 
     </p>
     
   </header>
