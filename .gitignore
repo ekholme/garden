@@ -1,2 +1,5 @@
 # dirs
 .obsidian/
+
+# build output (rendered in CI)
+public/
