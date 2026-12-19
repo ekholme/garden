@@ -30,6 +30,7 @@ Some dinners I tend to make.
 - Dirty rice (chicken thigh & kielbasa sausage)
 - Chicken thighs with orzo, olives, & artichoke hearts (recipe from *Half Baked Super Simple*)
 - Thai basil stir fry with ground chicken
+- White bean chicken chili
 
 ## Fish
 - Golden fried rice with salmon
